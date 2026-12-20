@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Apna Daily - आपल्या परिसरातील दुकाने, ऑफर्स आणि सेवा एका ठिकाणी.">
+  <title>Apna Daily | आपल्या शहराची स्मार्ट डायरेक्टरी</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">A</span><span>Apna <b>Daily</b><small>आपल्या शहरासाठी, रोजच्या उपयोगासाठी</small></span></a>
+  <button class="outline-btn" id="installBtn" hidden>Install App</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">HINGANGHAT • LOCAL FIRST</span>
+      <h1>आपल्या शहरातलं<br><em>सगळं काही, एका ठिकाणी.</em></h1>
+      <p>जवळची दुकाने, आजच्या ऑफर्स आणि उपयोगी सेवा शोधा.</p>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="दुकान, सेवा किंवा ऑफर शोधा..." aria-label="Search"><button id="searchBtn">शोधा</button></div>
+      <div class="hero-tags"><span>✓ स्थानिक दुकाने</span><span>✓ रोजच्या ऑफर्स</span><span>✓ मोफत सुरुवात</span></div>
+    </div>
+    <div class="hero-art"><div class="sun"></div><div class="shop-card"><div class="shop-icon">🏪</div><b>Local Finds</b><span>तुमच्या आसपास</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="floating f1">🛍️ Offers</div><div class="floating f2">📍 Nearby</div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR AREA</span><h2>काय शोधत आहात?</h2></div><span class="muted">Hinganghat</span></div>
+    <div class="categories" id="categories">
+      <button class="category active" data-category="सर्व"><span>✨</span>सर्व</button>
+      <button class="category" data-category="किराणा"><span>🛒</span>किराणा</button>
+      <button class="category" data-category="फॅशन"><span>👗</span>फॅशन</button>
+      <button class="category" data-category="खाणे"><span>🍽️</span>खाणे</button>
+      <button class="category" data-category="सेवा"><span>🛠️</span>सेवा</button>
+      <button class="category" data-category="इतर"><span>📦</span>इतर</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><span class="eyebrow">DISCOVER LOCAL</span><h2>लोकप्रिय ठिकाणे</h2></div><span class="count" id="resultCount">3 ठिकाणे</span></div>
+    <div class="listing-grid" id="listingGrid"></div>
+    <div class="empty" id="emptyState" hidden>या शोधासाठी सध्या कोणतीही नोंद नाही. तुमच्या व्यवसायाची नोंदणी करा!</div>
+  </section>
+
+  <section class="join-banner">
+    <div><span class="eyebrow">FOR LOCAL BUSINESS OWNERS</span><h2>तुमचा व्यवसाय हजारो लोकांपर्यंत पोहोचवा.</h2><p>Apna Daily वर तुमच्या दुकानाची मोफत नोंदणी करा.</p></div>
+    <button class="primary-btn" id="openForm">दुकान नोंदवा <span>→</span></button>
+  </section>
+
+  <section class="section how">
+    <span class="eyebrow">SIMPLE & USEFUL</span><h2>Apna Daily कसे काम करते?</h2>
+    <div class="steps"><div><b>01</b><span>🔎</span><h3>शोधा</h3><p>तुमच्या परिसरातील दुकान किंवा सेवा शोधा.</p></div><div><b>02</b><span>📞</span><h3>संपर्क करा</h3><p>दुकानदाराशी थेट फोनवर संपर्क साधा.</p></div><div><b>03</b><span>🤝</span><h3>स्थानिकांना साथ द्या</h3><p>आपल्या शहरातील व्यवसायांना प्रोत्साहन द्या.</p></div></div>
+  </section>
+</main>
+<footer><div class="brand"><span class="brand-mark">A</span><span>Apna <b>Daily</b><small>आपल्या शहराची डिजिटल बाजारपेठ</small></span></div><p>© <span id="year"></span> Apna Daily. सुरुवात Hinganghat पासून.</p><small class="disclaimer">डेमो आवृत्ती • व्यवसायांची माहिती वापरकर्त्यांनी दिलेली असावी.</small></footer>
+
+<div class="modal" id="listingModal" aria-hidden="true">
+  <div class="modal-panel">
+    <button class="close" id="closeForm" aria-label="Close">×</button>
+    <span class="eyebrow">JOIN APNA DAILY</span><h2>तुमचे दुकान नोंदवा</h2><p class="muted">खालील माहिती भरा. या डेमोमध्ये नोंद तुमच्या या डिव्हाइसवरच सेव्ह होईल.</p>
+    <form id="businessForm">
+      <label>दुकान / व्यवसायाचे नाव<input name="name" required maxlength="60" placeholder="उदा. Sarita Ladies Wear"></label>
+      <label>कॅटेगरी<select name="category" required><option value="">निवडा</option><option>किराणा</option><option>फॅशन</option><option>खाणे</option><option>सेवा</option><option>इतर</option></select></label>
+      <label>पत्ता / परिसर<input name="address" required maxlength="100" placeholder="उदा. महावीर वार्ड, हिंगणघाट"></label>
+      <label>मोबाईल नंबर<input name="phone" required inputmode="tel" pattern="[0-9+() -]{10,16}" placeholder="10 अंकी नंबर"></label>
+      <label>ऑफर / थोडक्यात माहिती<input name="offer" maxlength="100" placeholder="उदा. नवीन कलेक्शन उपलब्ध"></label>
+      <button class="primary-btn full" type="submit">नोंद सेव्ह करा</button>
+    </form>
+    <p class="form-note" id="formNote" role="status"></p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
