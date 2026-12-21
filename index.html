@@ -11,7 +11,7 @@
     .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
     .brand-mark { background: #f97316; color: #fff; font-weight: bold; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
     .brand small { display: block; font-size: 11px; color: #cbd5e1; }
-    .contact-top { background: #25D366; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; border: none; cursor: pointer; }
+    .contact-top { background: #25D366; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; }
     .hero { background: #102a43; color: #fff; padding: 30px 20px; text-align: center; }
     .eyebrow { font-size: 11px; font-weight: 700; color: #f97316; text-transform: uppercase; }
     .hero h1 { font-size: 24px; margin: 8px 0; }
@@ -31,7 +31,7 @@
     .offer-box { background: #f0fdf4; color: #166534; padding: 6px 10px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; }
     .call-btn { background: #16a34a; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; }
-    .wa-btn { background: #25D366; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; border: none; cursor: pointer; }
+    .wa-btn { background: #25D366; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; }
     .join-banner { background: #fff7ed; border: 1px solid #fed7aa; margin: 10px 20px; padding: 20px; border-radius: 14px; text-align: center; }
     .primary-btn { background: #f97316; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
     .primary-btn.full { width: 100%; }
@@ -47,7 +47,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">A</span><span>Apna <b>Daily</b><small>हिंगणघाटची स्मार्ट डायरेक्टरी</small></span></a>
-  <button class="contact-top" onclick="openWA('8208296962', 'नमस्कार, मला Apna Daily वर माझे दुकान नोंदवायचे आहे')">💬 जाहिरात करा</button>
+  <a class="contact-top" href="https://wa.meा%20Apna%20Daily%20वर%20जाहिरात%20करायची%20आहे." target="_blank">💬 जाहिरात करा</a>
 </header>
 <main>
   <section class="hero">
@@ -56,7 +56,7 @@
     <div class="search-wrap"><input id="searchInput" placeholder="दुकान, सेवा किंवा ऑफर शोधा..."><button onclick="renderShops()">शोधा</button></div>
   </section>
   <section class="section">
-    <div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">0 ठिकाणे</span></div>
+    <div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">लोड होत आहे...</span></div>
     <div class="categories">
       <button class="category active" onclick="setCat(this,'सर्व')">✨ सर्व</button>
       <button class="category" onclick="setCat(this,'किराणा')">🛒 किराणा</button>
@@ -86,43 +86,51 @@
       <label>पत्ता / परिसर<input id="sAddr" required placeholder="उदा. हिंगणघाट"></label>
       <label>मोबाईल नंबर<input id="sPhone" required type="tel" placeholder="10 अंकी नंबर"></label>
       <label>ऑफर / माहिती<input id="sOffer" placeholder="उदा. आजच्या खास ऑफर्स"></label>
-      <button class="primary-btn full" type="submit">नोंद सेव्ह करा</button>
+      <button class="primary-btn full" type="submit">WhatsApp वर माहिती पाठवा</button>
     </form>
   </div>
 </div>
 <script>
+  const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
+  const SHEET_CSV_URL = "https://google.com" + SHEET_ID + "/export?format=csv";
   let shops = JSON.parse(localStorage.getItem("apnaDailyV3")) || [];
   let activeCat = "सर्व";
 
-  const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
-  const SHEET_URL = ["https://", "https://google.com", "/spreadsheets/d/", SHEET_ID, "/gviz/tq?tqx=out:json"].join("");
+  function parseCSV(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+    if (lines.length < 2) return [];
+    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+    return lines.slice(1).map(line => {
+      const vals = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+      let row = {};
+      headers.forEach((h, i) => {
+        let v = vals[i] ? vals[i].trim() : "";
+        if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
+        row[h] = v;
+      });
+      return {
+        name: row.name || "",
+        cat: row.category || row.cat || "इतर",
+        addr: row.area || row.addr || "हिंगणघाट",
+        phone: row.phone || "",
+        offer: row.offers || row.offer || ""
+      };
+    }).filter(s => s.name !== "");
+  }
 
-  fetch(SHEET_URL)
-    .then(res => res.text())
-    .then(text => {
-      const json = JSON.parse(text.substring(47).slice(0, -2));
-      const rows = json.table.rows;
-      const sheetShops = rows.map(r => ({
-        name: r.c[0] ? r.c[0].v : "",
-        cat: r.c[1] ? r.c[1].v : "इतर",
-        addr: r.c[2] ? r.c[2].v : "हिंगणघाट",
-        phone: r.c[3] ? String(r.c[3].v) : "",
-        offer: r.c[4] ? r.c[4].v : ""
-      })).filter(s => s.name && s.name.toLowerCase() !== "name");
+  async function fetchSheetShops() {
+    try {
+      const res = await fetch(SHEET_CSV_URL);
+      if (!res.ok) throw new Error("Sheet load error");
+      const text = await res.text();
+      const sheetShops = parseCSV(text);
       if (sheetShops.length > 0) {
         shops = sheetShops;
-        renderShops();
       }
-    })
-    .catch(err => console.log("Sheet load error:", err));
-
-  function openWA(num, msg) {
-    const clean = (num || "").replace(/\D/g, '').slice(-10);
-    if (!clean) {
-      alert("मोबाईल नंबर उपलब्ध नाही.");
-      return;
+    } catch (err) {
+      console.log("Using local data:", err);
     }
-    window.location.href = "whatsapp://send?phone=91" + clean + "&text=" + encodeURIComponent(msg);
+    renderShops();
   }
 
   function setCat(btn, cat) {
@@ -138,7 +146,3 @@
     document.getElementById("resultCount").textContent = list.length + " ठिकाणे";
     document.getElementById("listingGrid").innerHTML = list.length === 0 ? "<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;'>सध्या कोणतीही नोंद नाही. 'दुकान नोंदवा' वर क्लिक करून पहिले दुकान जोडा!</p>" : list.map(s => {
       const cleanPhone = (s.phone||"").replace(/\D/g,'').slice(-10);
-      return `<div class="card"><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.cat}</span></div><p>📍 ${s.addr}</p>${s.offer ? `<div class="offer-box">🎁 ${s.offer}</div>` : ""}<div class="btn-row"><a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a><button class="wa-btn" onclick="openWA('${cleanPhone}', 'नमस्कार, मी Apna Daily वर तुमचे दुकान पाहिले')">💬 WhatsApp</button></div></div>`;
-    }).join("");
-  }
-
