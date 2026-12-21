@@ -47,7 +47,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">A</span><span>Apna <b>Daily</b><small>हिंगणघाटची स्मार्ट डायरेक्टरी</small></span></a>
-  <a class="contact-top" href="https://wa.meा%20Apna%20Daily%20वर%20जाहिरात%20करायची%20आहे." target="_blank">💬 जाहिरात करा</a>
+  <a class="contact-top" href="https://whatsapp.com" target="_blank">💬 जाहिरात करा</a>
 </header>
 <main>
   <section class="hero">
@@ -56,7 +56,7 @@
     <div class="search-wrap"><input id="searchInput" placeholder="दुकान, सेवा किंवा ऑफर शोधा..."><button onclick="renderShops()">शोधा</button></div>
   </section>
   <section class="section">
-    <div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">लोड होत आहे...</span></div>
+    <div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">0 ठिकाणे</span></div>
     <div class="categories">
       <button class="category active" onclick="setCat(this,'सर्व')">✨ सर्व</button>
       <button class="category" onclick="setCat(this,'किराणा')">🛒 किराणा</button>
@@ -86,63 +86,39 @@
       <label>पत्ता / परिसर<input id="sAddr" required placeholder="उदा. हिंगणघाट"></label>
       <label>मोबाईल नंबर<input id="sPhone" required type="tel" placeholder="10 अंकी नंबर"></label>
       <label>ऑफर / माहिती<input id="sOffer" placeholder="उदा. आजच्या खास ऑफर्स"></label>
-      <button class="primary-btn full" type="submit">WhatsApp वर माहिती पाठवा</button>
+      <button class="primary-btn full" type="submit">नोंद सेव्ह करा</button>
     </form>
   </div>
 </div>
 <script>
-  const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
-  const SHEET_CSV_URL = "https://google.com" + SHEET_ID + "/export?format=csv";
   let shops = JSON.parse(localStorage.getItem("apnaDailyV3")) || [];
   let activeCat = "सर्व";
-
-  function parseCSV(text) {
-    const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
-    if (lines.length < 2) return [];
-    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
-    return lines.slice(1).map(line => {
-      const vals = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-      let row = {};
-      headers.forEach((h, i) => {
-        let v = vals[i] ? vals[i].trim() : "";
-        if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
-        row[h] = v;
-      });
-      return {
-        name: row.name || "",
-        cat: row.category || row.cat || "इतर",
-        addr: row.area || row.addr || "हिंगणघाट",
-        phone: row.phone || "",
-        offer: row.offers || row.offer || ""
-      };
-    }).filter(s => s.name !== "");
-  }
-
-  async function fetchSheetShops() {
-    try {
-      const res = await fetch(SHEET_CSV_URL);
-      if (!res.ok) throw new Error("Sheet load error");
-      const text = await res.text();
-      const sheetShops = parseCSV(text);
-      if (sheetShops.length > 0) {
-        shops = sheetShops;
-      }
-    } catch (err) {
-      console.log("Using local data:", err);
-    }
-    renderShops();
-  }
-
   function setCat(btn, cat) {
     document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeCat = cat;
     renderShops();
   }
-
   function renderShops() {
     const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-    const list = shops.filter(s => (activeCat === "सर्व" || (s.cat || "").trim() === activeCat) && ((s.name||"").toLowerCase().includes(q) || (s.addr||"").toLowerCase().includes(q) || (s.offer||"").toLowerCase().includes(q)));
+    const list = shops.filter(s => (activeCat === "सर्व" || s.cat === activeCat) && ((s.name||"").toLowerCase().includes(q) || (s.addr||"").toLowerCase().includes(q) || (s.offer||"").toLowerCase().includes(q)));
     document.getElementById("resultCount").textContent = list.length + " ठिकाणे";
     document.getElementById("listingGrid").innerHTML = list.length === 0 ? "<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;'>सध्या कोणतीही नोंद नाही. 'दुकान नोंदवा' वर क्लिक करून पहिले दुकान जोडा!</p>" : list.map(s => {
       const cleanPhone = (s.phone||"").replace(/\D/g,'').slice(-10);
+      return `<div class="card"><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.cat}</span></div><p>📍 ${s.addr}</p>${s.offer ? `<div class="offer-box">🎁 ${s.offer}</div>` : ""}<div class="btn-row"><a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a><a class="wa-btn" href="https://whatsapp.com{cleanPhone}" target="_blank">💬 WhatsApp</a></div></div>`;
+    }).join("");
+  }
+  function saveShop(e) {
+    e.preventDefault();
+    shops.unshift({ name: document.getElementById("sName").value, cat: document.getElementById("sCat").value, addr: document.getElementById("sAddr").value, phone: document.getElementById("sPhone").value, offer: document.getElementById("sOffer").value });
+    localStorage.setItem("apnaDailyV3", JSON.stringify(shops));
+    e.target.reset();
+    document.getElementById('listingModal').classList.remove('open');
+    renderShops();
+    alert("तुमचे दुकान यशस्वीरित्या नोंदवले गेले!");
+  }
+  document.getElementById("searchInput").addEventListener("input", renderShops);
+  renderShops();
+</script>
+</body>
+</html>
