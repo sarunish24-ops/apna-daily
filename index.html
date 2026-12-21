@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="mr">
 <head>
@@ -159,9 +158,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import {
- getAuth, signInAnonymously, GoogleAuthProvider,
- signInWithRedirect, getRedirectResult, onAuthStateChanged,
- signOut, setPersistence, browserLocalPersistence, getIdTokenResult
+ getAuth, signInAnonymously, signInWithEmailAndPassword,
+ onAuthStateChanged, signOut, setPersistence, browserLocalPersistence,
+ getIdTokenResult, sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -344,13 +343,32 @@ window.saveShop = async function(e) {
 };
 
 window.adminLogin = async function() {
+ const email=prompt("Admin Gmail टाका:");
+ if(!email) return;
+
+ const password=prompt("Add user करताना तयार केलेला Password टाका:");
+ if(!password) return;
+
  try {
   await setPersistence(auth,browserLocalPersistence);
 
-  const provider=new GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
+  const credential=await signInWithEmailAndPassword(
+   auth,email.trim().toLowerCase(),password
+  );
 
-  await signInWithRedirect(auth,provider);
+  if(credential.user.email.toLowerCase()!==ADMIN_EMAIL) {
+   await signOut(auth);
+   alert("हा Admin Gmail नाही.");
+   return;
+  }
+
+  if(!credential.user.emailVerified) {
+   await sendEmailVerification(credential.user);
+   alert("या Gmail वर verification link पाठवली आहे. Email उघडून Verify करा. त्यानंतर वेबसाइट पुन्हा उघडून Admin Login करा.");
+   return;
+  }
+
+  await credential.user.getIdToken(true);
 
  } catch(error) {
   console.error("Admin login error:",error);
@@ -395,17 +413,9 @@ document.getElementById("searchInput").addEventListener("input",renderShops);
 async function startApnaDaily() {
  try {
   await setPersistence(auth,browserLocalPersistence);
-
-  const redirectResult=await getRedirectResult(auth);
-
-  if(redirectResult && redirectResult.user) {
-   setStatus("Google Login यशस्वी. Admin तपासत आहे...");
-  }
-
  } catch(error) {
-  console.error("Google redirect result:",error);
-  setStatus("Google Login मध्ये अडचण: "+error.message);
-  alert("Google Login मध्ये अडचण: "+error.message);
+  console.error("Auth persistence error:",error);
+  setStatus("Authentication मध्ये अडचण: "+error.message);
  }
 
  if(authStarted) return;
