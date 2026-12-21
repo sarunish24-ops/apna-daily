@@ -134,10 +134,7 @@ return `<div class="card">
 <div class="card-top"><h3>${safeName}</h3><span class="badge">${safeCat}</span></div>
 <p>📍 ${safeAddr}</p>
 ${safeOffer?`<div class="offer-box">🎁 ${safeOffer}</div>`:""}
-<div class="btn-row">
-<a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a>
-<a class="wa-btn" href="https://wa.me/91${cleanPhone}" target="_blank" rel="noopener">💬 WhatsApp</a>
-</div></div>`;
+<a class="wa-btn" href="https://api.whatsapp.com/send?phone=91${cleanPhone}" target="_blank" rel="noopener">💬 WhatsApp</a>
 }).join("");
 }
 
