@@ -92,6 +92,27 @@
 </div>
 <script>
   let shops = JSON.parse(localStorage.getItem("apnaDailyV3")) || [];
+    const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
+  const SHEET_URL = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json`;
+
+  fetch(SHEET_URL)
+    .then(res => res.text())
+    .then(text => {
+      const json = JSON.parse(text.substring(47).slice(0, -2));
+      const rows = json.table.rows;
+      const sheetShops = rows.map(r => ({
+        name: r.c[0] ? r.c[0].v : "",
+        cat: r.c[1] ? r.c[1].v : "इतर",
+        addr: r.c[2] ? r.c[2].v : "हिंगणघाट",
+        phone: r.c[3] ? String(r.c[3].v) : "",
+        offer: r.c[4] ? r.c[4].v : ""
+      })).filter(s => s.name && s.name.toLowerCase() !== "name");
+      if (sheetShops.length > 0) {
+        shops = sheetShops;
+        renderShops();
+      }
+    })
+    .catch(err => console.log("Sheet error:", err));
   let activeCat = "सर्व";
   function openWA(num, msg) {
     const clean = (num || "").replace(/\D/g, '').slice(-10);
