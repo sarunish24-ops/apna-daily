@@ -1,124 +1,281 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apna Daily | हिंगणघाटची स्मार्ट डायरेक्टरी</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: #f8fafc; color: #1e293b; line-height: 1.5; }
-    .topbar { background: #102a43; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
-    .brand-mark { background: #f97316; color: #fff; font-weight: bold; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
-    .brand small { display: block; font-size: 11px; color: #cbd5e1; }
-    .contact-top { background: #25D366; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; }
-    .hero { background: #102a43; color: #fff; padding: 30px 20px; text-align: center; }
-    .eyebrow { font-size: 11px; font-weight: 700; color: #f97316; text-transform: uppercase; }
-    .hero h1 { font-size: 24px; margin: 8px 0; }
-    .hero em { font-style: normal; color: #fdba74; }
-    .search-wrap { display: flex; max-width: 480px; margin: 16px auto 0; background: #fff; border-radius: 10px; padding: 4px; }
-    .search-wrap input { border: none; flex: 1; padding: 10px; font-size: 15px; outline: none; color: #000; }
-    .search-wrap button { background: #f97316; color: #fff; border: none; padding: 0 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-    .section { padding: 20px; max-width: 800px; margin: 0 auto; }
-    .section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-    .category { background: #fff; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 14px; white-space: nowrap; cursor: pointer; }
-    .category.active { background: #102a43; color: #fff; border-color: #102a43; }
-    .listing-grid { display: grid; gap: 14px; margin-top: 16px; }
-    .card { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .badge { background: #ffedd5; color: #c2410c; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
-    .offer-box { background: #f0fdf4; color: #166534; padding: 6px 10px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
-    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
-    .call-btn { background: #16a34a; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; }
-    .wa-btn { background: #25D366; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; }
-    .join-banner { background: #fff7ed; border: 1px solid #fed7aa; margin: 10px 20px; padding: 20px; border-radius: 14px; text-align: center; }
-    .primary-btn { background: #f97316; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
-    .primary-btn.full { width: 100%; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; place-items: center; padding: 16px; z-index: 50; }
-    .modal.open { display: grid; }
-    .modal-panel { background: #fff; padding: 20px; border-radius: 14px; width: 100%; max-width: 400px; position: relative; }
-    .close { position: absolute; right: 14px; top: 12px; background: none; border: none; font-size: 24px; cursor: pointer; }
-    form label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
-    form input, form select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; margin-top: 4px; font-size: 14px; }
-    footer { text-align: center; padding: 24px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 20px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Daily - हिंगणघाट डिजिटल डायरेक्टरी</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #0d6efd, #0043a8);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 15px auto;
+            padding: 0 15px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .cat-btn {
+            background: white;
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #0d6efd;
+            color: white;
+        }
+        .shop-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            border-left: 5px solid #0d6efd;
+        }
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .shop-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #111;
+            margin: 0;
+        }
+        .shop-cat {
+            background: #e7f1ff;
+            color: #0d6efd;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .shop-area {
+            color: #555;
+            font-size: 14px;
+            margin: 6px 0;
+        }
+        .shop-offer {
+            background: #fff3cd;
+            color: #856404;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            margin: 8px 0;
+            font-weight: 500;
+        }
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+        }
+        .btn-call {
+            background-color: #198754;
+        }
+        .btn-wa {
+            background-color: #25D366;
+        }
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 16px;
+        }
+        .register-banner {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+        .register-btn {
+            display: inline-block;
+            background: #0d6efd;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+    </style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">A</span><span>Apna <b>Daily</b><small>हिंगणघाटची स्मार्ट डायरेक्टरी</small></span></a>
-  <a class="contact-top" href="whatsapp://send?phone=918208296962&text=नमस्कार, मला Apna Daily वर माझे दुकान नोंदवायचे आहे">💬 जाहिरात करा</a>
+
+<header>
+    <h1>Apna Daily</h1>
+    <p>हिंगणघाट शहरातील दुकाने आणि सेवांची डिजिटल यादी</p>
 </header>
-<main>
-  <section class="hero">
-    <span class="eyebrow">HINGANGHAT • LOCAL FIRST</span>
-    <h1>आपल्या शहरातलं <em>सगळं काही, एका ठिकाणी.</em></h1>
-    <div class="search-wrap"><input id="searchInput" placeholder="दुकान, सेवा किंवा ऑफर शोधा..."><button onclick="renderShops()">शोधा</button></div>
-  </section>
-  <section class="section">
-    <div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">0 ठिकाणे</span></div>
-    <div class="categories">
-      <button class="category active" onclick="setCat(this,'सर्व')">✨ सर्व</button>
-      <button class="category" onclick="setCat(this,'किराणा')">🛒 किराणा</button>
-      <button class="category" onclick="setCat(this,'फॅशन')">👗 फॅशन</button>
-      <button class="category" onclick="setCat(this,'खाणे')">🍽️ खाणे</button>
-      <button class="category" onclick="setCat(this,'सेवा')">🛠️ सेवा</button>
-      <button class="category" onclick="setCat(this,'इतर')">📦 इतर</button>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="दुकान, वस्तू किंवा भाग शोधा..." onkeyup="filterShops()">
+
+    <div class="categories" id="categoryList">
+        <button class="cat-btn active" onclick="filterCategory('All', this)">सर्व (All)</button>
+        <button class="cat-btn" onclick="filterCategory('Cloth', this)">कपडे (Cloth)</button>
+        <button class="cat-btn" onclick="filterCategory('Kirana', this)">किराणा (Kirana)</button>
+        <button class="cat-btn" onclick="filterCategory('Medical', this)">मेडिकल (Medical)</button>
+        <button class="cat-btn" onclick="filterCategory('Electric', this)">इलेक्ट्रिक (Electric)</button>
+        <button class="cat-btn" onclick="filterCategory('Other', this)">इतर (Other)</button>
     </div>
-    <div class="listing-grid" id="listingGrid"></div>
-  </section>
-  <section class="join-banner">
-    <span class="eyebrow">FOR LOCAL BUSINESS OWNERS</span>
-    <h2>तुमचा व्यवसाय हजारो लोकांपर्यंत पोहोचवा</h2>
-    <p style="font-size:14px; color:#475569; margin-top:4px;">Apna Daily वर तुमच्या दुकानाची नोंदणी करण्यासाठी खालील बटण दाबा.</p>
-    <button class="primary-btn" onclick="document.getElementById('listingModal').classList.add('open')">दुकान नोंदवा →</button><br>
-    <a href="tel:8208296962" style="display:inline-block; margin-top:10px; color:#102a43; font-weight:bold; font-size:14px; text-decoration:none;">📞 थेट संपर्क: 8208296962</a>
-  </section>
-</main>
-<footer>© 2026 Apna Daily • हिंगणघाट</footer>
-<div class="modal" id="listingModal">
-  <div class="modal-panel">
-    <button class="close" onclick="document.getElementById('listingModal').classList.remove('open')">×</button>
-    <h2>तुमचे दुकान नोंदवा</h2>
-    <form onsubmit="saveShop(event)">
-      <label>दुकान / व्यवसायाचे नाव<input id="sName" required placeholder="उदा. श्री स्वामी समर्थ किराणा"></label>
-      <label>कॅटेगरी<select id="sCat" required><option value="">निवडा</option><option>किराणा</option><option>फॅशन</option><option>खाणे</option><option>सेवा</option><option>इतर</option></select></label>
-      <label>पत्ता / परिसर<input id="sAddr" required placeholder="उदा. हिंगणघाट"></label>
-      <label>मोबाईल नंबर<input id="sPhone" required type="tel" placeholder="10 अंकी नंबर"></label>
-      <label>ऑफर / माहिती<input id="sOffer" placeholder="उदा. आजच्या खास ऑफर्स"></label>
-      <button class="primary-btn full" type="submit">नोंद सेव्ह करा</button>
-    </form>
-  </div>
+
+    <div id="shopContainer">
+        <div class="loading">दुकानांची माहिती लोड होत आहे...</div>
+    </div>
+
+    <div class="register-banner">
+        <strong>तुमचे दुकान या ॲपवर जोडायचे आहे का?</strong>
+        <p style="font-size: 13px; margin: 5px 0;">हिंगणघाटमधील ग्राहकांपर्यंत पोहोचण्यासाठी आजच संपर्क करा.</p>
+        <a href="https://wa.meा माझे दुकान Apna Daily ॲपवर जोडायचे आहे." class="register-btn" target="_blank">नवीन दुकान नोंदवा</a>
+    </div>
 </div>
+
 <script>
-  let shops = JSON.parse(localStorage.getItem("apnaDailyV3")) || [];
-  let activeCat = "सर्व";
-  function setCat(btn, cat) {
-    document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeCat = cat;
-    renderShops();
-  }
-  function renderShops() {
-    const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-    const list = shops.filter(s => (activeCat === "सर्व" || s.cat === activeCat) && ((s.name||"").toLowerCase().includes(q) || (s.addr||"").toLowerCase().includes(q) || (s.offer||"").toLowerCase().includes(q)));
-    document.getElementById("resultCount").textContent = list.length + " ठिकाणे";
-    document.getElementById("listingGrid").innerHTML = list.length === 0 ? "<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;'>सध्या कोणतीही नोंद नाही. 'दुकान नोंदवा' वर क्लिक करून पहिले दुकान जोडा!</p>" : list.map(s => {
-      const cleanPhone = (s.phone||"").replace(/\D/g,'').slice(-10);
-      return `<div class="card"><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.cat}</span></div><p>📍 ${s.addr}</p>${s.offer ? `<div class="offer-box">🎁 ${s.offer}</div>` : ""}<div class="btn-row"><a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a><a class="wa-btn" href="whatsapp://send?phone=91${cleanPhone}&text=नमस्कार, मी Apna Daily वर तुमचे दुकान पाहिले">💬 WhatsApp</a></div></div>`;
-    }).join("");
-  }
-  function saveShop(e) {
-    e.preventDefault();
-    shops.unshift({ name: document.getElementById("sName").value, cat: document.getElementById("sCat").value, addr: document.getElementById("sAddr").value, phone: document.getElementById("sPhone").value, offer: document.getElementById("sOffer").value });
-    localStorage.setItem("apnaDailyV3", JSON.stringify(shops));
-    e.target.reset();
-    document.getElementById('listingModal').classList.remove('open');
-    renderShops();
-    alert("तुमचे दुकान यशस्वीरित्या नोंदवले गेले!");
-  }
-  document.getElementById("searchInput").addEventListener("input", renderShops);
-  renderShops();
+    const SHEET_CSV_URL = "https://google.com";
+    let allShops = [];
+    let currentCategory = 'All';
+
+    function parseCSV(text) {
+        const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+        
+        return lines.slice(1).map(line => {
+            const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+            let obj = {};
+            headers.forEach((header, i) => {
+                let val = values[i] ? values[i].trim() : "";
+                if (val.startsWith('"') && val.endsWith('"')) {
+                    val = val.slice(1, -1);
+                }
+                obj[header] = val;
+            });
+            return obj;
+        });
+    }
+
+    async function loadShops() {
+        try {
+            const response = await fetch(SHEET_CSV_URL);
+            const csvText = await response.text();
+            allShops = parseCSV(csvText);
+            displayShops(allShops);
+        } catch (error) {
+            document.getElementById('shopContainer').innerHTML = 
+                '<div class="loading">माहिती लोड करण्यात अडचण येत आहे. कृपया इंटरनेट तपासा.</div>';
+        }
+    }
+
+    function displayShops(shops) {
+        const container = document.getElementById('shopContainer');
+        if (shops.length === 0) {
+            container.innerHTML = '<div class="loading">कोणतेही दुकान सापडले नाही.</div>';
+            return;
+        }
+
+        container.innerHTML = shops.map(shop => {
+            const name = shop.name || 'दुकानाचे नाव';
+            const category = shop.category || 'General';
+            const area = shop.area || 'हिंगणघाट';
+            const phone = (shop.phone || '').replace(/\D/g, '');
+            const offers = shop.offers || '';
+
+            return `
+                <div class="shop-card">
+                    <div class="shop-header">
+                        <h3 class="shop-name">${name}</h3>
+                        <span class="shop-cat">${category}</span>
+                    </div>
+                    <div class="shop-area">📍 ${area}</div>
+                    ${offers ? `<div class="shop-offer">🎉 ${offers}</div>` : ''}
+                    ${phone ? `
+                    <div class="action-btns">
+                        <a href="tel:${phone}" class="btn btn-call">📞 कॉल करा</a>
+                        <a href="https://wa.me{phone}?text=नमस्कार, मी Apna Daily ॲपवरून तुमची माहिती पाहिली." class="btn btn-wa" target="_blank">💬 WhatsApp</a>
+                    </div>` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function filterCategory(category, btn) {
+        currentCategory = category;
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterShops();
+    }
+
+    function filterShops() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = allShops.filter(shop => {
+            const matchesCat = currentCategory === 'All' || 
+                (shop.category && shop.category.toLowerCase() === currentCategory.toLowerCase());
+            const matchesSearch = 
+                (shop.name && shop.name.toLowerCase().includes(query)) ||
+                (shop.area && shop.area.toLowerCase().includes(query)) ||
+                (shop.offers && shop.offers.toLowerCase().includes(query)) ||
+                (shop.category && shop.category.toLowerCase().includes(query));
+            return matchesCat && matchesSearch;
+        });
+        displayShops(filtered);
+    }
+
+    loadShops();
 </script>
+
 </body>
 </html>
