@@ -95,7 +95,7 @@
   let activeCat = "सर्व";
 
   const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
-  const SHEET_URL = "https://docs" + "about:sanitized" + SHEET_ID + "/gviz/tq?tqx=out:json";
+  const SHEET_URL = ["https://", "https://google.com", "/spreadsheets/d/", SHEET_ID, "/gviz/tq?tqx=out:json"].join("");
 
   fetch(SHEET_URL)
     .then(res => res.text())
@@ -118,7 +118,11 @@
 
   function openWA(num, msg) {
     const clean = (num || "").replace(/\D/g, '').slice(-10);
-    window.location.href = "https://wa" + ".me/91" + clean + "?text=" + encodeURIComponent(msg);
+    if (!clean) {
+      alert("मोबाईल नंबर उपलब्ध नाही.");
+      return;
+    }
+    window.location.href = "whatsapp://send?phone=91" + clean + "&text=" + encodeURIComponent(msg);
   }
 
   function setCat(btn, cat) {
@@ -138,5 +142,3 @@
     }).join("");
   }
 
-  function saveShop(e) {
-    e.preventDefault();
