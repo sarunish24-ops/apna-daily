@@ -46,6 +46,14 @@ form label{display:block;font-size:13px;font-weight:600;margin-top:10px}
 form input,form select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
 footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:20px}
 #statusMessage{text-align:center;font-size:13px;color:#64748b;padding:8px}
+.admin-area{max-width:800px;margin:20px auto;padding:20px;display:none}
+.admin-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:12px 0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.admin-actions button{border:0;border-radius:7px;padding:9px 14px;color:white;font-weight:bold;cursor:pointer}
+.approve-btn{background:#16a34a}
+.reject-btn{background:#dc2626}
+.admin-login{background:transparent;color:#64748b;border:0;text-decoration:underline;font-size:12px;cursor:pointer;margin-top:8px}
+.admin-status{font-size:12px;color:#64748b;margin-top:5px}
 </style>
 </head>
 
@@ -60,7 +68,6 @@ footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1p
 </header>
 
 <main>
-
 <section class="hero">
 <span class="eyebrow">HINGANGHAT • LOCAL FIRST</span>
 <h1>आपल्या शहरातलं <em>सगळं काही, एका ठिकाणी.</em></h1>
@@ -96,10 +103,19 @@ footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1p
 <button class="primary-btn" onclick="document.getElementById('listingModal').classList.add('open')">दुकान नोंदवा →</button><br>
 <a href="tel:8208296962" style="display:inline-block;margin-top:10px;color:#102a43;font-weight:bold;font-size:14px;text-decoration:none">📞 थेट संपर्क: 8208296962</a>
 </section>
-
 </main>
 
-<footer>© 2026 Apna Daily • हिंगणघाट</footer>
+<section class="admin-area" id="adminArea">
+<h2>Admin Panel</h2>
+<p id="adminInfo"></p>
+<div id="adminList"></div>
+<button class="primary-btn" onclick="adminLogout()">Admin Logout</button>
+</section>
+
+<footer>
+© 2026 Apna Daily • हिंगणघाट<br>
+<button class="admin-login" onclick="adminLogin()">Admin Login</button>
+</footer>
 
 <div class="modal" id="listingModal">
 <div class="modal-panel">
@@ -107,11 +123,9 @@ footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1p
 <h2>तुमचे दुकान नोंदवा</h2>
 
 <form id="shopForm" onsubmit="saveShop(event)">
-
 <label>दुकान / व्यवसायाचे नाव
 <input id="sName" required placeholder="उदा. श्री स्वामी समर्थ किराणा">
 </label>
-
 <label>कॅटेगरी
 <select id="sCat" required>
 <option value="">निवडा</option>
@@ -122,19 +136,15 @@ footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1p
 <option>इतर</option>
 </select>
 </label>
-
 <label>पत्ता / परिसर
 <input id="sAddr" required placeholder="उदा. हिंगणघाट">
 </label>
-
 <label>मोबाईल नंबर
 <input id="sPhone" required type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकी नंबर">
 </label>
-
 <label>ऑफर / माहिती
 <input id="sOffer" placeholder="उदा. आजच्या खास ऑफर्स">
 </label>
-
 <button class="primary-btn full" id="saveButton" type="submit">नोंद सेव्ह करा</button>
 </form>
 </div>
@@ -144,173 +154,264 @@ footer{text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1p
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  onSnapshot,
-  serverTimestamp
+ getFirestore, collection, addDoc, onSnapshot, serverTimestamp,
+ query, where, doc, updateDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import {
-  getAuth,
-  signInAnonymously
+ getAuth, signInAnonymously, GoogleAuthProvider,
+ signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC_ZAOOXOFZqB-n-e2inQ5wvrzbAVDhZec",
-  authDomain: "apna-daily.firebaseapp.com",
-  projectId: "apna-daily",
-  storageBucket: "apna-daily.firebasestorage.app",
-  messagingSenderId: "261873286494",
-  appId: "1:261873286494:web:b86e5735f9f128804923cf"
+ apiKey: "AIzaSyC_ZAOOXOFZqB-n-e2inQ5wvrzbAVDhZec",
+ authDomain: "apna-daily.firebaseapp.com",
+ projectId: "apna-daily",
+ storageBucket: "apna-daily.firebasestorage.app",
+ messagingSenderId: "261873286494",
+ appId: "1:261873286494:web:b86e5735f9f128804923cf"
 };
 
+const ADMIN_EMAIL = "nitinikhil.warbhe@gmail.com";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
 let shops = [];
 let activeCat = "सर्व";
+let isAdmin = false;
+let unsubscribeShops = null;
+let anonymousStarting = false;
 
 function setStatus(message) {
-  document.getElementById("statusMessage").textContent = message;
+ document.getElementById("statusMessage").textContent = message;
+}
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
 window.setCat = function(btn,cat) {
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  activeCat=cat;
-  renderShops();
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ activeCat=cat;
+ renderShops();
 };
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
 
 window.renderShops = function() {
-  const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+ const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
 
-  const list=shops.filter(s=>
-    (activeCat==="सर्व"||s.cat===activeCat)&&
-    (
-      (s.name||"").toLowerCase().includes(q)||
-      (s.addr||"").toLowerCase().includes(q)||
-      (s.offer||"").toLowerCase().includes(q)
-    )
-  );
+ const list=shops.filter(s=>
+  (activeCat==="सर्व"||s.cat===activeCat)&&
+  (
+   (s.name||"").toLowerCase().includes(q)||
+   (s.addr||"").toLowerCase().includes(q)||
+   (s.offer||"").toLowerCase().includes(q)
+  )
+ );
 
-  document.getElementById("resultCount").textContent=list.length+" ठिकाणे";
+ document.getElementById("resultCount").textContent=list.length+" ठिकाणे";
+ const grid=document.getElementById("listingGrid");
 
-  const grid=document.getElementById("listingGrid");
+ if(list.length===0) {
+  grid.innerHTML="<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;'>सध्या कोणतीही नोंद नाही. 'दुकान नोंदवा' वर क्लिक करून पहिले दुकान जोडा!</p>";
+  return;
+ }
 
-  if(list.length===0) {
-    grid.innerHTML="<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;'>सध्या कोणतीही नोंद नाही. 'दुकान नोंदवा' वर क्लिक करून पहिले दुकान जोडा!</p>";
-    return;
-  }
+ grid.innerHTML=list.map(s=>{
+  const cleanPhone=(s.phone||"").replace(/\D/g,"").slice(-10);
+  const safeName=escapeHTML(s.name);
+  const safeCat=escapeHTML(s.cat);
+  const safeAddr=escapeHTML(s.addr);
+  const safeOffer=escapeHTML(s.offer);
 
-  grid.innerHTML=list.map(s=>{
-    const cleanPhone=(s.phone||"").replace(/\D/g,"").slice(-10);
-    const safeName=escapeHTML(s.name||"");
-    const safeCat=escapeHTML(s.cat||"");
-    const safeAddr=escapeHTML(s.addr||"");
-    const safeOffer=escapeHTML(s.offer||"");
-
-    return `
-      <div class="card">
-        <div class="card-top">
-          <h3>${safeName}</h3>
-          <span class="badge">${safeCat}</span>
-        </div>
-        <p>📍 ${safeAddr}</p>
-        ${safeOffer?`<div class="offer-box">🎁 ${safeOffer}</div>`:""}
-        <div class="btn-row">
-          <a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a>
-          <a class="wa-btn" href="https://wa.me/91${cleanPhone}" target="_blank" rel="noopener">💬 WhatsApp</a>
-        </div>
-      </div>
-    `;
-  }).join("");
+  return `
+   <div class="card">
+    <div class="card-top">
+     <h3>${safeName}</h3>
+     <span class="badge">${safeCat}</span>
+    </div>
+    <p>📍 ${safeAddr}</p>
+    ${safeOffer?`<div class="offer-box">🎁 ${safeOffer}</div>`:""}
+    <div class="btn-row">
+     <a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a>
+     <a class="wa-btn" href="https://wa.me/91${cleanPhone}" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+   </div>
+  `;
+ }).join("");
 };
 
+function renderAdminPanel() {
+ const area=document.getElementById("adminArea");
+ const list=document.getElementById("adminList");
+ area.style.display=isAdmin?"block":"none";
+ if(!isAdmin) return;
+
+ document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे. दुकानांना मंजुरी द्या.";
+ if(shops.length===0) {
+  list.innerHTML="<p>सध्या कोणत्याही दुकानाची नोंद नाही.</p>";
+  return;
+ }
+
+ list.innerHTML=shops.map(s=>{
+  const status=s.status||"जुनी नोंद";
+  return `
+   <div class="admin-card">
+    <h3>${escapeHTML(s.name)}</h3>
+    <p>कॅटेगरी: ${escapeHTML(s.cat)}</p>
+    <p>पत्ता: ${escapeHTML(s.addr)}</p>
+    <p>मोबाईल: ${escapeHTML(s.phone)}</p>
+    <p>ऑफर: ${escapeHTML(s.offer)}</p>
+    <p class="admin-status">स्थिती: ${escapeHTML(status)}</p>
+    <div class="admin-actions">
+     <button class="approve-btn" onclick="changeShopStatus('${s.id}','approved')">Approve</button>
+     <button class="reject-btn" onclick="changeShopStatus('${s.id}','rejected')">Reject</button>
+    </div>
+   </div>
+  `;
+ }).join("");
+}
+
+function listenToShops(user) {
+ if(unsubscribeShops) unsubscribeShops();
+
+ const shopsRef=collection(db,"shops");
+ const shopQuery=isAdmin ? shopsRef : query(shopsRef,where("status","==","approved"));
+
+ setStatus("दुकानांची माहिती लोड होत आहे...");
+
+ unsubscribeShops=onSnapshot(shopQuery,snapshot=>{
+  shops=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+
+  shops.sort((a,b)=>{
+   const timeA=a.createdAt?.toMillis?.()||0;
+   const timeB=b.createdAt?.toMillis?.()||0;
+   return timeB-timeA;
+  });
+
+  setStatus("सर्व दुकानांची माहिती अपडेट आहे.");
+  renderShops();
+  renderAdminPanel();
+ },error=>{
+  console.error("Read error:",error);
+  setStatus("माहिती लोड होत नाही: "+error.message);
+ });
+}
+
 window.saveShop = async function(e) {
-  e.preventDefault();
+ e.preventDefault();
 
-  const button=document.getElementById("saveButton");
-  button.disabled=true;
-  button.textContent="सेव्ह होत आहे...";
+ const button=document.getElementById("saveButton");
+ button.disabled=true;
+ button.textContent="सेव्ह होत आहे...";
 
-  const shop={
-    name:document.getElementById("sName").value.trim(),
-    cat:document.getElementById("sCat").value,
-    addr:document.getElementById("sAddr").value.trim(),
-    phone:document.getElementById("sPhone").value.trim(),
-    offer:document.getElementById("sOffer").value.trim(),
-    createdAt:serverTimestamp()
-  };
+ const shop={
+  name:document.getElementById("sName").value.trim(),
+  cat:document.getElementById("sCat").value,
+  addr:document.getElementById("sAddr").value.trim(),
+  phone:document.getElementById("sPhone").value.trim(),
+  offer:document.getElementById("sOffer").value.trim(),
+  status:"pending",
+  createdAt:serverTimestamp()
+ };
 
-  try {
-    await addDoc(collection(db,"shops"),shop);
+ try {
+  await addDoc(collection(db,"shops"),shop);
+  document.getElementById("shopForm").reset();
+  document.getElementById("listingModal").classList.remove("open");
+  alert("तुमची नोंद मिळाली आहे. Admin मंजुरीनंतर दुकान वेबसाइटवर दिसेल.");
+ } catch(error) {
+  console.error("Save error:",error);
+  alert("दुकान सेव्ह झाले नाही. Error: "+error.message);
+ } finally {
+  button.disabled=false;
+  button.textContent="नोंद सेव्ह करा";
+ }
+};
 
-    document.getElementById("shopForm").reset();
-    document.getElementById("listingModal").classList.remove("open");
+window.adminLogin = async function() {
+ try {
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  await signInWithRedirect(auth,provider);
+ } catch(error) {
+  console.error("Admin login error:",error);
+  alert("Admin Login झाले नाही: "+error.message);
+ }
+};
 
-    activeCat="सर्व";
-    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-    document.querySelector(".category").classList.add("active");
-    document.getElementById("searchInput").value="";
+window.adminLogout = async function() {
+ try {
+  await signOut(auth);
+  alert("Admin Logout झाले.");
+ } catch(error) {
+  alert("Logout error: "+error.message);
+ }
+};
 
-    renderShops();
-    alert("तुमचे दुकान यशस्वीरित्या नोंदवले गेले!");
+window.changeShopStatus = async function(shopId,status) {
+ if(!isAdmin) {
+  alert("फक्त Admin ही कृती करू शकतो.");
+  return;
+ }
 
-  } catch(error) {
-    console.error("Save error:",error);
-    alert("दुकान सेव्ह झाले नाही. इंटरनेट, Authentication आणि Firestore Rules तपासा. Error: "+error.message);
-  } finally {
-    button.disabled=false;
-    button.textContent="नोंद सेव्ह करा";
-  }
+ const message=status==="approved"?"हे दुकान Approve करायचे आहे का?":"हे दुकान Reject करायचे आहे का?";
+ if(!confirm(message)) return;
+
+ try {
+  await updateDoc(doc(db,"shops",shopId),{status:status});
+  alert(status==="approved"?"दुकान मंजूर झाले!":"दुकान Reject झाले.");
+ } catch(error) {
+  console.error("Update error:",error);
+  alert("बदल सेव्ह झाला नाही: "+error.message);
+ }
 };
 
 document.getElementById("searchInput").addEventListener("input",renderShops);
 
 async function startApnaDaily() {
-  try {
-    await signInAnonymously(auth);
+ try {
+  await getRedirectResult(auth);
+ } catch(error) {
+  console.error("Google redirect result:",error);
+  alert("Google Login मध्ये अडचण: "+error.message);
+ }
 
-    setStatus("दुकानांची माहिती लोड होत आहे...");
-
-    onSnapshot(collection(db,"shops"),snapshot=>{
-      shops=snapshot.docs.map(doc=>({
-        id:doc.id,
-        ...doc.data()
-      }));
-
-      shops.sort((a,b)=>{
-        const timeA=a.createdAt?.toMillis?.()||0;
-        const timeB=b.createdAt?.toMillis?.()||0;
-        return timeB-timeA;
-      });
-
-      setStatus("सर्व दुकानांची माहिती अपडेट आहे.");
-      renderShops();
-
-    },error=>{
-      console.error("Read error:",error);
-      setStatus("माहिती लोड होत नाही: "+error.message);
-    });
-
-  } catch(error) {
-    console.error("Firebase start error:",error);
-    setStatus("Firebase जोडताना अडचण आली: "+error.message);
-    document.getElementById("listingGrid").innerHTML=
-      "<p style='padding:20px;text-align:center;color:#b91c1c'>Firebase कनेक्शन झाले नाही. कृपया Authentication आणि इंटरनेट तपासा.</p>";
+ onAuthStateChanged(auth,async user=>{
+  if(!user) {
+   isAdmin=false;
+   renderAdminPanel();
+   if(!anonymousStarting) {
+    anonymousStarting=true;
+    try {
+     await signInAnonymously(auth);
+    } catch(error) {
+     console.error("Anonymous login error:",error);
+     setStatus("Authentication मध्ये अडचण: "+error.message);
+    } finally {
+     anonymousStarting=false;
+    }
+   }
+   return;
   }
+
+  if(user.email) {
+   if(user.email.toLowerCase()===ADMIN_EMAIL && user.emailVerified) {
+    isAdmin=true;
+    listenToShops(user);
+   } else {
+    isAdmin=false;
+    alert("हा Google account Admin साठी अधिकृत नाही.");
+    await signOut(auth);
+   }
+  } else {
+   isAdmin=false;
+   listenToShops(user);
+  }
+ });
 }
 
 renderShops();
