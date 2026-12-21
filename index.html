@@ -211,12 +211,13 @@
     async function loadShops() {
         try {
             const response = await fetch(SHEET_CSV_URL);
+            if (!response.ok) throw new Error("Network error");
             const csvText = await response.text();
             allShops = parseCSV(csvText);
             displayShops(allShops);
         } catch (error) {
             document.getElementById('shopContainer').innerHTML = 
-                '<div class="loading">माहिती लोड करण्यात अडचण येत आहे. कृपया इंटरनेट तपासा.</div>';
+                '<div class="loading">माहिती लोड करण्यात अडचण येत आहे. कृपया Google Sheet ला "Anyone with the link" (Viewer) केले आहे का ते तपासा.</div>';
         }
     }
 
