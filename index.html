@@ -95,7 +95,7 @@
   let activeCat = "सर्व";
 
   const SHEET_ID = "1-D7H8QV0mE2xniUSy00Ie0LuAZfoVldB7Pglx0lUWjo";
-  const SHEET_URL = ["https://", "https://google.com", "/spreadsheets/d/", SHEET_ID, "/gviz/tq?tqx=out:json"].join("");
+  const SHEET_URL = "https://docs" + "about:sanitized" + SHEET_ID + "/gviz/tq?tqx=out:json";
 
   fetch(SHEET_URL)
     .then(res => res.text())
@@ -118,11 +118,7 @@
 
   function openWA(num, msg) {
     const clean = (num || "").replace(/\D/g, '').slice(-10);
-    if (!clean) {
-      alert("मोबाईल नंबर उपलब्ध नाही.");
-      return;
-    }
-    window.location.href = "whatsapp://send?phone=91" + clean + "&text=" + encodeURIComponent(msg);
+    window.location.href = "https://wa" + ".me/91" + clean + "?text=" + encodeURIComponent(msg);
   }
 
   function setCat(btn, cat) {
@@ -141,3 +137,6 @@
       return `<div class="card"><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.cat}</span></div><p>📍 ${s.addr}</p>${s.offer ? `<div class="offer-box">🎁 ${s.offer}</div>` : ""}<div class="btn-row"><a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a><button class="wa-btn" onclick="openWA('${cleanPhone}', 'नमस्कार, मी Apna Daily वर तुमचे दुकान पाहिले')">💬 WhatsApp</button></div></div>`;
     }).join("");
   }
+
+  function saveShop(e) {
+    e.preventDefault();
