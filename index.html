@@ -115,6 +115,41 @@ renderShops();
 
 function renderShops(){
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+
+const list=shops.filter(s=>
+(activeCat==="सर्व"||s.cat===activeCat)&&
+((s.name||"").toLowerCase().includes(q)||
+(s.addr||"").toLowerCase().includes(q)||
+(s.offer||"").toLowerCase().includes(q))
+);
+
+document.getElementById("resultCount").textContent=list.length+" ठिकाणे";
+
+document.getElementById("listingGrid").innerHTML=list.length===0?
+"<p style='text-align:center;color:#64748b;padding:24px;background:#fff;border-radius:12px;'>सध्या कोणतीही नोंद नाही.</p>":
+
+list.map(s=>{
+const cleanPhone=(s.phone||"").replace(/\D/g,"").slice(-10);
+const safeName=escapeHTML(s.name||"");
+const safeCat=escapeHTML(s.cat||"");
+const safeAddr=escapeHTML(s.addr||"");
+const safeOffer=escapeHTML(s.offer||"");
+
+return `<div class="card">
+<div class="card-top">
+<h3>${safeName}</h3>
+<span class="badge">${safeCat}</span>
+</div>
+<p>📍 ${safeAddr}</p>
+${safeOffer?`<div class="offer-box">🎁 ${safeOffer}</div>`:""}
+<div class="btn-row">
+<a class="call-btn" href="tel:${cleanPhone}">📞 कॉल करा</a>
+<a class="wa-btn" href="https://wa.me/91${cleanPhone}" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+</div>`;
+}).join("");
+}
+const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
 const list=shops.filter(s=>
 (activeCat==="सर्व"||s.cat===activeCat)&&
 ((s.name||"").toLowerCase().includes(q)||
