@@ -264,11 +264,17 @@ function renderAdminPanel() {
    <p>पत्ता: ${escapeHTML(s.addr)}</p>
    <p>मोबाईल: ${escapeHTML(s.phone)}</p>
    <p>ऑफर: ${escapeHTML(s.offer)}</p>
-   <p class="admin-status">स्थिती: ${escapeHTML(s.status||"जुनी नोंद")}</p>
-   <div class="admin-actions">
-    <button class="approve-btn" onclick="changeShopStatus('${s.id}','approved')">Approve</button>
-    <button class="reject-btn" onclick="changeShopStatus('${s.id}','rejected')">Reject</button>
-   </div>
+
+   ${s.status==="approved"
+    ? '<p class="admin-status" style="color:#16a34a;font-weight:bold">✓ Approved</p>'
+    : `
+     <p class="admin-status">स्थिती: ${escapeHTML(s.status||"जुनी नोंद")}</p>
+     <div class="admin-actions">
+      <button class="approve-btn" onclick="changeShopStatus('${s.id}','approved')">Approve</button>
+      <button class="reject-btn" onclick="changeShopStatus('${s.id}','rejected')">Reject</button>
+     </div>
+    `
+   }
   </div>
  `).join("");
 }
