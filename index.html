@@ -8,153 +8,739 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f8fafc;color:#1e293b;line-height:1.5}
 .topbar{background:#102a43;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.brand{color:white;text-decoration:none;font-size:18px;font-weight:bold}.brand small{display:block;font-size:11px;color:#cbd5e1}
+.brand{color:white;text-decoration:none;font-size:18px;font-weight:bold}
+.brand small{display:block;font-size:11px;color:#cbd5e1}
 .brand-mark{background:#f97316;padding:6px 10px;border-radius:8px;margin-right:7px}
 .contact-top{background:#25D366;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px}
-.hero{background:#102a43;color:white;text-align:center;padding:30px 16px}.hero h1{font-size:24px;margin:8px}.hero em{color:#fdba74;font-style:normal}
+.hero{background:#102a43;color:white;text-align:center;padding:30px 16px}
+.hero h1{font-size:24px;margin:8px}
+.hero em{color:#fdba74;font-style:normal}
 .search-wrap{display:flex;max-width:480px;margin:16px auto;background:white;border-radius:9px;padding:4px}
-.search-wrap input{flex:1;min-width:0;border:0;padding:10px;font-size:15px;outline:none}.search-wrap button{background:#f97316;color:white;border:0;padding:10px 16px;border-radius:7px}
-.section{max-width:800px;margin:auto;padding:20px}.section-heading{display:flex;justify-content:space-between;margin-bottom:14px}
-.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.category{white-space:nowrap;background:white;border:1px solid #cbd5e1;padding:8px 13px;border-radius:20px}
-.category.active{background:#102a43;color:white}.listing-grid{display:grid;gap:12px;margin-top:15px}
+.search-wrap input{flex:1;min-width:0;border:0;padding:10px;font-size:15px;outline:none}
+.search-wrap button{background:#f97316;color:white;border:0;padding:10px 16px;border-radius:7px}
+.section{max-width:800px;margin:auto;padding:20px}
+.section-heading{display:flex;justify-content:space-between;margin-bottom:14px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.category{white-space:nowrap;background:white;border:1px solid #cbd5e1;padding:8px 13px;border-radius:20px}
+.category.active{background:#102a43;color:white}
+.listing-grid{display:grid;gap:12px;margin-top:15px}
 .card{background:white;padding:16px;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 2px 5px #00000008}
-.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.badge{background:#ffedd5;color:#c2410c;padding:3px 10px;border-radius:15px;font-size:12px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{background:#ffedd5;color:#c2410c;padding:3px 10px;border-radius:15px;font-size:12px}
 .offer-box{background:#f0fdf4;color:#166534;padding:7px;margin:8px 0;border-radius:6px;font-size:13px}
-.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.call-btn,.wa-btn{color:white;text-decoration:none;padding:8px 13px;border-radius:8px;font-size:13px;font-weight:bold}
-.call-btn{background:#16a34a}.wa-btn{background:#25D366}.join-banner{background:#fff7ed;border:1px solid #fed7aa;margin:10px 20px;padding:20px;border-radius:14px;text-align:center}
+.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.call-btn,.wa-btn{color:white;text-decoration:none;padding:8px 13px;border-radius:8px;font-size:13px;font-weight:bold}
+.call-btn{background:#16a34a}
+.wa-btn{background:#25D366}
+.join-banner{background:#fff7ed;border:1px solid #fed7aa;margin:10px 20px;padding:20px;border-radius:14px;text-align:center}
 .primary-btn{background:#f97316;color:white;border:0;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:10px}
-.primary-btn:disabled{opacity:.6}.full{width:100%}.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:15px;z-index:50}
-.modal.open{display:grid}.modal-panel{background:white;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative}
+.primary-btn:disabled{opacity:.6}
+.full{width:100%}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:15px;z-index:50}
+.modal.open{display:grid}
+.modal-panel{background:white;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative}
 .close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:25px}
-form label{display:block;font-size:13px;font-weight:bold;margin-top:10px}form input,form select,form textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
+form label{display:block;font-size:13px;font-weight:bold;margin-top:10px}
+form input,form select,form textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
 footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:20px}
-#statusMessage{text-align:center;font-size:13px;color:#64748b;padding:8px}.admin-area{max-width:800px;margin:20px auto;padding:20px;display:none}
+#statusMessage{text-align:center;font-size:13px;color:#64748b;padding:8px}
+.admin-area{max-width:800px;margin:20px auto;padding:20px;display:none}
 .admin-card{background:white;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:12px 0}
-.admin-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.admin-actions button{border:0;padding:9px 12px;color:white;border-radius:7px}
-.approve-btn{background:#16a34a}.reject-btn{background:#dc2626}.renew-btn{background:#2563eb}.suspend-btn{background:#7c3aed}.delete-btn{background:#475569}
-.admin-login{background:none;border:0;color:#64748b;text-decoration:underline;margin:8px 6px;cursor:pointer}.new-heading{margin-top:22px;margin-bottom:8px}
-.small-note{font-size:12px;color:#64748b;margin-top:7px}.owner-area{max-width:800px;margin:20px auto;padding:20px;display:none}
+.admin-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.admin-actions button{border:0;padding:9px 14px;color:white;border-radius:7px;cursor:pointer}
+.approve-btn{background:#16a34a}
+.reject-btn{background:#dc2626}
+.renew-btn{background:#2563eb}
+.suspend-btn{background:#64748b}
+.delete-btn{background:#991b1b}
+.admin-login{background:none;border:0;color:#64748b;text-decoration:underline;margin-top:8px}
+.new-heading{margin-top:22px;margin-bottom:8px}
+.owner-area{max-width:800px;margin:20px auto;padding:20px;display:none}
+.owner-card{background:white;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:12px 0}
+.small-note{font-size:12px;color:#64748b;margin-top:8px}
 </style>
 </head>
 <body>
+
 <header class="topbar">
-<a class="brand" href="#"><span class="brand-mark">A</span>Apna Daily<small>हिंगणघाटची स्मार्ट डायरेक्टरी</small></a>
-<a class="contact-top" href="https://wa.me/918208296962" target="_blank" rel="noopener">💬 जाहिरात करा</a>
+<a class="brand" href="#">
+<span class="brand-mark">A</span>Apna Daily
+<small>हिंगणघाटची स्मार्ट डायरेक्टरी</small>
+</a>
+<a class="contact-top" href="https://wa.me/918208296962" target="_blank">💬 जाहिरात करा</a>
 </header>
+
 <main>
-<section class="hero"><span>HINGANGHAT • LOCAL FIRST</span><h1>आपल्या शहरातलं <em>सगळं काही!</em></h1>
-<div class="search-wrap"><input id="searchInput" placeholder="दुकान किंवा सेवा शोधा..."><button onclick="renderShops()">शोधा</button></div></section>
-<section class="section">
-<div class="section-heading"><h2>काय शोधत आहात?</h2><span id="resultCount">0 ठिकाणे</span></div>
-<div class="categories">
-<button class="category active" onclick="setCat(this,'सर्व')">✨ सर्व</button><button class="category" onclick="setCat(this,'किराणा')">🛒 किराणा</button>
-<button class="category" onclick="setCat(this,'फॅशन')">👗 फॅशन</button><button class="category" onclick="setCat(this,'खाणे')">🍽️ खाणे</button>
-<button class="category" onclick="setCat(this,'सेवा')">🛠️ सेवा</button><button class="category" onclick="setCat(this,'इतर')">📦 इतर</button>
+<section class="hero">
+<span>HINGANGHAT • LOCAL FIRST</span>
+<h1>आपल्या शहरातलं <em>सगळं काही!</em></h1>
+<div class="search-wrap">
+<input id="searchInput" placeholder="दुकान किंवा सेवा शोधा...">
+<button onclick="renderShops()">शोधा</button>
 </div>
-<p id="statusMessage">माहिती लोड होत आहे...</p><div class="listing-grid" id="listingGrid"></div>
 </section>
-<section class="join-banner"><h2>तुमचा व्यवसाय हजारो लोकांपर्यंत पोहोचवा</h2><p>Apna Daily वर दुकानाची नोंदणी करा.</p>
-<button class="primary-btn" onclick="openModal('listingModal')">दुकान नोंदवा →</button><br><a href="tel:8208296962" style="display:inline-block;margin-top:10px;color:#102a43;text-decoration:none">📞 8208296962</a></section>
+
 <section class="section">
-<h2>💼 नोकरीच्या संधी (Jobs)</h2><p style="font-size:13px;color:#64748b">हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
-<button class="primary-btn" onclick="openModal('jobModal')">+ नोकरीची जाहिरात टाका</button><div id="jobsGrid" class="listing-grid"></div>
-<h2 class="new-heading">🛍️ Buy / Sell / Rent</h2><p style="font-size:13px;color:#64748b">वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
-<button class="primary-btn" onclick="openModal('marketModal')">+ नवीन जाहिरात टाका</button><div id="marketGrid" class="listing-grid"></div>
-<h2 class="new-heading">🛠️ Local Services</h2><p style="font-size:13px;color:#64748b">इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
-<button class="primary-btn" onclick="openModal('serviceModal')">+ सेवा नोंदवा</button><div id="servicesGrid" class="listing-grid"></div>
-</section></main>
+<div class="section-heading">
+<h2>काय शोधत आहात?</h2>
+<span id="resultCount">0 ठिकाणे</span>
+</div>
+<div class="categories">
+<button class="category active" onclick="setCat(this,'सर्व')">✨ सर्व</button>
+<button class="category" onclick="setCat(this,'किराणा')">🛒 किराणा</button>
+<button class="category" onclick="setCat(this,'फॅशन')">👗 फॅशन</button>
+<button class="category" onclick="setCat(this,'खाणे')">🍽️ खाणे</button>
+<button class="category" onclick="setCat(this,'सेवा')">🛠️ सेवा</button>
+<button class="category" onclick="setCat(this,'इतर')">📦 इतर</button>
+</div>
+<p id="statusMessage">माहिती लोड होत आहे...</p>
+<div class="listing-grid" id="listingGrid"></div>
+</section>
+
+<section class="join-banner">
+<h2>तुमचा व्यवसाय हजारो लोकांपर्यंत पोहोचवा</h2>
+<p>Apna Daily वर दुकानाची नोंदणी करा.</p>
+<button class="primary-btn" onclick="openModal('listingModal')">दुकान नोंदवा →</button>
+<br><a href="tel:8208296962" style="display:inline-block;margin-top:10px;color:#102a43;text-decoration:none">📞 8208296962</a>
+</section>
+
+<section class="section">
+<h2>💼 नोकरीच्या संधी (Jobs)</h2>
+<p style="font-size:13px;color:#64748b">हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
+<button class="primary-btn" onclick="openModal('jobModal')">+ नोकरीची जाहिरात टाका</button>
+<div id="jobsGrid" class="listing-grid"></div>
+
+<h2 class="new-heading">🛍️ Buy / Sell / Rent</h2>
+<p style="font-size:13px;color:#64748b">वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
+<button class="primary-btn" onclick="openModal('marketModal')">+ नवीन जाहिरात टाका</button>
+<div id="marketGrid" class="listing-grid"></div>
+
+<h2 class="new-heading">🛠️ Local Services</h2>
+<p style="font-size:13px;color:#64748b">इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
+<button class="primary-btn" onclick="openModal('serviceModal')">+ सेवा नोंदवा</button>
+<div id="servicesGrid" class="listing-grid"></div>
+</section>
+</main>
+
+<section class="owner-area" id="ownerArea">
+<h2>Owner Panel</h2>
+<p id="ownerInfo"></p>
+<div id="ownerListings"></div>
+<button class="primary-btn" onclick="ownerLogout()">Owner Logout</button>
+</section>
 
 <section class="admin-area" id="adminArea">
-<h2>Admin Panel</h2><p id="adminInfo"></p>
-<p class="small-note">जुन्या Approved नोंदींना एकदाच 30 दिवस देण्यासाठी खालील बटण वापरा. नवीन Rules लागू करण्यापूर्वी migration पूर्ण करा.</p>
+<h2>Admin Panel</h2>
+<p id="adminInfo"></p>
+<p class="small-note">प्रत्येक जाहिरातीची मुदत 30 दिवस आहे.</p>
 <button class="primary-btn" onclick="migrateOldListings()">जुन्या नोंदींना 30 दिवस द्या</button>
-<h3 class="new-heading">दुकाने</h3><div id="adminList"></div>
-<h3 class="new-heading">Jobs Approval</h3><div id="adminJobs"></div>
-<h3 class="new-heading">Marketplace Approval</h3><div id="adminMarket"></div>
-<h3 class="new-heading">Services Approval</h3><div id="adminServices"></div>
+<h3 class="new-heading">दुकाने</h3>
+<div id="adminList"></div>
+<h3 class="new-heading">Jobs Approval</h3>
+<div id="adminJobs"></div>
+<h3 class="new-heading">Marketplace Approval</h3>
+<div id="adminMarket"></div>
+<h3 class="new-heading">Services Approval</h3>
+<div id="adminServices"></div>
 <button class="primary-btn" onclick="adminLogout()">Admin Logout</button>
 </section>
-<section class="owner-area" id="ownerArea">
-<h2>माझ्या जाहिराती</h2><p class="small-note">बदल केल्यावर नोंद पुन्हा Admin मंजुरीसाठी जाईल.</p><div id="ownerList"></div>
-<button class="primary-btn" onclick="ownerLogout()">Logout</button>
-</section>
-<footer>© 2026 Apna Daily • हिंगणघाट<br>
+
+<footer>
+© 2026 Apna Daily • हिंगणघाट<br>
 <button class="admin-login" onclick="adminLogin()">Admin Login</button>
-<button class="admin-login" onclick="ownerLogin()">Owner Login</button></footer>
+<br><button class="admin-login" onclick="ownerLogin()">Owner Login</button>
+</footer>
 
-<div class="modal" id="listingModal"><div class="modal-panel"><button class="close" onclick="closeModal('listingModal')">×</button><h2>तुमचे दुकान नोंदवा</h2>
+<!-- SHOP FORM -->
+<div class="modal" id="listingModal">
+<div class="modal-panel">
+<button class="close" onclick="closeModal('listingModal')">×</button>
+<h2>तुमचे दुकान नोंदवा</h2>
 <form id="shopForm" onsubmit="saveShop(event)">
-<label>दुकानाचे नाव<input id="sName" required></label><label>कॅटेगरी<select id="sCat" required><option value="">निवडा</option><option>किराणा</option><option>फॅशन</option><option>खाणे</option><option>सेवा</option><option>इतर</option></select></label>
-<label>पत्ता<input id="sAddr" required></label><label>मोबाईल नंबर<input id="sPhone" type="tel" maxlength="10" pattern="[0-9]{10}" required></label>
-<label>ऑफर / माहिती<input id="sOffer"></label><button class="primary-btn full" id="saveButton">नोंद सेव्ह करा</button></form></div></div>
+<label>दुकानाचे नाव<input id="sName" required></label>
+<label>कॅटेगरी
+<select id="sCat" required>
+<option value="">निवडा</option><option>किराणा</option><option>फॅशन</option><option>खाणे</option><option>सेवा</option><option>इतर</option>
+</select></label>
+<label>पत्ता<input id="sAddr" required></label>
+<label>मोबाईल नंबर<input id="sPhone" type="tel" maxlength="10" pattern="[0-9]{10}" required></label>
+<label>ऑफर / माहिती<input id="sOffer"></label>
+<button class="primary-btn full" id="saveButton">नोंद सेव्ह करा</button>
+</form>
+</div>
+</div>
 
-<div class="modal" id="jobModal"><div class="modal-panel"><button class="close" onclick="closeModal('jobModal')">×</button><h2>💼 नोकरीची जाहिरात</h2>
-<form onsubmit="saveNewPost(event,'jobs')"><label>कंपनी / दुकानदाराचे नाव<input name="name" required></label><label>नोकरीचे पद<input name="title" required placeholder="उदा. Salesman"></label>
-<label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label><label>पत्ता<input name="address" required></label>
-<label>नोकरीची माहिती<textarea name="description" rows="3"></textarea></label><button class="primary-btn full">जाहिरात पाठवा</button></form></div></div>
-<div class="modal" id="marketModal"><div class="modal-panel"><button class="close" onclick="closeModal('marketModal')">×</button><h2>🛍️ Buy / Sell / Rent</h2>
-<form onsubmit="saveNewPost(event,'marketplace')"><label>तुमचे नाव<input name="name" required></label><label>जाहिरातीचा प्रकार<select name="type" required><option value="">निवडा</option><option value="Buy">खरेदी</option><option value="Sell">विक्री</option><option value="Rent">भाड्याने</option></select></label>
-<label>वस्तूचे नाव<input name="title" required></label><label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label><label>पत्ता<input name="address" required></label>
-<label>वस्तूची माहिती<textarea name="description" rows="3"></textarea></label><button class="primary-btn full">जाहिरात पाठवा</button></form></div></div>
-<div class="modal" id="serviceModal"><div class="modal-panel"><button class="close" onclick="closeModal('serviceModal')">×</button><h2>🛠️ Local Service नोंदवा</h2>
-<form onsubmit="saveNewPost(event,'services')"><label>तुमचे नाव<input name="name" required></label><label>सेवेचे नाव<input name="title" required placeholder="उदा. Electrician"></label>
-<label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label><label>पत्ता<input name="address" required></label>
-<label>सेवेची माहिती<textarea name="description" rows="3"></textarea></label><button class="primary-btn full">सेवा नोंदवा</button></form></div></div>
+<!-- JOB FORM -->
+<div class="modal" id="jobModal">
+<div class="modal-panel">
+<button class="close" onclick="closeModal('jobModal')">×</button>
+<h2>💼 नोकरीची जाहिरात</h2>
+<form onsubmit="saveNewPost(event,'jobs')">
+<label>कंपनी / दुकानदाराचे नाव<input name="name" required></label>
+<label>नोकरीचे पद<input name="title" required placeholder="उदा. Salesman"></label>
+<label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
+<label>पत्ता<input name="address" required></label>
+<label>नोकरीची माहिती<textarea name="description" rows="3"></textarea></label>
+<button class="primary-btn full">जाहिरात पाठवा</button>
+</form>
+</div>
+</div>
 
-<div class="modal" id="ownerEditModal"><div class="modal-panel"><button class="close" onclick="closeModal('ownerEditModal')">×</button><h2>माहिती Edit करा</h2>
-<form id="ownerEditForm" onsubmit="saveOwnerEdit(event)"><input type="hidden" id="editType"><input type="hidden" id="editId">
-<div id="ownerEditFields"></div><button class="primary-btn full">बदल सेव्ह करा</button></form></div></div>
+<!-- MARKET FORM -->
+<div class="modal" id="marketModal">
+<div class="modal-panel">
+<button class="close" onclick="closeModal('marketModal')">×</button>
+<h2>🛍️ Buy / Sell / Rent</h2>
+<form onsubmit="saveNewPost(event,'marketplace')">
+<label>तुमचे नाव<input name="name" required></label>
+<label>जाहिरातीचा प्रकार
+<select name="type" required>
+<option value="">निवडा</option><option value="Buy">खरेदी</option><option value="Sell">विक्री</option><option value="Rent">भाड्याने</option>
+</select></label>
+<label>वस्तूचे नाव<input name="title" required></label>
+<label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
+<label>पत्ता<input name="address" required></label>
+<label>वस्तूची माहिती<textarea name="description" rows="3"></textarea></label>
+<button class="primary-btn full">जाहिरात पाठवा</button>
+</form>
+</div>
+</div>
+
+<!-- SERVICE FORM -->
+<div class="modal" id="serviceModal">
+<div class="modal-panel">
+<button class="close" onclick="closeModal('serviceModal')">×</button>
+<h2>🛠️ Local Service नोंदवा</h2>
+<form onsubmit="saveNewPost(event,'services')">
+<label>तुमचे नाव<input name="name" required></label>
+<label>सेवेचे नाव<input name="title" required placeholder="उदा. Electrician"></label>
+<label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
+<label>पत्ता<input name="address" required></label>
+<label>सेवेची माहिती<textarea name="description" rows="3"></textarea></label>
+<button class="primary-btn full">सेवा नोंदवा</button>
+</form>
+</div>
+</div>
+
+<!-- OWNER EDIT FORM -->
+<div class="modal" id="editModal">
+<div class="modal-panel">
+<button class="close" onclick="closeModal('editModal')">×</button>
+<h2>तुमची जाहिरात Edit करा</h2>
+<form id="editForm" onsubmit="saveOwnerEdit(event)">
+<label>नाव<input id="eName" required></label>
+<label>शीर्षक / दुकानाचे नाव<input id="eTitle"></label>
+<label>कॅटेगरी<input id="eCat"></label>
+<label>मोबाईल नंबर<input id="ePhone" type="tel" maxlength="10" required></label>
+<label>पत्ता<input id="eAddress" required></label>
+<label>ऑफर / माहिती<textarea id="eDescription" rows="3"></textarea></label>
+<label>Buy / Sell / Rent प्रकार
+<select id="eType"><option value="Buy">Buy</option><option value="Sell">Sell</option><option value="Rent">Rent</option></select>
+</label>
+<button class="primary-btn full">बदल सेव्ह करा</button>
+</form>
+</div>
+</div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getFirestore,collection,addDoc,onSnapshot,serverTimestamp,query,where,doc,updateDoc,getDocs,getDoc,Timestamp,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getAuth,signInAnonymously,signInWithEmailAndPassword,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,getIdTokenResult,sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig={apiKey:"AIzaSyC_ZAAOOXOFZqB-n-e2inQ5wvrzbAVDhZec",authDomain:"apna-daily.firebaseapp.com",projectId:"apna-daily",storageBucket:"apna-daily.firebasestorage.app",messagingSenderId:"261873286494",appId:"1:261873286494:web:b86e5735f9f128804923cf"};
+import {
+getFirestore,collection,addDoc,onSnapshot,serverTimestamp,
+query,where,doc,updateDoc,deleteDoc,Timestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+getAuth,signInAnonymously,signInWithEmailAndPassword,
+onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,
+getIdTokenResult,sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyC_ZAAOOXOFZqB-n-e2inQ5wvrzbAVDhZec",
+authDomain:"apna-daily.firebaseapp.com",
+projectId:"apna-daily",
+storageBucket:"apna-daily.firebasestorage.app",
+messagingSenderId:"261873286494",
+appId:"1:261873286494:web:b86e5735f9f128804923cf"
+};
+
 const ADMIN_EMAIL="nitinikhil.warbhe@gmail.com";
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-let shops=[],jobs=[],marketplace=[],services=[],ownerListings=[],activeCat="सर्व",isAdmin=false,ownerMode=false,ownerUid=null,unsubscribers=[],authStarted=false,anonymousStarting=false;
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
-function setStatus(m){document.getElementById("statusMessage").textContent=m}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const TYPES=["shops","jobs","marketplace","services"];
+const DAYS=30;
+
+let shops=[];
+let jobs=[];
+let marketplace=[];
+let services=[];
+let activeCat="सर्व";
+let isAdmin=false;
+let isOwner=false;
+let currentOwner=null;
+let currentEdit=null;
+let unsubscribers=[];
+let ownerUnsubscribers=[];
+let authStarted=false;
+let anonymousStarting=false;
+
+function expiryDate(){
+return Timestamp.fromDate(new Date(Date.now()+DAYS*24*60*60*1000));
+}
+
+function isActive(s){
+return s.status==="approved" &&
+s.activeUntil &&
+s.activeUntil.toMillis()>Date.now();
+}
+
+function setStatus(m){
+document.getElementById("statusMessage").textContent=m;
+}
+
+function escapeHTML(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
 window.openModal=id=>document.getElementById(id).classList.add("open");
 window.closeModal=id=>document.getElementById(id).classList.remove("open");
-window.setCat=(btn,cat)=>{document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeCat=cat;renderShops()};
-window.renderShops=()=>{
- const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
- const list=shops.filter(s=>(activeCat==="सर्व"||s.cat===activeCat)&&[s.name,s.addr,s.offer].some(v=>(v||"").toLowerCase().includes(q)));
- document.getElementById("resultCount").textContent=list.length+" ठिकाणे";const grid=document.getElementById("listingGrid");
- if(!list.length){grid.innerHTML="<p style='padding:20px;text-align:center'>सध्या कोणतीही नोंद नाही.</p>";return}
- grid.innerHTML=list.map(s=>{const p=(s.phone||"").replace(/\D/g,"").slice(-10);return `<div class="card"><div class="card-top"><h3>${esc(s.name)}</h3><span class="badge">${esc(s.cat)}</span></div><p>📍 ${esc(s.addr)}</p>${s.offer?`<div class="offer-box">🎁 ${esc(s.offer)}</div>`:""}<div class="btn-row"><a class="call-btn" href="tel:${p}">📞 कॉल करा</a><a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`}).join("");
+
+window.setCat=(btn,cat)=>{
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+activeCat=cat;
+renderShops();
 };
-window.saveShop=async e=>{e.preventDefault();const btn=document.getElementById("saveButton");btn.disabled=true;try{await addDoc(collection(db,"shops"),{name:document.getElementById("sName").value.trim(),cat:document.getElementById("sCat").value,addr:document.getElementById("sAddr").value.trim(),phone:document.getElementById("sPhone").value.trim(),offer:document.getElementById("sOffer").value.trim(),status:"pending",createdAt:serverTimestamp()});document.getElementById("shopForm").reset();closeModal("listingModal");alert("दुकानाची नोंद मिळाली. Admin मंजुरीनंतर दिसेल.")}catch(err){alert("नोंद सेव्ह झाली नाही: "+err.message)}finally{btn.disabled=false}};
-window.saveNewPost=async(e,type)=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector("button[type='submit'],button:not(.close)");btn.disabled=true;const d=new FormData(form);const post={name:String(d.get("name")||"").trim(),title:String(d.get("title")||"").trim(),phone:String(d.get("phone")||"").trim(),address:String(d.get("address")||"").trim(),description:String(d.get("description")||"").trim(),status:"pending",createdAt:serverTimestamp()};if(type==="marketplace")post.type=String(d.get("type")||"");try{await addDoc(collection(db,type),post);form.reset();closeModal(type==="jobs"?"jobModal":type==="marketplace"?"marketModal":"serviceModal");alert("तुमची जाहिरात Admin कडे मंजुरीसाठी पाठवली आहे.")}catch(err){alert("पोस्ट सेव्ह झाली नाही: "+err.message)}finally{btn.disabled=false}};
-function renderPublicNew(type,data,id){const el=document.getElementById(id);if(!data.length){el.innerHTML="<p style='color:#64748b;padding:12px'>सध्या कोणतीही जाहिरात नाही.</p>";return}el.innerHTML=data.map(s=>{const p=(s.phone||"").replace(/\D/g,"").slice(-10);return `<div class="card"><div class="card-top"><h3>${esc(s.title)}</h3><span class="badge">${esc(type==="marketplace"?s.type:type==="jobs"?"नोकरी":"सेवा")}</span></div><p>👤 ${esc(s.name)}</p><p>📍 ${esc(s.address)}</p>${s.description?`<div class="offer-box">${esc(s.description)}</div>`:""}<div class="btn-row"><a class="call-btn" href="tel:${p}">📞 कॉल करा</a><a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`}).join("")}
-function renderAllPublic(){renderPublicNew("jobs",jobs,"jobsGrid");renderPublicNew("marketplace",marketplace,"marketGrid");renderPublicNew("services",services,"servicesGrid")}
-function expiryText(s){return s.activeUntil?.toDate?s.activeUntil.toDate().toLocaleDateString("en-IN"):"Expiry नाही"}
-function actionButtons(type,s){return `<div class="admin-actions">${s.status!=="approved"?`<button class="approve-btn" onclick="adminSetStatus('${type}','${s.id}','approved')">Approve +30d</button>`:""}<button class="reject-btn" onclick="adminSetStatus('${type}','${s.id}','rejected')">Reject</button><button class="renew-btn" onclick="renewListing('${type}','${s.id}')">Renew +30d</button><button class="suspend-btn" onclick="adminSetStatus('${type}','${s.id}','suspended')">Suspend</button><button class="delete-btn" onclick="adminDelete('${type}','${s.id}')">Delete</button></div>`}
-function adminCards(type,data,target){const el=document.getElementById(target);if(!isAdmin)return;if(!data.length){el.innerHTML="<p>नोंदी उपलब्ध नाहीत.</p>";return}el.innerHTML=data.map(s=>`<div class="admin-card"><h3>${esc(s.title||s.name)}</h3><p>नाव: ${esc(s.name)}</p><p>मोबाईल: ${esc(s.phone)}</p><p>पत्ता: ${esc(s.address)}</p><p>माहिती: ${esc(s.description)}</p><p>स्थिती: ${esc(s.status)}</p><p>Expiry: ${esc(expiryText(s))}</p>${actionButtons(type,s)}</div>`).join("")}
-function renderOldAdmin(){const el=document.getElementById("adminList");if(!isAdmin)return;if(!shops.length){el.innerHTML="<p>दुकानांची नोंद नाही.</p>";return}el.innerHTML=shops.map(s=>`<div class="admin-card"><h3>${esc(s.name)}</h3><p>कॅटेगरी: ${esc(s.cat)}</p><p>पत्ता: ${esc(s.addr)}</p><p>मोबाईल: ${esc(s.phone)}</p><p>ऑफर: ${esc(s.offer)}</p><p>स्थिती: ${esc(s.status)}</p><p>Expiry: ${esc(expiryText(s))}</p>${actionButtons("shops",s)}</div>`).join("")}
-function renderAdmin(){document.getElementById("adminArea").style.display=isAdmin?"block":"none";if(!isAdmin)return;document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे.";renderOldAdmin();adminCards("jobs",jobs,"adminJobs");adminCards("marketplace",marketplace,"adminMarket");adminCards("services",services,"adminServices")}
-window.adminSetStatus=async(type,id,status)=>{if(!isAdmin)return alert("फक्त Admin.");if(!confirm("स्थिती बदलायची?"))return;try{const patch={status};if(status==="approved")patch.activeUntil=Timestamp.fromDate(new Date(Date.now()+30*24*60*60*1000));await updateDoc(doc(db,type,id),patch);alert("बदल सेव्ह झाला.")}catch(e){alert("Error: "+e.message)}};
-window.renewListing=async(type,id)=>{if(!isAdmin)return;try{const snap=await getDoc(doc(db,type,id));if(!snap.exists())throw new Error("नोंद सापडली नाही");const old=snap.data().activeUntil?.toDate?.().getTime()||0;const base=Math.max(Date.now(),old);await updateDoc(doc(db,type,id),{status:"approved",activeUntil:Timestamp.fromDate(new Date(base+30*86400000))});alert("30 दिवसांची मुदत वाढवली.")}catch(e){alert("Renew error: "+e.message)}};
-window.adminDelete=async(type,id)=>{if(!isAdmin||!confirm("ही नोंद कायमची Delete करायची?"))return;try{await deleteDoc(doc(db,type,id));alert("नोंद Delete झाली.")}catch(e){alert("Delete error: "+e.message)}};
-window.migrateOldListings=async()=>{if(!isAdmin)return;if(!confirm("ज्या Approved नोंदींना activeUntil नाही त्यांना आजपासून 30 दिवस द्यायचे? ही कृती पुन्हा चालवल्यास आधीची मुदत बदलणार नाही."))return;let count=0;try{for(const type of ["shops","jobs","marketplace","services"]){const snap=await getDocs(collection(db,type));for(const d of snap.docs){const x=d.data();if(x.status==="approved"&&!x.activeUntil){await updateDoc(doc(db,type,d.id),{activeUntil:Timestamp.fromDate(new Date(Date.now()+30*86400000))});count++}}}alert(count+" जुन्या Approved नोंदींना 30 दिवस दिले.")}catch(e){alert("Migration मध्ये अडचण: "+e.message+" | आतापर्यंत "+count+" नोंदी अपडेट झाल्या.")}};
-function listenCollection(type,callback){const ref=collection(db,type);const q=isAdmin?ref:query(ref,where("status","==","approved"),where("activeUntil",">",Timestamp.now()));return onSnapshot(q,snap=>{const data=snap.docs.map(d=>({id:d.id,...d.data()}));data.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));callback(data);renderAllPublic();renderAdmin()},err=>{console.error(type,err);setStatus("माहिती लोड करताना अडचण: "+err.message)})}
-function listenAll(){unsubscribers.forEach(fn=>fn());unsubscribers=[];setStatus("माहिती लोड होत आहे...");unsubscribers.push(listenCollection("shops",d=>{shops=d;renderShops()}),listenCollection("jobs",d=>jobs=d),listenCollection("marketplace",d=>marketplace=d),listenCollection("services",d=>services=d))}
-window.adminLogin=async()=>{const email=prompt("Admin Gmail टाका:");if(!email)return;const password=prompt("Admin Password टाका:");if(!password)return;try{await setPersistence(auth,browserLocalPersistence);const cred=await signInWithEmailAndPassword(auth,email.trim().toLowerCase(),password);if(cred.user.email.toLowerCase()!==ADMIN_EMAIL){await signOut(auth);alert("हा Admin Gmail नाही.");return}if(!cred.user.emailVerified){await sendEmailVerification(cred.user);alert("Email verification करा आणि पुन्हा Login करा.");return}await cred.user.getIdToken(true)}catch(e){alert("Login झाले नाही: "+e.message)}};
-window.ownerLogin=async()=>{const id=prompt("तुमच्या जाहिरातीचा Document ID टाका:");if(!id)return;const pin=prompt("तुमचा 8 अंकी MPIN टाका:");if(!pin)return;if(!/^[0-9]{8}$/.test(pin))return alert("MPIN नेमका 8 अंकांचा असावा.");const email=id.trim().toLowerCase()+"@owner.apnadaily.com";try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,email,pin)}catch(e){alert("Owner Login झाले नाही. Document ID किंवा MPIN तपासा. नवीन Owner account Admin ने तयार केलेला असणे आवश्यक आहे.")}};
-window.ownerLogout=async()=>{try{await signOut(auth);ownerMode=false;ownerUid=null;document.getElementById("ownerArea").style.display="none";alert("Logout झाले.")}catch(e){alert(e.message)}};
-window.adminLogout=async()=>{try{await signOut(auth);isAdmin=false;renderAdmin();alert("Logout झाले.")}catch(e){alert(e.message)}};
-async function loadOwnerListings(uid){ownerUid=uid;ownerMode=true;const area=document.getElementById("ownerArea");area.style.display="block";const el=document.getElementById("ownerList");el.innerHTML="लोड होत आहे...";const found=[];for(const type of ["shops","jobs","marketplace","services"]){const snap=await getDocs(query(collection(db,type),where("ownerUid","==",uid)));snap.forEach(d=>found.push({id:d.id,type,...d.data()}))}ownerListings=found;el.innerHTML=found.length?found.map(s=>`<div class="admin-card"><h3>${esc(s.name||s.title)}</h3><p>प्रकार: ${esc(s.type)}</p><p>स्थिती: ${esc(s.status)}</p><p>Expiry: ${esc(expiryText(s))}</p><button class="primary-btn" onclick="openOwnerEdit('${s.type}','${s.id}')">Edit करा</button></div>`).join(""):"या खात्याशी जोडलेली नोंद सापडली नाही. Admin कडून ownerUid जोडून घ्या."}
-window.openOwnerEdit=(type,id)=>{const s=ownerListings.find(x=>x.type===type&&x.id===id);if(!s)return;document.getElementById("editType").value=type;document.getElementById("editId").value=id;let fields="";const input=(label,key,val)=>`<label>${label}<input id="oe_${key}" value="${esc(val||"")}" required></label>`;if(type==="shops"){fields=input("दुकानाचे नाव","name",s.name)+`<label>कॅटेगरी<select id="oe_cat"><option ${s.cat==="किराणा"?"selected":""}>किराणा</option><option ${s.cat==="फॅशन"?"selected":""}>फॅशन</option><option ${s.cat==="खाणे"?"selected":""}>खाणे</option><option ${s.cat==="सेवा"?"selected":""}>सेवा</option><option ${s.cat==="इतर"?"selected":""}>इतर</option></select></label>`+input("पत्ता","addr",s.addr)+input("मोबाईल","phone",s.phone)+input("ऑफर / माहिती","offer",s.offer)}else{fields=input("नाव","name",s.name)+input("शीर्षक","title",s.title)+input("मोबाईल","phone",s.phone)+input("पत्ता","address",s.address)+`<label>माहिती<textarea id="oe_description">${esc(s.description||"")}</textarea></label>`+(type==="marketplace"?`<label>प्रकार<select id="oe_type"><option value="Buy" ${s.type==="Buy"?"selected":""}>खरेदी</option><option value="Sell" ${s.type==="Sell"?"selected":""}>विक्री</option><option value="Rent" ${s.type==="Rent"?"selected":""}>भाड्याने</option></select></label>`:"")}document.getElementById("ownerEditFields").innerHTML=fields;openModal("ownerEditModal")};
-window.saveOwnerEdit=async e=>{e.preventDefault();if(!ownerMode||!ownerUid)return alert("Owner Login आवश्यक.");const type=document.getElementById("editType").value,id=document.getElementById("editId").value;let patch={status:"pending"};if(type==="shops")Object.assign(patch,{name:document.getElementById("oe_name").value.trim(),cat:document.getElementById("oe_cat").value,addr:document.getElementById("oe_addr").value.trim(),phone:document.getElementById("oe_phone").value.trim(),offer:document.getElementById("oe_offer").value.trim()});else{Object.assign(patch,{name:document.getElementById("oe_name").value.trim(),title:document.getElementById("oe_title").value.trim(),phone:document.getElementById("oe_phone").value.trim(),address:document.getElementById("oe_address").value.trim(),description:document.getElementById("oe_description").value.trim()});if(type==="marketplace")patch.type=document.getElementById("oe_type").value}try{await updateDoc(doc(db,type,id),patch);closeModal("ownerEditModal");alert("बदल Admin मंजुरीसाठी पाठवले.");await loadOwnerListings(ownerUid)}catch(err){alert("Edit सेव्ह झाले नाही: "+err.message)}};
+
+window.renderShops=()=>{
+const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+const list=shops.filter(s=>
+(activeCat==="सर्व"||s.cat===activeCat)&&
+[s.name,s.addr,s.offer].some(v=>(v||"").toLowerCase().includes(q))
+);
+document.getElementById("resultCount").textContent=list.length+" ठिकाणे";
+const grid=document.getElementById("listingGrid");
+if(!list.length){
+grid.innerHTML="<p style='padding:20px;text-align:center'>सध्या कोणतीही नोंद नाही.</p>";
+return;
+}
+grid.innerHTML=list.map(s=>{
+const p=(s.phone||"").replace(/\D/g,"").slice(-10);
+return `<div class="card">
+<div class="card-top"><h3>${escapeHTML(s.name)}</h3><span class="badge">${escapeHTML(s.cat)}</span></div>
+<p>📍 ${escapeHTML(s.addr)}</p>
+${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
+<div class="btn-row">
+<a class="call-btn" href="tel:${p}">📞 कॉल करा</a>
+<a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div></div>`;
+}).join("");
+};
+
+window.saveShop=async e=>{
+e.preventDefault();
+const btn=document.getElementById("saveButton");
+btn.disabled=true;
+try{
+await addDoc(collection(db,"shops"),{
+name:document.getElementById("sName").value.trim(),
+cat:document.getElementById("sCat").value,
+addr:document.getElementById("sAddr").value.trim(),
+phone:document.getElementById("sPhone").value.trim(),
+offer:document.getElementById("sOffer").value.trim(),
+status:"pending",
+createdAt:serverTimestamp()
+});
+document.getElementById("shopForm").reset();
+closeModal("listingModal");
+alert("दुकानाची नोंद मिळाली. Admin मंजुरीनंतर दिसेल.");
+}catch(err){
+alert("नोंद सेव्ह झाली नाही: "+err.message);
+}finally{
+btn.disabled=false;
+}
+};
+
+window.saveNewPost=async(e,type)=>{
+e.preventDefault();
+const form=e.currentTarget;
+const btn=form.querySelector("button:not(.close)");
+btn.disabled=true;
+const data=new FormData(form);
+const post={
+name:String(data.get("name")||"").trim(),
+title:String(data.get("title")||"").trim(),
+phone:String(data.get("phone")||"").trim(),
+address:String(data.get("address")||"").trim(),
+description:String(data.get("description")||"").trim(),
+status:"pending",
+createdAt:serverTimestamp()
+};
+if(type==="marketplace")post.type=String(data.get("type")||"");
+try{
+await addDoc(collection(db,type),post);
+form.reset();
+closeModal(type==="jobs"?"jobModal":type==="marketplace"?"marketModal":"serviceModal");
+alert("तुमची जाहिरात Admin कडे मंजुरीसाठी पाठवली आहे.");
+}catch(err){
+alert("पोस्ट सेव्ह झाली नाही: "+err.message);
+}finally{
+btn.disabled=false;
+}
+};
+
+function renderPublicNew(type,data,elementId){
+const el=document.getElementById(elementId);
+if(!data.length){
+el.innerHTML="<p style='color:#64748b;padding:12px'>सध्या कोणतीही जाहिरात नाही.</p>";
+return;
+}
+el.innerHTML=data.map(s=>{
+const p=(s.phone||"").replace(/\D/g,"").slice(-10);
+return `<div class="card">
+<div class="card-top"><h3>${escapeHTML(s.title)}</h3><span class="badge">${escapeHTML(type==="marketplace"?s.type:type==="jobs"?"नोकरी":"सेवा")}</span></div>
+<p>👤 ${escapeHTML(s.name)}</p>
+<p>📍 ${escapeHTML(s.address)}</p>
+${s.description?`<div class="offer-box">${escapeHTML(s.description)}</div>`:""}
+<div class="btn-row">
+<a class="call-btn" href="tel:${p}">📞 कॉल करा</a>
+<a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div></div>`;
+}).join("");
+}
+
+function renderAllPublic(){
+renderPublicNew("jobs",jobs,"jobsGrid");
+renderPublicNew("marketplace",marketplace,"marketGrid");
+renderPublicNew("services",services,"servicesGrid");
+}
+
+function expiryText(s){
+if(!s.activeUntil)return "मुदत सुरू केलेली नाही";
+const date=s.activeUntil.toDate().toLocaleDateString("mr-IN");
+return "मुदत समाप्ती: "+date;
+}
+
+function adminCard(type,s){
+const status=s.status||"pending";
+return `<div class="admin-card">
+<h3>${escapeHTML(s.title||s.name)}</h3>
+<p>नाव: ${escapeHTML(s.name)}</p>
+<p>मोबाईल: ${escapeHTML(s.phone)}</p>
+<p>पत्ता: ${escapeHTML(s.address||s.addr)}</p>
+<p>माहिती: ${escapeHTML(s.description||s.offer)}</p>
+<p>स्थिती: ${escapeHTML(status)}</p>
+<p>${escapeHTML(expiryText(s))}</p>
+<div class="admin-actions">
+<button class="approve-btn" onclick="adminAction('${type}','${s.id}','approve')">Approve +30 दिवस</button>
+<button class="reject-btn" onclick="adminAction('${type}','${s.id}','reject')">Reject</button>
+<button class="renew-btn" onclick="adminAction('${type}','${s.id}','renew')">Renew +30 दिवस</button>
+<button class="suspend-btn" onclick="adminAction('${type}','${s.id}','suspend')">Suspend</button>
+<button class="delete-btn" onclick="adminAction('${type}','${s.id}','delete')">Delete</button>
+</div></div>`;
+}
+
+function renderAdmin(){
+document.getElementById("adminArea").style.display=isAdmin?"block":"none";
+if(!isAdmin)return;
+document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे.";
+document.getElementById("adminList").innerHTML=shops.map(s=>adminCard("shops",s)).join("")||"नोंदी उपलब्ध नाहीत.";
+document.getElementById("adminJobs").innerHTML=jobs.map(s=>adminCard("jobs",s)).join("")||"नोंदी उपलब्ध नाहीत.";
+document.getElementById("adminMarket").innerHTML=marketplace.map(s=>adminCard("marketplace",s)).join("")||"नोंदी उपलब्ध नाहीत.";
+document.getElementById("adminServices").innerHTML=services.map(s=>adminCard("services",s)).join("")||"नोंदी उपलब्ध नाहीत.";
+}
+
+window.adminAction=async(type,id,action)=>{
+if(!isAdmin)return alert("फक्त Admin ही कृती करू शकतो.");
+const ref=doc(db,type,id);
+try{
+if(action==="delete"){
+if(!confirm("ही नोंद कायमची Delete करायची?"))return;
+await deleteDoc(ref);
+}else if(action==="reject"){
+if(!confirm("ही जाहिरात Reject करायची?"))return;
+await updateDoc(ref,{status:"rejected"});
+}else if(action==="suspend"){
+if(!confirm("ही जाहिरात Suspend करायची?"))return;
+await updateDoc(ref,{status:"suspended"});
+}else if(action==="approve"||action==="renew"){
+if(!confirm("या जाहिरातीला 30 दिवसांची मुदत द्यायची?"))return;
+await updateDoc(ref,{status:"approved",activeUntil:expiryDate()});
+}
+alert("बदल सेव्ह झाला.");
+}catch(e){
+alert("Error: "+e.message);
+}
+};
+
+window.migrateOldListings=async()=>{
+if(!isAdmin)return alert("फक्त Admin.");
+if(!confirm("जुन्या Approved नोंदींना आजपासून 30 दिवस द्यायचे?"))return;
+let count=0;
+try{
+for(const type of TYPES){
+const snap=await new Promise((resolve,reject)=>{
+const stop=onSnapshot(query(collection(db,type),where("status","==","approved")),s=>{
+stop();
+resolve(s);
+},reject);
+});
+for(const d of snap.docs){
+if(!d.data().activeUntil){
+await updateDoc(doc(db,type,d.id),{activeUntil:expiryDate()});
+count++;
+}
+}
+}
+alert(count+" जुन्या नोंदींना 30 दिवस दिले.");
+}catch(e){
+alert("Migration Error: "+e.message);
+}
+};
+
+function stopListeners(){
+unsubscribers.forEach(fn=>fn());
+unsubscribers=[];
+}
+
+function listenPublic(type,callback){
+const q=query(
+collection(db,type),
+where("status","==","approved"),
+where("activeUntil",">",Timestamp.now())
+);
+return onSnapshot(q,snap=>{
+const data=snap.docs.map(d=>({id:d.id,...d.data()}));
+data.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+callback(data);
+renderShops();
+renderAllPublic();
+},err=>{
+console.error(type,err);
+setStatus("माहिती लोड करताना अडचण: "+err.message);
+});
+}
+
+function listenAdmin(type,callback){
+return onSnapshot(collection(db,type),snap=>{
+const data=snap.docs.map(d=>({id:d.id,...d.data()}));
+data.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+callback(data);
+renderShops();
+renderAllPublic();
+renderAdmin();
+},err=>{
+console.error(type,err);
+setStatus("Admin माहिती: "+err.message);
+});
+}
+
+function listenOwner(){
+ownerUnsubscribers.forEach(fn=>fn());
+ownerUnsubscribers=[];
+if(!isOwner||!auth.currentUser)return;
+const uid=auth.currentUser.uid;
+const results={shops:[],jobs:[],marketplace:[],services:[]};
+TYPES.forEach(type=>{
+const q=query(collection(db,type),where("ownerUid","==",uid));
+const stop=onSnapshot(q,snap=>{
+results[type]=snap.docs.map(d=>({id:d.id,collectionType:type,...d.data()}));
+document.getElementById("ownerListings").innerHTML=TYPES.flatMap(t=>results[t]).map(s=>`
+<div class="owner-card">
+<h3>${escapeHTML(s.title||s.name)}</h3>
+<p>प्रकार: ${escapeHTML(s.collectionType)}</p>
+<p>स्थिती: ${escapeHTML(s.status)}</p>
+<p>${escapeHTML(expiryText(s))}</p>
+<button class="primary-btn" onclick="editOwnerListing('${s.collectionType}','${s.id}')">Edit जाहिरात</button>
+</div>`).join("")||"तुमच्या जाहिराती उपलब्ध नाहीत.";
+},err=>alert("Owner माहिती: "+err.message));
+ownerUnsubscribers.push(stop);
+});
+}
+
+window.editOwnerListing=(type,id)=>{
+const s=[...shops,...jobs,...marketplace,...services].find(x=>x.id===id);
+let listing=s;
+if(!listing){
+alert("ही नोंद सापडली नाही. पुन्हा Login करा.");
+return;
+}
+currentEdit={type,id,data:listing};
+document.getElementById("eName").value=listing.name||"";
+document.getElementById("eTitle").value=listing.title||listing.name||"";
+document.getElementById("eCat").value=listing.cat||"";
+document.getElementById("ePhone").value=listing.phone||"";
+document.getElementById("eAddress").value=listing.address||listing.addr||"";
+document.getElementById("eDescription").value=listing.description||listing.offer||"";
+document.getElementById("eType").value=listing.type||"Buy";
+openModal("editModal");
+};
+
+window.saveOwnerEdit=async e=>{
+e.preventDefault();
+if(!isOwner||!currentEdit)return alert("Owner Login आवश्यक आहे.");
+const {type,id,data}=currentEdit;
+const values={
+name:document.getElementById("eName").value.trim(),
+phone:document.getElementById("ePhone").value.trim(),
+status:"pending"
+};
+if(type==="shops"){
+values.cat=document.getElementById("eCat").value.trim();
+values.addr=document.getElementById("eAddress").value.trim();
+values.offer=document.getElementById("eDescription").value.trim();
+}else{
+values.title=document.getElementById("eTitle").value.trim();
+values.address=document.getElementById("eAddress").value.trim();
+values.description=document.getElementById("eDescription").value.trim();
+if(type==="marketplace")values.type=document.getElementById("eType").value;
+}
+try{
+await updateDoc(doc(db,type,id),values);
+closeModal("editModal");
+alert("बदल Admin कडे मंजुरीसाठी पाठवले. मंजुरीनंतर जाहिरात पुन्हा दिसेल.");
+currentEdit=null;
+}catch(err){
+alert("Edit सेव्ह झाली नाही: "+err.message);
+}
+};
+
+window.ownerLogin=async()=>{
+const id=prompt("तुमच्या जाहिरातीचा Document ID टाका:");
+if(!id)return;
+const pin=prompt("8 अंकी MPIN टाका:");
+if(!pin)return;
+if(!/^[0-9]{8}$/.test(pin))return alert("MPIN 8 अंकी असावा.");
+const email=id.toLowerCase()+"@owner.apnadaily.com";
+try{
+await setPersistence(auth,browserLocalPersistence);
+await signInWithEmailAndPassword(auth,email,pin);
+alert("Owner Login यशस्वी!");
+}catch(e){
+alert("Owner Login झाले नाही. Document ID किंवा MPIN तपासा.");
+}
+};
+
+window.ownerLogout=async()=>{
+try{
+await signOut(auth);
+isOwner=false;
+currentOwner=null;
+document.getElementById("ownerArea").style.display="none";
+await signInAnonymously(auth);
+alert("Owner Logout झाले.");
+}catch(e){alert(e.message);}
+};
+
+window.adminLogin=async()=>{
+const email=prompt("Admin Gmail टाका:");
+if(!email)return;
+const password=prompt("Admin Password टाका:");
+if(!password)return;
+try{
+await setPersistence(auth,browserLocalPersistence);
+const cred=await signInWithEmailAndPassword(auth,email.trim().toLowerCase(),password);
+if(cred.user.email.toLowerCase()!==ADMIN_EMAIL){
+await signOut(auth);
+alert("हा Admin Gmail नाही.");
+return;
+}
+if(!cred.user.emailVerified){
+await sendEmailVerification(cred.user);
+alert("Email verification करा आणि पुन्हा Login करा.");
+return;
+}
+await cred.user.getIdToken(true);
+}catch(e){alert("Login झाले नाही: "+e.message);}
+};
+
+window.adminLogout=async()=>{
+try{
+await signOut(auth);
+isAdmin=false;
+renderAdmin();
+await signInAnonymously(auth);
+alert("Admin Logout झाले.");
+}catch(e){alert(e.message);}
+};
+
+function listenAll(){
+stopListeners();
+setStatus("माहिती लोड होत आहे...");
+if(isAdmin){
+TYPES.forEach(type=>{
+unsubscribers.push(listenAdmin(type,data=>{
+if(type==="shops")shops=data;
+if(type==="jobs")jobs=data;
+if(type==="marketplace")marketplace=data;
+if(type==="services")services=data;
+}));
+});
+}else{
+unsubscribers.push(listenPublic("shops",d=>shops=d));
+unsubscribers.push(listenPublic("jobs",d=>jobs=d));
+unsubscribers.push(listenPublic("marketplace",d=>marketplace=d));
+unsubscribers.push(listenPublic("services",d=>services=d));
+}
+}
+
 document.getElementById("searchInput").addEventListener("input",renderShops);
-async function start(){try{await setPersistence(auth,browserLocalPersistence)}catch(e){}if(authStarted)return;authStarted=true;onAuthStateChanged(auth,async user=>{if(!user){isAdmin=false;ownerMode=false;renderAdmin();document.getElementById("ownerArea").style.display="none";if(!anonymousStarting){anonymousStarting=true;try{await signInAnonymously(auth)}catch(e){setStatus("Authentication Error: "+e.message)}finally{anonymousStarting=false}}return}
-if(user.email){const mail=user.email.toLowerCase();if(mail===ADMIN_EMAIL){ownerMode=false;try{await user.getIdToken(true);const r=await getIdTokenResult(user);isAdmin=r.claims.email_verified===true;if(isAdmin)setStatus("Admin Login यशस्वी!");else setStatus("Admin Email verified नाही.")}catch(e){isAdmin=false;setStatus(e.message)}document.getElementById("ownerArea").style.display="none";listenAll();return}
-if(mail.endsWith("@owner.apnadaily.com")){isAdmin=false;try{await listenAll();await loadOwnerListings(user.uid)}catch(e){setStatus("Owner माहिती लोड झाली नाही: "+e.message)}return}
-isAdmin=false;ownerMode=false;await signOut(auth);return}
-isAdmin=false;ownerMode=false;document.getElementById("ownerArea").style.display="none";listenAll()})}
-renderShops();start();
+
+async function start(){
+try{await setPersistence(auth,browserLocalPersistence);}catch(e){console.error(e);}
+if(authStarted)return;
+authStarted=true;
+onAuthStateChanged(auth,async user=>{
+isAdmin=false;
+isOwner=false;
+document.getElementById("ownerArea").style.display="none";
+if(!user){
+renderAdmin();
+if(!anonymousStarting){
+anonymousStarting=true;
+try{await signInAnonymously(auth);}
+catch(e){setStatus("Authentication Error: "+e.message);}
+finally{anonymousStarting=false;}
+}
+return;
+}
+if(user.email){
+if(user.email.toLowerCase()===ADMIN_EMAIL){
+try{
+await user.getIdToken(true);
+const result=await getIdTokenResult(user);
+if(result.claims.email_verified===true){
+isAdmin=true;
+setStatus("Admin Login यशस्वी!");
+}else{
+setStatus("Admin Email verified नाही.");
+}
+}catch(e){setStatus(e.message);}
+}else if(user.email.toLowerCase().endsWith("@owner.apnadaily.com")){
+isOwner=true;
+currentOwner=user;
+document.getElementById("ownerArea").style.display="block";
+document.getElementById("ownerInfo").textContent="Owner म्हणून Login झाले आहे.";
+}else{
+await signOut(auth);
+return;
+}
+}else{
+isAdmin=false;
+isOwner=false;
+}
+listenAll();
+renderAdmin();
+if(isOwner)listenOwner();
+});
+renderShops();
+}
+start();
 </script>
-</body></html>
+</body>
+</html>
