@@ -252,8 +252,9 @@ query,where,doc,updateDoc,deleteDoc,Timestamp
 
 import {
 getAuth,signInAnonymously,signInWithEmailAndPassword,
-onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,
-getIdTokenResult,sendEmailVerification
+createUserWithEmailAndPassword,onAuthStateChanged,signOut,
+setPersistence,browserLocalPersistence,getIdTokenResult,
+sendEmailVerification,updatePassword
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig={
