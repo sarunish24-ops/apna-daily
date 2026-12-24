@@ -668,7 +668,26 @@ alert("Owner Login यशस्वी!");
 alert("Login झाले नाही. मोबाईल नंबर किंवा MPIN तपासा.");
 }
 };
+window.ownerChangePin=async()=>{
+const user=auth.currentUser;
+if(!user||user.isAnonymous)
+return alert("आधी Owner Login करा.");
 
+const pin=prompt("नवीन 8 अंकी MPIN सेट करा:");
+if(!pin)return;
+if(!/^[0-9]{8}$/.test(pin))
+return alert("MPIN नेमका 8 अंकांचा असावा.");
+
+const again=prompt("नवीन MPIN पुन्हा टाका:");
+if(pin!==again)return alert("दोन्ही MPIN जुळत नाहीत.");
+
+try{
+await updatePassword(user,pin);
+alert("तुमचा MPIN बदलला आहे.");
+}catch(e){
+alert("MPIN बदलता आला नाही. पुन्हा Login करा.");
+}
+};
 window.ownerLogout=async()=>{
 try{
 await signOut(auth);
