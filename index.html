@@ -588,6 +588,7 @@ TYPES.forEach(type=>{
 const q=query(collection(db,type),where("ownerUid","==",uid));
 const stop=onSnapshot(q,snap=>{
 results[type]=snap.docs.map(d=>({id:d.id,collectionType:type,...d.data()}));
+ownerListingsCache=TYPES.flatMap(t=>results[t]);
 document.getElementById("ownerListings").innerHTML=TYPES.flatMap(t=>results[t]).map(s=>`
 <div class="owner-card">
 <h3>${escapeHTML(s.title||s.name)}</h3>
@@ -602,7 +603,7 @@ ownerUnsubscribers.push(stop);
 }
 
 window.editOwnerListing=(type,id)=>{
-const s=[...shops,...jobs,...marketplace,...services].find(x=>x.id===id);
+const s=ownerListingsCache.find(x=>x.id===id)||[...shops,...jobs,...marketplace,...services].find(x=>x.id===id);
 let listing=s;
 if(!listing){
 alert("ही नोंद सापडली नाही. पुन्हा Login करा.");
