@@ -442,7 +442,7 @@ return `<div class="admin-card">
 <p>${escapeHTML(expiryText(s))}</p>
 <div class="admin-actions">
 <button class="approve-btn" onclick="createOwnerAccount('${type}','${s.id}')">Owner खाते तयार करा</button>
-<button class="approve-btn" onclick="adminAction('${type}','${s.id}','approve')">Approve +30 दिवस</button>
+<button class="approve-btn" onclick="adminAction('${type}','${s.id}','approve')">Approve</button>
 <button class="reject-btn" onclick="adminAction('${type}','${s.id}','reject')">Reject</button>
 <button class="renew-btn" onclick="adminAction('${type}','${s.id}','renew')">Renew +30 दिवस</button>
 <button class="suspend-btn" onclick="adminAction('${type}','${s.id}','suspend')">Suspend</button>
@@ -473,8 +473,11 @@ await updateDoc(ref,{status:"rejected"});
 }else if(action==="suspend"){
 if(!confirm("ही जाहिरात Suspend करायची?"))return;
 await updateDoc(ref,{status:"suspended"});
-}else if(action==="approve"||action==="renew"){
-if(!confirm("या जाहिरातीला 30 दिवसांची मुदत द्यायची?"))return;
+}else if(action==="approve"){
+if(!confirm("ही जाहिरात Approve करायची?"))return;
+await updateDoc(ref,{status:"approved"});
+}else if(action==="renew"){
+if(!confirm("या जाहिरातीची मुदत 30 दिवसांनी वाढवायची?"))return;
 await updateDoc(ref,{status:"approved",activeUntil:expiryDate()});
 }
 alert("बदल सेव्ह झाला.");
