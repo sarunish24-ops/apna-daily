@@ -647,18 +647,24 @@ alert("Edit सेव्ह झाली नाही: "+err.message);
 };
 
 window.ownerLogin=async()=>{
-const id=prompt("तुमच्या जाहिरातीचा Document ID टाका:");
-if(!id)return;
-const pin=prompt("8 अंकी MPIN टाका:");
+const mobile=prompt("तुमचा 10 अंकी मोबाईल नंबर टाका:");
+if(!mobile)return;
+if(!/^[6-9][0-9]{9}$/.test(mobile))
+return alert("योग्य मोबाईल नंबर टाका.");
+
+const pin=prompt("तुमचा 8 अंकी MPIN टाका:");
 if(!pin)return;
-if(!/^[0-9]{8}$/.test(pin))return alert("MPIN 8 अंकी असावा.");
-const email=id.toLowerCase()+"@owner.apnadaily.com";
+if(!/^[0-9]{8}$/.test(pin))
+return alert("MPIN नेमका 8 अंकांचा असावा.");
+
 try{
 await setPersistence(auth,browserLocalPersistence);
-await signInWithEmailAndPassword(auth,email,pin);
+await signInWithEmailAndPassword(
+auth,mobile+"@owner.apnadaily.com",pin
+);
 alert("Owner Login यशस्वी!");
 }catch(e){
-alert("Owner Login झाले नाही. Document ID किंवा MPIN तपासा.");
+alert("Login झाले नाही. मोबाईल नंबर किंवा MPIN तपासा.");
 }
 };
 
