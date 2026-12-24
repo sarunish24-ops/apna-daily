@@ -270,7 +270,8 @@ const ADMIN_EMAIL="nitinikhil.warbhe@gmail.com";
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
-
+const ownerApp=initializeApp(firebaseConfig,"ownerCreator");
+const ownerAuth=getAuth(ownerApp);
 const TYPES=["shops","jobs","marketplace","services"];
 const DAYS=30;
 
