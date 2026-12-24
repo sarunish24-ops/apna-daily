@@ -439,6 +439,7 @@ return `<div class="admin-card">
 <p>स्थिती: ${escapeHTML(status)}</p>
 <p>${escapeHTML(expiryText(s))}</p>
 <div class="admin-actions">
+<button class="approve-btn" onclick="createOwnerAccount('${type}','${s.id}')">Owner खाते तयार करा</button>
 <button class="approve-btn" onclick="adminAction('${type}','${s.id}','approve')">Approve +30 दिवस</button>
 <button class="reject-btn" onclick="adminAction('${type}','${s.id}','reject')">Reject</button>
 <button class="renew-btn" onclick="adminAction('${type}','${s.id}','renew')">Renew +30 दिवस</button>
@@ -479,7 +480,40 @@ alert("बदल सेव्ह झाला.");
 alert("Error: "+e.message);
 }
 };
+window.createOwnerAccount=async(type,id)=>{
+if(!isAdmin)return alert("फक्त Admin ही कृती करू शकतो.");
 
+const mobile=prompt("दुकानदाराचा 10 अंकी मोबाईल नंबर टाका:");
+if(!mobile)return;
+
+if(!/^[6-9][0-9]{9}$/.test(mobile))
+return alert("योग्य मोबाईल नंबर टाका.");
+
+const mpin=prompt("दुकानदारासाठी तात्पुरता 8 अंकी MPIN तयार करा:");
+if(!mpin)return;
+
+if(!/^[0-9]{8}$/.test(mpin))
+return alert("MPIN नेमका 8 अंकांचा असावा.");
+
+try{
+const email=mobile+"@owner.apnadaily.com";
+
+const credential=await createUserWithEmailAndPassword(
+ownerAuth,email,mpin
+);
+
+await updateDoc(doc(db,type,id),{
+ownerUid:credential.user.uid
+});
+
+await signOut(ownerAuth);
+
+alert("Owner खाते तयार झाले! दुकानदाराला मोबाईल नंबर आणि तात्पुरता MPIN द्या.");
+
+}catch(e){
+alert("Owner खाते तयार झाले नाही: "+e.message);
+}
+};
 window.migrateOldListings=async()=>{
 if(!isAdmin)return alert("फक्त Admin.");
 if(!confirm("जुन्या Approved नोंदींना आजपासून 30 दिवस द्यायचे?"))return;
