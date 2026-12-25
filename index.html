@@ -350,12 +350,19 @@ const p=(s.phone||"").replace(/\D/g,"").slice(-10);
 const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
 
 let emoji="🏪";
-if(/कपडे|ड्रेस|साडी|फॅशन|ladies|wear|garment/.test(c)) emoji="👗";
+
+if(/hair|salon|parlour|पार्लर|हेअर|ब्युटी/.test(c)) emoji="💇";
+else if(/कपडे|ड्रेस|साडी|फॅशन|ladies|wear|garment/.test(c)) emoji="👗";
 else if(/किराणा|grocery/.test(c)) emoji="🛒";
 else if(/मोबाईल|mobile/.test(c)) emoji="📱";
 else if(/हॉटेल|खाद्य|food|restaurant/.test(c)) emoji="🍽️";
-else if(/मेडिकल|औषध|medical/.test(c)) emoji="💊";
+else if(/मेडिकल|औषध|medical|pharmacy/.test(c)) emoji="💊";
 else if(/इलेक्ट्रिक|इलेक्ट्रॉनिक|electronic/.test(c)) emoji="🔌";
+else if(/gift|गिफ्ट|भेटवस्तू/.test(c)) emoji="🎁";
+else if(/footwear|शूज|चप्पल|बूट/.test(c)) emoji="👟";
+else if(/बुक|पुस्तक|स्टेशनरी|stationery/.test(c)) emoji="📚";
+else if(/फर्निचर|furniture/.test(c)) emoji="🪑";
+else if(/बेकरी|bakery/.test(c)) emoji="🎂";
 
 return `<div class="card">
 <div style="height:125px;background:linear-gradient(135deg,#fff7d6,#fde68a);display:flex;align-items:center;justify-content:center;font-size:65px;border-radius:12px;margin-bottom:12px;">
