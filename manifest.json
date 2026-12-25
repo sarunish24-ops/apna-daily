@@ -1,0 +1,11 @@
+{
+  "name": "Apna Daily Hinganghat",
+  "short_name": "Apna Daily",
+  "description": "हिंगणघाटमधील दुकाने, नोकऱ्या, खरेदी-विक्री आणि सेवा",
+  "start_url": "/apna-daily/",
+  "scope": "/apna-daily/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#102a43",
+  "orientation": "portrait"
+}
