@@ -552,15 +552,23 @@ unsubscribers=[];
 function listenPublic(type,callback){
 const q=query(
 collection(db,type),
-where("status","==","approved"),
-where("activeUntil",">",Timestamp.fromDate(new Date(Date.now()+2*60*1000)))
+where("status","==","approved")
 );
+
 return onSnapshot(q,snap=>{
-const data=snap.docs.map(d=>({id:d.id,...d.data()}));
-data.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+const data=snap.docs
+.map(d=>({id:d.id,...d.data()}))
+.filter(s=>isActive(s));
+
+data.sort((a,b)=>
+(b.createdAt?.toMillis?.()||0)-
+(a.createdAt?.toMillis?.()||0)
+);
+
 callback(data);
 renderShops();
 renderAllPublic();
+
 },err=>{
 console.error(type,err);
 setStatus("माहिती लोड करताना अडचण: "+err.message);
