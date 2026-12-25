@@ -862,5 +862,43 @@ window.shareApnaDaily = async function(){
   }
 };
 </script>
+<button id="installAppBtn" style="
+display:none;
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#16a34a;
+color:white;
+border:0;
+padding:14px 24px;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+z-index:9999;
+box-shadow:0 4px 12px #0004;">
+📲 Apna Daily Install करा
+</button>
+
+<script>
+let installPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  document.getElementById("installAppBtn").style.display = "block";
+});
+
+document.getElementById("installAppBtn").onclick = async () => {
+  if (!installPrompt) {
+    alert("Chrome मध्ये ही लिंक उघडा आणि तीन डॉटमधून Install निवडा.");
+    return;
+  }
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("installAppBtn").style.display = "none";
+};
+</script>
 </body>
 </html>
