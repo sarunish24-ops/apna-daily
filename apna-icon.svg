@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="90" fill="#102a43"/>
+<path d="M85 210 L135 100 H377 L427 210 Z" fill="#f59e0b"/>
+<path d="M85 210 H427 V250 H85 Z" fill="#fbbf24"/>
+<rect x="105" y="230" width="302" height="200" rx="16" fill="#ffffff"/>
+<rect x="125" y="270" width="262" height="90" rx="12" fill="#102a43"/>
+<text x="256" y="325" font-size="43" font-weight="bold"
+text-anchor="middle" fill="#ffffff"
+font-family="Arial">APNA DAILY</text>
+<rect x="215" y="375" width="82" height="55" rx="8" fill="#f59e0b"/>
+</svg>
