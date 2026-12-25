@@ -347,7 +347,7 @@ return;
 
 grid.innerHTML=list.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
-const c=(s.cat||"").toLowerCase();
+const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
 
 let emoji="🏪";
 if(/कपडे|ड्रेस|साडी|फॅशन|ladies|wear|garment/.test(c)) emoji="👗";
