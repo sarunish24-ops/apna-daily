@@ -703,13 +703,24 @@ alert("MPIN बदलता आला नाही. पुन्हा Login क
 };
 window.ownerLogout=async()=>{
 try{
-await signOut(auth);
+
+ownerUnsubscribers.forEach(fn=>fn());
+ownerUnsubscribers=[];
+
+ownerListingsCache=[];
 isOwner=false;
 currentOwner=null;
+
 document.getElementById("ownerArea").style.display="none";
+
+await signOut(auth);
 await signInAnonymously(auth);
+
 alert("Owner Logout झाले.");
-}catch(e){alert(e.message);}
+
+}catch(e){
+alert("Logout Error: "+e.message);
+}
 };
 
 window.adminLogin=async()=>{
