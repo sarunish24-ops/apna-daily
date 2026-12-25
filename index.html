@@ -553,7 +553,7 @@ function listenPublic(type,callback){
 const q=query(
 collection(db,type),
 where("status","==","approved"),
-where("activeUntil",">",Timestamp.now())
+where("activeUntil",">",Timestamp.fromDate(new Date(Date.now()+2*60*1000)))
 );
 return onSnapshot(q,snap=>{
 const data=snap.docs.map(d=>({id:d.id,...d.data()}));
