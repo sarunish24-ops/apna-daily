@@ -65,11 +65,17 @@ footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0
 <body>
 
 <header class="topbar">
-<a class="brand" href="#">
-<span class="brand-mark">A</span>Apna Daily
-<small>हिंगणघाटची स्मार्ट डायरेक्टरी</small>
-</a>
-<a class="contact-top" href="https://wa.me/918208296962" target="_blank">💬 जाहिरात करा</a>
+  <a class="brand" href="#">
+    <span class="brand-mark">A</span>Apna Daily
+    <small>हिंगणघाटची स्मार्ट डायरेक्टरी</small>
+  </a>
+
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button onclick="shareApnaDaily()" style="background:#16a34a;color:white;border:0;border-radius:8px;padding:9px 12px;font-weight:bold;">
+      📲 Share App
+    </button>
+    <a class="contact-top" href="https://wa.me/918208296962" target="_blank">💬 जाहिरात करा</a>
+  </div>
 </header>
 
 <main>
@@ -837,6 +843,24 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.log("Service Worker Error:", error));
   });
 }
+</script>
+<script>
+window.shareApnaDaily = async function(){
+  const shareData = {
+    title: "Apna Daily Hinganghat",
+    text: "हिंगणघाटमधील दुकाने, नोकऱ्या, खरेदी-विक्री आणि सेवा आता एकाच App मध्ये!",
+    url: "https://sarunish24-ops.github.io/apna-daily/"
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+    }catch(e){}
+  }else{
+    await navigator.clipboard.writeText(shareData.url);
+    alert("Apna Daily लिंक Copy झाली!");
+  }
+};
 </script>
 </body>
 </html>
