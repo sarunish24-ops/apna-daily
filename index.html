@@ -331,26 +331,47 @@ renderShops();
 
 window.renderShops=()=>{
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+
 const list=shops.filter(s=>
 (activeCat==="सर्व"||s.cat===activeCat)&&
 [s.name,s.addr,s.offer].some(v=>(v||"").toLowerCase().includes(q))
 );
+
 document.getElementById("resultCount").textContent=list.length+" ठिकाणे";
 const grid=document.getElementById("listingGrid");
+
 if(!list.length){
 grid.innerHTML="<p style='padding:20px;text-align:center'>सध्या कोणतीही नोंद नाही.</p>";
 return;
 }
+
 grid.innerHTML=list.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
+const c=(s.cat||"").toLowerCase();
+
+let emoji="🏪";
+if(/कपडे|ड्रेस|साडी|फॅशन|ladies|wear|garment/.test(c)) emoji="👗";
+else if(/किराणा|grocery/.test(c)) emoji="🛒";
+else if(/मोबाईल|mobile/.test(c)) emoji="📱";
+else if(/हॉटेल|खाद्य|food|restaurant/.test(c)) emoji="🍽️";
+else if(/मेडिकल|औषध|medical/.test(c)) emoji="💊";
+else if(/इलेक्ट्रिक|इलेक्ट्रॉनिक|electronic/.test(c)) emoji="🔌";
+
 return `<div class="card">
-<div class="card-top"><h3>${escapeHTML(s.name)}</h3><span class="badge">${escapeHTML(s.cat)}</span></div>
+<div style="height:125px;background:linear-gradient(135deg,#fff7d6,#fde68a);display:flex;align-items:center;justify-content:center;font-size:65px;border-radius:12px;margin-bottom:12px;">
+${emoji}
+</div>
+<div class="card-top">
+<h3>${escapeHTML(s.name)}</h3>
+<span class="badge">${escapeHTML(s.cat)}</span>
+</div>
 <p>📍 ${escapeHTML(s.addr)}</p>
 ${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
 <div class="btn-row">
 <a class="call-btn" href="tel:${p}">📞 कॉल करा</a>
 <a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a>
-</div></div>`;
+</div>
+</div>`;
 }).join("");
 };
 
