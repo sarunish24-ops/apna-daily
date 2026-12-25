@@ -592,8 +592,8 @@ setStatus("Admin माहिती: "+err.message);
 function listenOwner(){
 ownerUnsubscribers.forEach(fn=>fn());
 ownerUnsubscribers=[];
-if(!isOwner||!auth.currentUser)return;
-const uid=auth.currentUser.uid;
+if(!isOwner||!ownerAuth.currentUser)return;
+const uid=ownerAuth.currentUser.uid;
 const results={shops:[],jobs:[],marketplace:[],services:[]};
 TYPES.forEach(type=>{
 const q=query(collection(db,type),where("ownerUid","==",uid));
