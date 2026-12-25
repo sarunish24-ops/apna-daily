@@ -1,8 +1,10 @@
-const CACHE_NAME = "apna-daily-v1";
+const CACHE_NAME = "apna-daily-v2";
+
 const URLS_TO_CACHE = [
   "/apna-daily/",
   "/apna-daily/index.html",
-  "/apna-daily/manifest.json"
+  "/apna-daily/manifest.json",
+  "/apna-daily/apna-icon.svg"
 ];
 
 self.addEventListener("install", event => {
