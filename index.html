@@ -975,27 +975,7 @@ document.getElementById("installAppBtn").onclick = async () => {
   installPrompt = null;
   document.getElementById("installAppBtn").style.display = "none";
 };
-</script>
 
-<script>
-let installPrompt;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  installPrompt = e;
-  document.getElementById("installAppBtn").style.display = "block";
-});
-
-document.getElementById("installAppBtn").onclick = async () => {
-  if (!installPrompt) {
-    alert("Chrome मध्ये ही लिंक उघडा आणि तीन डॉटमधून Install निवडा.");
-    return;
-  }
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  document.getElementById("installAppBtn").style.display = "none";
-};
 </script>
 </body>
 </html>
