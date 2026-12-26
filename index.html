@@ -560,8 +560,54 @@ document.getElementById("adminList").innerHTML=shops.map(s=>adminCard("shops",s)
 document.getElementById("adminJobs").innerHTML=jobs.map(s=>adminCard("jobs",s)).join("")||"नोंदी उपलब्ध नाहीत.";
 document.getElementById("adminMarket").innerHTML=marketplace.map(s=>adminCard("marketplace",s)).join("")||"नोंदी उपलब्ध नाहीत.";
 document.getElementById("adminServices").innerHTML=services.map(s=>adminCard("services",s)).join("")||"नोंदी उपलब्ध नाहीत.";
+loadShopAnalyticsAdmin();
+}
+  
+window.loadShopAnalyticsAdmin=async()=>{
+if(!isAdmin)return;
+
+const box=document.getElementById("shopAnalyticsAdmin");
+if(!box)return;
+
+box.innerHTML="<b>📊 Shop Analytics</b><p>माहिती लोड होत आहे...</p>";
+
+try{
+let html="<h3 style='margin:12px 0'>📊 दुकानांची कामगिरी</h3>";
+
+for(const s of shops){
+const snap=await getDocs(
+query(
+collection(db,"shopAnalytics"),
+where("shopId","==",s.id)
+)
+);
+
+let views=0;
+let calls=0;
+let whatsapp=0;
+
+snap.forEach(d=>{
+const type=d.data().type;
+if(type==="view")views++;
+if(type==="call")calls++;
+if(type==="whatsapp")whatsapp++;
+});
+
+html+=`
+<div style="background:white;padding:12px;margin:10px 0;border-radius:10px;border:1px solid #ddd;">
+<b>${escapeHTML(s.name)}</b>
+<p>👁️ Views: ${views}</p>
+<p>📞 Call Clicks: ${calls}</p>
+<p>💬 WhatsApp Clicks: ${whatsapp}</p>
+</div>`;
 }
 
+box.innerHTML=html;
+
+}catch(e){
+box.innerHTML="Analytics Error: "+escapeHTML(e.message);
+}
+};
 window.adminAction=async(type,id,action)=>{
 if(!isAdmin)return alert("फक्त Admin ही कृती करू शकतो.");
 const ref=doc(db,type,id);
