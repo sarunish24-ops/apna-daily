@@ -70,11 +70,18 @@ footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0
     <small>हिंगणघाटची स्मार्ट डायरेक्टरी</small>
   </a>
 
-  <div style="display:flex;gap:8px;align-items:center;">
-    <button onclick="shareApnaDaily()" style="background:#16a34a;color:white;border:0;border-radius:8px;padding:9px 12px;font-weight:bold;">
-      📲 Share App
-    </button>
-    <a class="contact-top" href="https://wa.me/918208296962" target="_blank">💬 जाहिरात करा</a>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+
+  <button onclick="shareApnaDaily()" style="background:#16a34a;color:white;border:0;border-radius:8px;padding:9px 10px;font-weight:bold;">
+    📲 Share
+  </button>
+
+  <button id="installAppBtn" style="display:none;background:#2563eb;color:white;border:0;border-radius:8px;padding:9px 10px;font-weight:bold;">
+    📥 Install
+  </button>
+
+  <a class="contact-top" href="https://wa.me/918208296962" target="_blank">💬 जाहिरात करा</a>
+
   </div>
 </header>
 
@@ -895,23 +902,27 @@ window.shareApnaDaily = async function(){
   }
 };
 </script>
-<button id="installAppBtn" style="
-display:none;
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-background:#16a34a;
-color:white;
-border:0;
-padding:14px 24px;
-border-radius:30px;
-font-size:16px;
-font-weight:bold;
-z-index:9999;
-box-shadow:0 4px 12px #0004;">
-📲 Apna Daily Install करा
-</button>
+<script>
+let installPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  document.getElementById("installAppBtn").style.display = "block";
+});
+
+document.getElementById("installAppBtn").onclick = async () => {
+  if (!installPrompt) {
+    alert("Chrome मध्ये ही लिंक उघडा आणि तीन डॉटमधून Install निवडा.");
+    return;
+  }
+
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("installAppBtn").style.display = "none";
+};
+</script>
 
 <script>
 let installPrompt;
