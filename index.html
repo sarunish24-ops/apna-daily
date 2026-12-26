@@ -354,6 +354,7 @@ return;
 
 grid.innerHTML=list.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
+const featured=s.featured===true;
 const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
 
 let emoji="🏪";
@@ -376,13 +377,14 @@ else if(/agent|एजंट/.test(c)) emoji="🤝";
 else if(/office|ऑफिस/.test(c)) emoji="💼";
 else if(/insurance|इन्शुरन्स|विमा/.test(c)) emoji="🛡️";
 
-return `<div class="card">
+return `<div class="card" style="${featured?'border:2px solid #f59e0b;box-shadow:0 3px 12px #f59e0b55;':''}">
 <div style="height:125px;background:linear-gradient(135deg,#fff7d6,#fde68a);display:flex;align-items:center;justify-content:center;font-size:65px;border-radius:12px;margin-bottom:12px;">
 ${emoji}
 </div>
 <div class="card-top">
 <h3>${escapeHTML(s.name)}</h3>
 <span class="badge">${escapeHTML(s.cat)}</span>
+${featured?'<span style="background:#facc15;color:#713f12;padding:4px 8px;border-radius:15px;font-size:12px;font-weight:bold;">⭐ FEATURED</span>':""}
 </div>
 <p>📍 ${escapeHTML(s.addr)}</p>
 ${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
