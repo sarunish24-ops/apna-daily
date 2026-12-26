@@ -406,7 +406,7 @@ ${featured?'<span style="background:#facc15;color:#713f12;padding:4px 8px;border
 <p>📍 ${escapeHTML(s.addr)}</p>
 ${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
 <div class="btn-row">
-<a class="call-btn" href="tel:${p}" onclick="window.trackShopEvent('${s.id}','${s.ownerUid||''}','call')">📞 कॉल करा</a>
+<a class="call-btn" href="tel:${p}" onclick="event.preventDefault();window.trackShopEvent('${s.id}','${s.ownerUid||''}','call').finally(()=>window.location.href='tel:${p}');return false;">📞 कॉल करा</a>
 <a class="wa-btn" href="https://wa.me/91${p}?text=${encodeURIComponent("नमस्कार! मला तुमच्या दुकानाबद्दल माहिती हवी आहे. मी तुमचे दुकान Apna Daily – हिंगणघाटची स्मार्ट डायरेक्टरी येथे पाहिले. धन्यवाद!")}" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 </div>`;
