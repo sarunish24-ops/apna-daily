@@ -378,7 +378,7 @@ else if(/agent|एजंट/.test(c)) emoji="🤝";
 else if(/office|ऑफिस/.test(c)) emoji="💼";
 else if(/insurance|इन्शुरन्स|विमा/.test(c)) emoji="🛡️";
 
-return `<div class="card" style="${featured?'border:2px solid #f59e0b;box-shadow:0 3px 12px #f59e0b55;':''}">
+return `<div class="card" data-shop-id="${s.id}" data-owner-uid="${s.ownerUid||''}" style="${featured?'border:2px solid #f59e0b;box-shadow:0 3px 12px #f59e0b55;':''}">
 <div style="height:125px;background:linear-gradient(135deg,#fff7d6,#fde68a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;margin-bottom:12px;">
 <div style="font-size:48px;">${emoji}</div>
 <div style="font-size:17px;font-weight:900;color:#102a43;text-align:center;padding:0 8px;">${escapeHTML(s.name)}</div>
@@ -396,6 +396,41 @@ ${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
 </div>
 </div>`;
 }).join("");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const card = entry.target;
+      obs.unobserve(card);
+
+      const shopId = card.dataset.shopId;
+      const ownerUid = card.dataset.ownerUid;
+
+      if (!shopId || !ownerUid) return;
+
+      const key = "apna_view_" + shopId;
+
+      if (sessionStorage.getItem(key)) return;
+
+      addDoc(collection(db,"shopAnalytics"),{
+        shopId: shopId,
+        ownerUid: ownerUid,
+        type: "view",
+        createdAt: serverTimestamp()
+      }).then(() => {
+        sessionStorage.setItem(key,"1");
+      }).catch(error => {
+        console.error("View Count Error:",error);
+      });
+    });
+  }, {threshold:0.5});
+
+  grid.querySelectorAll(".card[data-shop-id]").forEach(card => {
+    observer.observe(card);
+  });
+}
 };
 
 window.saveShop=async e=>{
