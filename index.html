@@ -393,21 +393,32 @@ else if(/agent|एजंट/.test(c)) emoji="🤝";
 else if(/office|ऑफिस/.test(c)) emoji="💼";
 else if(/insurance|इन्शुरन्स|विमा/.test(c)) emoji="🛡️";
 
-return `<div class="card" data-shop-id="${s.id}" data-owner-uid="${s.ownerUid||''}" style="${featured?'border:2px solid #f59e0b;box-shadow:0 3px 12px #f59e0b55;':''}">
-<div style="height:125px;background:linear-gradient(135deg,#fff7d6,#fde68a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;margin-bottom:12px;">
-<div style="font-size:48px;">${emoji}</div>
-<div style="font-size:17px;font-weight:900;color:#102a43;text-align:center;padding:0 8px;">${escapeHTML(s.name)}</div>
+return `<div class="card" data-shop-id="${s.id}" data-owner-uid="${s.ownerUid||''}" style="display:flex;gap:12px;align-items:flex-start;padding:12px;margin:9px 0;border:1px solid #e2e8f0;border-left:4px solid #f59e0b;border-radius:13px;background:white;box-shadow:0 2px 7px #0000000d;">
+
+<div style="width:58px;height:58px;min-width:58px;background:#fff7d6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;">
+${emoji}
 </div>
-<div class="card-top">
-<h3>${escapeHTML(s.name)}</h3>
-<span class="badge">${escapeHTML(s.cat)}</span>
-${featured?'<span style="background:#facc15;color:#713f12;padding:4px 8px;border-radius:15px;font-size:12px;font-weight:bold;">⭐ FEATURED</span>':""}
+
+<div style="flex:1;min-width:0;">
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;">
+<b style="font-size:15px;color:#102a43;overflow-wrap:anywhere;">${escapeHTML(s.name)}</b>
+${featured?'<span style="background:#fef3c7;color:#92400e;padding:3px 7px;border-radius:10px;font-size:10px;font-weight:bold;">⭐ FEATURED</span>':""}
 </div>
-<p>📍 ${escapeHTML(s.addr)}</p>
-${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
-<div class="btn-row">
-<a class="call-btn" href="tel:${p}" onclick="event.preventDefault();window.trackShopEvent('${s.id}','${s.ownerUid||''}','call').finally(()=>window.location.href='tel:${p}');return false;">📞 कॉल करा</a>
-<a class="wa-btn" href="https://wa.me/91${p}?text=${encodeURIComponent("नमस्कार! मला तुमच्या दुकानाबद्दल माहिती हवी आहे. मी तुमचे दुकान Apna Daily – हिंगणघाटची स्मार्ट डायरेक्टरी येथे पाहिले. धन्यवाद!")}" onclick="window.trackShopEvent('${s.id}','${s.ownerUid||''}','whatsapp')" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+<span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:8px;">${escapeHTML(s.cat)}</span>
+<span style="font-size:12px;color:#64748b;">📍 ${escapeHTML(s.addr)}</span>
+</div>
+
+${s.offer?`<div style="font-size:12px;color:#166534;background:#f0fdf4;padding:6px 8px;border-radius:7px;margin-top:7px;">🎁 ${escapeHTML(s.offer)}</div>`:""}
+
+<div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;">
+<a class="call-btn" href="tel:${p}" onclick="event.preventDefault();window.trackShopEvent('${s.id}','${s.ownerUid||''}','call').finally(()=>window.location.href='tel:${p}');return false;" style="padding:7px 12px;border-radius:8px;font-size:12px;">📞 कॉल करा</a>
+
+<a class="wa-btn" href="https://wa.me/91${p}?text=${encodeURIComponent("नमस्कार! मला तुमच्या दुकानाबद्दल माहिती हवी आहे. मी तुमचे दुकान Apna Daily – हिंगणघाटची स्मार्ट डायरेक्टरी येथे पाहिले. धन्यवाद!")}" onclick="window.trackShopEvent('${s.id}','${s.ownerUid||''}','whatsapp')" target="_blank" rel="noopener" style="padding:7px 12px;border-radius:8px;font-size:12px;">💬 WhatsApp</a>
+</div>
+
 </div>
 </div>`;
 }).join("");
