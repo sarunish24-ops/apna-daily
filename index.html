@@ -351,6 +351,8 @@ createdAt:serverTimestamp()
 console.log("Analytics Error:",error);
 }
 };
+
+window.renderShops=()=>{
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
 
 const list=shops.filter(s=>
@@ -411,38 +413,37 @@ ${s.offer?`<div class="offer-box">🎁 ${escapeHTML(s.offer)}</div>`:""}
 }).join("");
 
 if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+const observer = new IntersectionObserver((entries, obs) => {
+entries.forEach(entry => {
+if (!entry.isIntersecting) return;
 
-      const card = entry.target;
-      obs.unobserve(card);
+const card = entry.target;
+obs.unobserve(card);
 
-      const shopId = card.dataset.shopId;
-      const ownerUid = card.dataset.ownerUid;
+const shopId = card.dataset.shopId;
+const ownerUid = card.dataset.ownerUid;
 
-      if (!shopId || !ownerUid) return;
+if (!shopId || !ownerUid) return;
 
-      const key = "apna_view_" + shopId;
+const key = "apna_view_" + shopId;
+if (sessionStorage.getItem(key)) return;
 
-      if (sessionStorage.getItem(key)) return;
+addDoc(collection(db,"shopAnalytics"),{
+shopId:shopId,
+ownerUid:ownerUid,
+type:"view",
+createdAt:serverTimestamp()
+}).then(()=>{
+sessionStorage.setItem(key,"1");
+}).catch(error=>{
+console.error("View Count Error:",error);
+});
+});
+},{threshold:0.5});
 
-      addDoc(collection(db,"shopAnalytics"),{
-        shopId: shopId,
-        ownerUid: ownerUid,
-        type: "view",
-        createdAt: serverTimestamp()
-      }).then(() => {
-        sessionStorage.setItem(key,"1");
-      }).catch(error => {
-        console.error("View Count Error:",error);
-      });
-    });
-  }, {threshold:0.5});
-
-  grid.querySelectorAll(".card[data-shop-id]").forEach(card => {
-    observer.observe(card);
-  });
+grid.querySelectorAll(".card[data-shop-id]").forEach(card=>{
+observer.observe(card);
+});
 }
 };
 
