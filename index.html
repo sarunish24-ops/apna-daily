@@ -609,6 +609,7 @@ try{
 let html="<h3 style='margin:12px 0'>📊 दुकानांची कामगिरी</h3>";
 
 for(const s of shops){
+
 const snap=await getDocs(
 query(
 collection(db,"shopAnalytics"),
@@ -628,43 +629,27 @@ if(type==="whatsapp")whatsapp++;
 });
 
 html+=`
-<div style="
-background:#ffffff;
-padding:16px;
-margin:14px 0;
-border-radius:15px;
-border:1px solid #e2e8f0;
-box-shadow:0 4px 12px rgba(0,0,0,0.06);
-">
-<div style="
-font-size:17px;
-font-weight:800;
-color:#102a43;
-margin-bottom:14px;
-">
+<div style="background:#fff;padding:16px;margin:14px 0;border-radius:15px;border:1px solid #e2e8f0;box-shadow:0 4px 12px #00000010;">
+
+<div style="font-size:17px;font-weight:800;color:#102a43;margin-bottom:14px;">
 🏪 ${escapeHTML(s.name)}
 </div>
 
-<div style="
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-text-align:center;
-">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;">
 
-<div style="background:#eff6ff;padding:12px 4px;border-radius:11px;">
+<div style="background:#eff6ff;padding:12px 3px;border-radius:11px;">
 <div style="font-size:23px;">👁️</div>
 <div style="font-size:23px;font-weight:800;color:#2563eb;">${views}</div>
 <div style="font-size:11px;color:#475569;">Views</div>
 </div>
 
-<div style="background:#f0fdf4;padding:12px 4px;border-radius:11px;">
+<div style="background:#f0fdf4;padding:12px 3px;border-radius:11px;">
 <div style="font-size:23px;">📞</div>
 <div style="font-size:23px;font-weight:800;color:#16a34a;">${calls}</div>
-<div style="font-size:11px;color:#475569;">Call Clicks</div>
+<div style="font-size:11px;color:#475569;">Calls</div>
 </div>
 
-<div style="background:#fdf2f8;padding:12px 4px;border-radius:11px;">
+<div style="background:#fdf2f8;padding:12px 3px;border-radius:11px;">
 <div style="font-size:23px;">💬</div>
 <div style="font-size:23px;font-weight:800;color:#db2777;">${whatsapp}</div>
 <div style="font-size:11px;color:#475569;">WhatsApp</div>
@@ -672,6 +657,7 @@ text-align:center;
 
 </div>
 </div>`;
+}
 
 box.innerHTML=html;
 
