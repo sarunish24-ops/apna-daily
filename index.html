@@ -530,6 +530,19 @@ if(!s.activeUntil)return "मुदत सुरू केलेली नाह
 const date=s.activeUntil.toDate().toLocaleDateString("mr-IN");
 return "मुदत समाप्ती: "+date;
 }
+function getExpiringShops(){
+const now=new Date();
+const limit=new Date();
+limit.setDate(now.getDate()+7);
+
+return shops.filter(s=>{
+if(!s.activeUntil || s.status!=="approved")return false;
+
+const expiry=s.activeUntil.toDate();
+
+return expiry>=now && expiry<=limit;
+});
+}
 
 function adminCard(type,s){
 const status=s.status||"pending";
