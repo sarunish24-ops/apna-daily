@@ -262,7 +262,7 @@ footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-getFirestore,collection,addDoc,onSnapshot,serverTimestamp,
+getFirestore,collection,addDoc,getDocs,onSnapshot,serverTimestamp,
 getCountFromServer,
 query,where,doc,updateDoc,deleteDoc,Timestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -555,6 +555,7 @@ function renderAdmin(){
 document.getElementById("adminArea").style.display=isAdmin?"block":"none";
 if(!isAdmin)return;
 document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे.";
+document.getElementById("adminInfo").insertAdjacentHTML("afterend",'<div id="shopAnalyticsAdmin" style="margin:15px 0;padding:12px;background:#eff6ff;border-radius:10px;"><b>📊 Shop Analytics</b><p>माहिती लोड होत आहे...</p></div>');
 document.getElementById("adminList").innerHTML=shops.map(s=>adminCard("shops",s)).join("")||"नोंदी उपलब्ध नाहीत.";
 document.getElementById("adminJobs").innerHTML=jobs.map(s=>adminCard("jobs",s)).join("")||"नोंदी उपलब्ध नाहीत.";
 document.getElementById("adminMarket").innerHTML=marketplace.map(s=>adminCard("marketplace",s)).join("")||"नोंदी उपलब्ध नाहीत.";
