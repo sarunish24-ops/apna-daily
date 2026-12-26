@@ -354,7 +354,7 @@ return;
 
 grid.innerHTML=list.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
-const featured=s.featured===true;
+const featured=true;
 const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
 
 let emoji="🏪";
