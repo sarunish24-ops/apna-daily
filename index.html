@@ -568,6 +568,25 @@ function renderAdmin(){
 document.getElementById("adminArea").style.display=isAdmin?"block":"none";
 if(!isAdmin)return;
 document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे.";
+const expiring=getExpiringShops();
+
+let expBox=document.getElementById("expiringShopsAdmin");
+
+if(!expBox){
+document.getElementById("adminInfo").insertAdjacentHTML(
+"afterend",
+'<div id="expiringShopsAdmin" style="background:#fff7ed;padding:12px;margin:12px 0;border-radius:10px;border:1px solid #fed7aa;"></div>'
+);
+expBox=document.getElementById("expiringShopsAdmin");
+}
+
+expBox.innerHTML=`
+<b>⏰ पुढील 7 दिवसांत मुदत संपणाऱ्या जाहिराती: ${expiring.length}</b>
+${expiring.length
+? expiring.map(s=>`<p style="margin-top:8px;">⚠️ ${escapeHTML(s.name)} — ${expiryText(s)}</p>`).join("")
+: "<p style='margin-top:8px;'>सध्या कोणत्याही जाहिरातीची मुदत संपत नाही.</p>"
+}
+`;
 if(!document.getElementById("shopAnalyticsAdmin")){
 document.getElementById("adminInfo").insertAdjacentHTML("afterend",'<div id="shopAnalyticsAdmin" style="margin:15px 0;padding:12px;background:#eff6ff;border-radius:10px;"><b>📊 Shop Analytics</b><p>माहिती लोड होत आहे...</p></div>');
 }
