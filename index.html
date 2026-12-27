@@ -534,6 +534,12 @@ ${s.offer?`<div style="font-size:12px;color:#166534;background:#f0fdf4;padding:6
 <a class="call-btn" href="tel:${p}" onclick="event.preventDefault();window.trackShopEvent('${s.id}','${s.ownerUid||''}','call').finally(()=>window.location.href='tel:${p}');return false;" style="padding:7px 12px;border-radius:8px;font-size:12px;">📞 कॉल करा</a>
 
 <a class="wa-btn" href="https://wa.me/91${p}?text=${encodeURIComponent("नमस्कार! मला तुमच्या दुकानाबद्दल माहिती हवी आहे. मी तुमचे दुकान Apna Daily – हिंगणघाटची स्मार्ट डायरेक्टरी येथे पाहिले. धन्यवाद!")}" onclick="window.trackShopEvent('${s.id}','${s.ownerUid||''}','whatsapp')" target="_blank" rel="noopener" style="padding:7px 12px;border-radius:8px;font-size:12px;">💬 WhatsApp</a>
+<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.name||'')+' '+(s.addr||'')+' Hinganghat Maharashtra')}"
+target="_blank"
+rel="noopener"
+style="background:#2563eb;color:white;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:12px;">
+📍 दिशा मिळवा
+</a>
 </div>
 
 </div>
