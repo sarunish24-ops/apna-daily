@@ -427,11 +427,44 @@ createdAt:serverTimestamp()
 console.log("Analytics Error:",error);
 }
 };
+window.showFavoriteShops=false;
 
+window.getFavoriteShops=()=>{
+try{
+return JSON.parse(localStorage.getItem("apnaFavoriteShops")||"[]");
+}catch(e){
+return [];
+}
+};
+
+window.toggleFavoriteShop=(id)=>{
+let favorites=getFavoriteShops();
+
+if(favorites.includes(id)){
+favorites=favorites.filter(x=>x!==id);
+}else{
+favorites.push(id);
+}
+
+localStorage.setItem("apnaFavoriteShops",JSON.stringify(favorites));
+renderShops();
+};
+
+window.toggleFavoriteView=()=>{
+showFavoriteShops=!showFavoriteShops;
+
+document.getElementById("favoritesToggle").textContent=
+showFavoriteShops?"🏪 सर्व दुकाने":"❤️ आवडती दुकाने";
+
+renderShops();
+};
 window.renderShops=()=>{
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
 
+const favorites=getFavoriteShops();
+
 const list=shops.filter(s=>
+(!showFavoriteShops||favorites.includes(s.id))&&
 (activeCat==="सर्व"||s.cat===activeCat)&&
 [s.name,s.addr,s.offer].some(v=>(v||"").toLowerCase().includes(q))
 );
@@ -448,6 +481,13 @@ grid.innerHTML=list.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
 const featured=true;
 const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
+const isFavorite=getFavoriteShops().includes(s.id);
+
+const favoriteButton=`
+<button onclick="event.stopPropagation();toggleFavoriteShop('${s.id}')"
+style="background:${isFavorite?'#ffe4e6':'#f1f5f9'};color:${isFavorite?'#e11d48':'#64748b'};border:0;border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;">
+${isFavorite?'❤️':'🤍'}
+</button>`;
 
 let emoji="🏪";
 
