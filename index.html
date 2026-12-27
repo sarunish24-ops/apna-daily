@@ -591,15 +591,27 @@ return;
 }
 el.innerHTML=data.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
-return `<div class="card">
-<div class="card-top"><h3>${escapeHTML(s.title)}</h3><span class="badge">${escapeHTML(type==="marketplace"?s.type:type==="jobs"?"नोकरी":"सेवा")}</span></div>
-<p style="font-size:16px;font-weight:900;color:#102a43;margin-top:5px;">🏪 ${escapeHTML(s.name)}</p>
+const logo = type==="jobs" ? "💼" :
+type==="marketplace" ? "🛍️" : "🛠️";
+
+return `<div class="card" style="display:flex;gap:12px;align-items:flex-start;">
+<div style="width:58px;height:58px;min-width:58px;background:#fff7d6;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:32px;">
+${logo}
+</div>
+<div style="flex:1;min-width:0;">
+<div class="card-top">
+<h3>${escapeHTML(s.title)}</h3>
+<span class="badge">${escapeHTML(type==="marketplace"?s.type:type==="jobs"?"नोकरी":"सेवा")}</span>
+</div>
+<p style="font-size:16px;font-weight:900;color:#102a43;margin-top:5px;">${escapeHTML(s.name)}</p>
 <p>📍 ${escapeHTML(s.address)}</p>
 ${s.description?`<div class="offer-box">${escapeHTML(s.description)}</div>`:""}
 <div class="btn-row">
 <a class="call-btn" href="tel:${p}">📞 कॉल करा</a>
 <a class="wa-btn" href="https://wa.me/91${p}" target="_blank" rel="noopener">💬 WhatsApp</a>
-</div></div>`;
+</div>
+</div>
+</div>`;
 }).join("");
 }
 
