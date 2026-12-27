@@ -591,8 +591,16 @@ return;
 }
 el.innerHTML=data.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
+const item = (s.title || "").toLowerCase();
+
 const logo = type==="jobs" ? "💼" :
-type==="marketplace" ? "🛍️" : "🛠️";
+type==="services" ? "🛠️" :
+item.includes("घर") || item.includes("फ्लॅट") || item.includes("मकान") || item.includes("house") ? "🏠" :
+item.includes("कार") || item.includes("car") ? "🚗" :
+item.includes("बाइक") || item.includes("bike") || item.includes("दुचाकी") ? "🏍️" :
+item.includes("मोबाईल") || item.includes("mobile") ? "📱" :
+item.includes("फर्निचर") || item.includes("furniture") ? "🪑" :
+"📦";
 
 return `<div class="card" style="display:flex;gap:12px;align-items:flex-start;">
 <div style="width:58px;height:58px;min-width:58px;background:#fff7d6;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:32px;">
