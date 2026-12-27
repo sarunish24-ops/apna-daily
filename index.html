@@ -593,7 +593,7 @@ el.innerHTML=data.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
 return `<div class="card">
 <div class="card-top"><h3>${escapeHTML(s.title)}</h3><span class="badge">${escapeHTML(type==="marketplace"?s.type:type==="jobs"?"नोकरी":"सेवा")}</span></div>
-<p>👤 ${escapeHTML(s.name)}</p>
+<p style="font-size:16px;font-weight:900;color:#102a43;margin-top:5px;">🏪 ${escapeHTML(s.name)}</p>
 <p>📍 ${escapeHTML(s.address)}</p>
 ${s.description?`<div class="offer-box">${escapeHTML(s.description)}</div>`:""}
 <div class="btn-row">
