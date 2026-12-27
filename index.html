@@ -797,13 +797,13 @@ alert("Error: "+e.message);
 window.createOwnerAccount=async(type,id)=>{
 if(!isAdmin)return alert("फक्त Admin ही कृती करू शकतो.");
 
-const mobile=prompt("दुकानदाराचा 10 अंकी मोबाईल नंबर टाका:");
+const mobile=prompt("Owner चा Login मोबाईल नंबर टाका:");
 if(!mobile)return;
 
 if(!/^[6-9][0-9]{9}$/.test(mobile))
 return alert("योग्य मोबाईल नंबर टाका.");
 
-const mpin=prompt("दुकानदारासाठी तात्पुरता 8 अंकी MPIN तयार करा:");
+const mpin=prompt("Owner चा 8 अंकी MPIN टाका:");
 if(!mpin)return;
 
 if(!/^[0-9]{8}$/.test(mpin))
@@ -811,10 +811,21 @@ return alert("MPIN नेमका 8 अंकांचा असावा.");
 
 try{
 const email=mobile+"@owner.apnadaily.com";
+let credential;
 
-const credential=await createUserWithEmailAndPassword(
+try{
+credential=await signInWithEmailAndPassword(
 ownerAuth,email,mpin
 );
+}catch(e){
+if(e.code==="auth/user-not-found"){
+credential=await createUserWithEmailAndPassword(
+ownerAuth,email,mpin
+);
+}else{
+throw e;
+}
+}
 
 await updateDoc(doc(db,type,id),{
 ownerUid:credential.user.uid
@@ -822,10 +833,10 @@ ownerUid:credential.user.uid
 
 await signOut(ownerAuth);
 
-alert("Owner खाते तयार झाले! दुकानदाराला मोबाईल नंबर आणि तात्पुरता MPIN द्या.");
-
+alert("Owner खाते जोडले गेले!");
 }catch(e){
-alert("Owner खाते तयार झाले नाही: "+e.message);
+try{await signOut(ownerAuth);}catch(x){}
+alert("Owner खाते जोडले गेले नाही: "+e.message);
 }
 };
 window.migrateOldListings=async()=>{
