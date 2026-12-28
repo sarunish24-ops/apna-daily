@@ -835,6 +835,23 @@ ${pending.map(s=>`
 
 const countBox=document.getElementById("pendingApprovalCount");
 const listBox=document.getElementById("pendingApprovalList");
+const countBox=document.getElementById("pendingApprovalCount");
+const listBox=document.getElementById("pendingApprovalList");
+
+if(countBox){
+countBox.innerHTML=`
+एकूण Pending: ${pendingTotal}
+<div style="margin-top:10px;font-size:14px;line-height:2;">
+🏪 दुकाने: ${shops.filter(s=>s.status==="pending").length}<br>
+💼 Jobs: ${jobs.filter(s=>s.status==="pending").length}<br>
+🛍️ Buy/Sell: ${marketplace.filter(s=>s.status==="pending").length}<br>
+🛠️ Services: ${services.filter(s=>s.status==="pending").length}
+</div>`;
+}
+
+if(listBox){
+listBox.innerHTML=pendingHTML||"सध्या कोणतीही नवीन नोंद नाही. ✅";
+}
 
 if(countBox)countBox.textContent=
 "एकूण "+pendingTotal+" नोंदी Approval साठी बाकी आहेत.";
