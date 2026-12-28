@@ -402,6 +402,8 @@ const TYPES=["shops","jobs","marketplace","services"];
 const DAYS=30;
 
 let shops=[];
+let highlightIndex=0;
+let highlightTimer=null;
 let jobs=[];
 let marketplace=[];
 let services=[];
@@ -491,7 +493,51 @@ showFavoriteShops?"🏪 सर्व दुकाने":"❤️ आवडती
 
 renderShops();
 };
+function renderHighlights(){
+const box=document.getElementById("highlightsBanner");
+if(!box)return;
+
+const now=Date.now();
+
+const list=shops.filter(s=>
+s.status==="approved" &&
+isActive(s) &&
+(s.offer||"").trim() &&
+s.offerHighlightUntil &&
+s.offerHighlightUntil.toMillis()>now
+);
+
+if(!list.length){
+box.style.display="none";
+box.innerHTML="";
+return;
+}
+
+if(highlightIndex>=list.length)highlightIndex=0;
+
+const s=list[highlightIndex];
+
+box.style.display="block";
+
+box.innerHTML=`
+<div class="highlight-card">
+<div class="highlight-label">✨ TODAY'S HIGHLIGHT</div>
+<div class="highlight-shop">🏪 ${escapeHTML(s.name)}</div>
+<div class="highlight-offer">🎁 ${escapeHTML(s.offer)}</div>
+<div class="highlight-dots">
+${list.map((x,i)=>i===highlightIndex?"●":"○").join(" ")}
+</div>
+</div>`;
+
+if(list.length>1 && !highlightTimer){
+highlightTimer=setInterval(()=>{
+highlightIndex++;
+renderHighlights();
+},4000);
+}
+}
 window.renderShops=()=>{
+renderHighlights();
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
 
 const favorites=getFavoriteShops();
