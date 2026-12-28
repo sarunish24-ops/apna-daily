@@ -808,6 +808,39 @@ function renderAdmin(){
 document.getElementById("adminArea").style.display=isAdmin?"block":"none";
 if(!isAdmin)return;
 document.getElementById("adminInfo").textContent="Admin म्हणून लॉगिन झाले आहे.";
+const pendingGroups=[
+{label:"🏪 दुकाने",data:shops},
+{label:"💼 Jobs",data:jobs},
+{label:"🛍️ Buy/Sell",data:marketplace},
+{label:"🛠️ Services",data:services}
+];
+
+let pendingTotal=0;
+let pendingHTML="";
+
+pendingGroups.forEach(group=>{
+const pending=group.data.filter(s=>s.status==="pending");
+pendingTotal+=pending.length;
+
+if(pending.length){
+pendingHTML+=`<div style="margin-top:10px;">
+<b>${group.label} (${pending.length})</b>
+${pending.map(s=>`
+<p style="margin:5px 0;padding:7px;background:white;border-radius:7px;">
+🔔 ${escapeHTML(s.name||s.title||"नवीन नोंद")}
+</p>`).join("")}
+</div>`;
+}
+});
+
+const countBox=document.getElementById("pendingApprovalCount");
+const listBox=document.getElementById("pendingApprovalList");
+
+if(countBox)countBox.textContent=
+"एकूण "+pendingTotal+" नोंदी Approval साठी बाकी आहेत.";
+
+if(listBox)listBox.innerHTML=
+pendingHTML||"सध्या कोणतीही नवीन नोंद नाही. ✅";
 const expiring=getExpiringShops();
 
 let expBox=document.getElementById("expiringShopsAdmin");
