@@ -807,7 +807,25 @@ return `<div class="admin-card">
 <button class="delete-btn" onclick="adminAction('${type}','${s.id}','delete')">Delete</button>
 </div></div>`;
 }
+window.enableAdminNotifications=async()=>{
+if(!isAdmin){
+alert("आधी Admin Login करा.");
+return;
+}
 
+if(!("Notification" in window)){
+alert("या Browser मध्ये Notification उपलब्ध नाही.");
+return;
+}
+
+const permission=await Notification.requestPermission();
+
+if(permission==="granted"){
+alert("✅ Admin Notification सुरू झाले!");
+}else{
+alert("Notification Permission मिळाली नाही. Browser Settings तपासा.");
+}
+};
 function renderAdmin(){
 document.getElementById("adminArea").style.display=isAdmin?"block":"none";
 if(!isAdmin)return;
