@@ -1110,7 +1110,12 @@ console.error(type,err);
 setStatus("माहिती लोड करताना अडचण: "+err.message);
 });
 }
-
+let adminPendingSeen={
+shops:null,
+jobs:null,
+marketplace:null,
+services:null
+};
 function listenAdmin(type,callback){
 return onSnapshot(collection(db,type),snap=>{
 const data=snap.docs.map(d=>({id:d.id,...d.data()}));
