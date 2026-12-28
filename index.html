@@ -1120,6 +1120,24 @@ function listenAdmin(type,callback){
 return onSnapshot(collection(db,type),snap=>{
 const data=snap.docs.map(d=>({id:d.id,...d.data()}));
 data.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+const pendingNow=data.filter(s=>s.status==="pending");
+const previous=adminPendingSeen[type];
+
+if(previous===null){
+adminPendingSeen[type]=pendingNow.map(s=>s.id);
+}else{
+const added=pendingNow.filter(s=>!previous.includes(s.id));
+
+if(added.length && isAdmin && Notification.permission==="granted"){
+added.forEach(s=>{
+new Notification("🔔 Apna Daily - नवीन नोंद",{
+body:(s.name||s.title||"नवीन नोंद")+" - Approval बाकी आहे."
+});
+});
+}
+
+adminPendingSeen[type]=pendingNow.map(s=>s.id);
+}
 callback(data);
 renderShops();
 renderAllPublic();
