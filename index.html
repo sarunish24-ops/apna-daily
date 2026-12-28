@@ -835,8 +835,6 @@ ${pending.map(s=>`
 
 const countBox=document.getElementById("pendingApprovalCount");
 const listBox=document.getElementById("pendingApprovalList");
-const countBox=document.getElementById("pendingApprovalCount");
-const listBox=document.getElementById("pendingApprovalList");
 
 if(countBox){
 countBox.innerHTML=`
@@ -851,6 +849,7 @@ countBox.innerHTML=`
 
 if(listBox){
 listBox.innerHTML=pendingHTML||"सध्या कोणतीही नवीन नोंद नाही. ✅";
+}
 }
 
 if(countBox)countBox.textContent=
