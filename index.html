@@ -1129,10 +1129,15 @@ adminPendingSeen[type]=pendingNow.map(s=>s.id);
 const added=pendingNow.filter(s=>!previous.includes(s.id));
 
 if(added.length && isAdmin && Notification.permission==="granted"){
+navigator.serviceWorker.ready.then(registration=>{
 added.forEach(s=>{
-new Notification("🔔 Apna Daily - नवीन नोंद",{
-body:(s.name||s.title||"नवीन नोंद")+" - Approval बाकी आहे."
+registration.showNotification("🔔 Apna Daily - नवीन नोंद",{
+body:(s.name||s.title||"नवीन नोंद")+" - Approval बाकी आहे.",
+icon:"/apna-daily/apna-icon.svg"
 });
+});
+}).catch(error=>{
+console.log("Notification Error:",error);
 });
 }
 
