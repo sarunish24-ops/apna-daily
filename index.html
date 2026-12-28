@@ -850,13 +850,7 @@ countBox.innerHTML=`
 if(listBox){
 listBox.innerHTML=pendingHTML||"सध्या कोणतीही नवीन नोंद नाही. ✅";
 }
-}
 
-if(countBox)countBox.textContent=
-"एकूण "+pendingTotal+" नोंदी Approval साठी बाकी आहेत.";
-
-if(listBox)listBox.innerHTML=
-pendingHTML||"सध्या कोणतीही नवीन नोंद नाही. ✅";
 const expiring=getExpiringShops();
 
 let expBox=document.getElementById("expiringShopsAdmin");
