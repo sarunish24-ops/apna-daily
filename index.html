@@ -504,6 +504,29 @@ showFavoriteShops?"🏪 सर्व दुकाने":"❤️ आवडती
 
 renderShops();
 };
+window.openHighlightedShop=(shopId)=>{
+
+const card=Array.from(
+document.querySelectorAll('.card[data-shop-id]')
+).find(el=>el.dataset.shopId===shopId);
+
+if(!card){
+alert("हे दुकान सध्या Shop List मध्ये उपलब्ध नाही.");
+return;
+}
+
+card.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+card.style.outline="3px solid #f59e0b";
+
+setTimeout(()=>{
+card.style.outline="";
+},3000);
+
+};
 function renderHighlights(){
 const box=document.getElementById("highlightsBanner");
 if(!box)return;
@@ -531,7 +554,7 @@ const s=list[highlightIndex];
 box.style.display="block";
 
 box.innerHTML=`
-<div class="highlight-card">
+<div class="highlight-card" onclick="openHighlightedShop('${s.id}')" style="cursor:pointer;">
 <div class="highlight-label">✨ TODAY'S HIGHLIGHT</div>
 <div class="highlight-shop">🏪 ${escapeHTML(s.name)}</div>
 <div class="highlight-offer">🎁 ${escapeHTML(s.offer)}</div>
