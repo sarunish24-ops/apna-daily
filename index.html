@@ -1130,29 +1130,28 @@ unsubscribers=[];
 function listenPublic(type,callback){
 
 const q=query(
-collection(db,type),
-where("status","==","approved"),
-where("activeUntil",">",Timestamp.fromMillis(Date.now()+60000))
+  collection(db,type),
+  where("status","==","approved")
 );
 
 return onSnapshot(q,snap=>{
 
-const data=snap.docs
-.map(d=>({id:d.id,...d.data()}))
-.filter(s=>isActive(s));
+  const data=snap.docs
+    .map(d=>({id:d.id,...d.data()}))
+    .filter(s=>isActive(s));
 
-data.sort((a,b)=>
-(b.createdAt?.toMillis?.()||0)-
-(a.createdAt?.toMillis?.()||0)
-);
+  data.sort((a,b)=>
+    (b.createdAt?.toMillis?.()||0)-
+    (a.createdAt?.toMillis?.()||0)
+  );
 
-callback(data);
-renderShops();
-renderAllPublic();
+  callback(data);
+  renderShops();
+  renderAllPublic();
 
 },err=>{
-console.error("PUBLIC LISTENER ERROR:",type,err);
-setStatus(type+" विभागात अडचण: "+err.message);
+  console.error("PUBLIC LISTENER ERROR:",type,err);
+  setStatus(type+" विभागात अडचण: "+err.message);
 });
 
 }
