@@ -1298,6 +1298,7 @@ alert("ही नोंद सापडली नाही. पुन्हा L
 return;
 }
 currentEdit={type,id,data:listing};
+
 document.getElementById("eName").value=listing.name||"";
 document.getElementById("eTitle").value=listing.title||listing.name||"";
 document.getElementById("eCat").value=listing.cat||"";
@@ -1305,6 +1306,18 @@ document.getElementById("ePhone").value=listing.phone||"";
 document.getElementById("eAddress").value=listing.address||listing.addr||"";
 document.getElementById("eDescription").value=listing.description||listing.offer||"";
 document.getElementById("eType").value=listing.type||"Buy";
+
+const extraFields=document.getElementById("shopExtraEditFields");
+extraFields.style.display=type==="shops"?"block":"none";
+
+if(type==="shops"){
+document.getElementById("eOpenTime").value=listing.openTime||"";
+document.getElementById("eCloseTime").value=listing.closeTime||"";
+document.getElementById("eHomeDelivery").checked=listing.homeDelivery===true;
+document.getElementById("eOnlinePayment").checked=listing.onlinePayment===true;
+document.getElementById("eHomeService").checked=listing.homeService===true;
+}
+
 openModal("editModal");
 };
 
