@@ -580,6 +580,43 @@ window.submitListingReview = async (type, listingId, rating, comment) => {
     }
   }
 };
+window.loadShopReviews = async (shopId) => {
+  const box = document.getElementById("shop-review-" + shopId);
+  if (!box) return;
+
+  try {
+    const q = query(
+      collection(db, "reviews"),
+      where("listingType", "==", "shops"),
+      where("listingId", "==", shopId)
+    );
+
+    const snap = await getDocs(q);
+
+    if (snap.empty) {
+      box.innerHTML = "⭐ अजून Review नाही";
+      return;
+    }
+
+    let total = 0;
+    let count = 0;
+
+    snap.forEach(d => {
+      const r = d.data();
+      total += r.rating;
+      count++;
+    });
+
+    const average = total / count;
+
+    box.innerHTML =
+      "⭐ " + average.toFixed(1) +
+      " / 5 (" + count + " Reviews)";
+  } catch (error) {
+    console.error("Load Reviews Error:", error);
+    box.innerHTML = "⭐ Rating उपलब्ध नाही";
+  }
+};
 window.showFavoriteShops=false;
 
 window.getFavoriteShops=()=>{
@@ -779,6 +816,9 @@ style="background:#2563eb;color:white;text-decoration:none;padding:7px 12px;bord
 </div>
 </div>`;
 }).join("");
+document.querySelectorAll("[data-shop-id]").forEach(card=>{
+  window.loadShopReviews(card.dataset.shopId);
+});
 
 if ("IntersectionObserver" in window) {
 const observer = new IntersectionObserver((entries, obs) => {
