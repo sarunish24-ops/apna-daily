@@ -775,17 +775,24 @@ const date=s.activeUntil.toDate().toLocaleDateString("mr-IN");
 return "मुदत समाप्ती: "+date;
 }
 function getExpiringShops(){
-const now=new Date();
-const limit=new Date();
-limit.setDate(now.getDate()+7);
 
-return shops.filter(s=>{
-if(!s.activeUntil || s.status!=="approved")return false;
+const allListings=[
+...shops.map(s=>({...s,category:"🏪 दुकाने"})),
+...jobs.map(s=>({...s,category:"💼 Jobs"})),
+...marketplace.map(s=>({...s,category:"🛍️ Buy/Sell"})),
+...services.map(s=>({...s,category:"🛠️ Services"}))
+];
 
-const expiry=s.activeUntil.toDate();
+const now=Date.now();
+const next7Days=now+(7*24*60*60*1000);
 
-return expiry>=now && expiry<=limit;
-});
+return allListings.filter(s=>
+s.status==="approved" &&
+s.activeUntil &&
+s.activeUntil.toMillis()>now &&
+s.activeUntil.toMillis()<=next7Days
+);
+
 }
 
 function adminCard(type,s){
