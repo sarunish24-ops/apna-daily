@@ -697,6 +697,17 @@ ${favoriteButton}
 <span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:8px;">${escapeHTML(s.cat)}</span>
 <span style="font-size:12px;color:#64748b;">📍 ${escapeHTML(s.addr)}</span>
 </div>
+${(s.openTime||s.closeTime)?`
+<div style="font-size:12px;color:#475569;margin-top:7px;">
+🕒 दुकानाची वेळ: ${s.openTime||"—"} ते ${s.closeTime||"—"}
+</div>`:""}
+
+${(s.homeDelivery||s.onlinePayment||s.homeService)?`
+<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+${s.homeDelivery?'<span style="font-size:11px;background:#ecfdf5;color:#047857;padding:4px 7px;border-radius:7px;">🏠 Home Delivery</span>':""}
+${s.onlinePayment?'<span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:4px 7px;border-radius:7px;">💳 Online Payment</span>':""}
+${s.homeService?'<span style="font-size:11px;background:#fff7ed;color:#c2410c;padding:4px 7px;border-radius:7px;">🛠️ Home Service</span>':""}
+</div>`:""}
 
 ${s.offer?`<div style="font-size:12px;color:#166534;background:#f0fdf4;padding:6px 8px;border-radius:7px;margin-top:7px;">🎁 ${escapeHTML(s.offer)}</div>`:""}
 
