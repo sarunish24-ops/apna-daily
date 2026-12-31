@@ -1128,12 +1128,15 @@ unsubscribers=[];
 }
 
 function listenPublic(type,callback){
+
 const q=query(
 collection(db,type),
-where("status","==","approved")
+where("status","==","approved"),
+where("activeUntil",">",Timestamp.now())
 );
 
 return onSnapshot(q,snap=>{
+
 const data=snap.docs
 .map(d=>({id:d.id,...d.data()}))
 .filter(s=>isActive(s));
@@ -1151,6 +1154,7 @@ renderAllPublic();
 console.error(type,err);
 setStatus("माहिती लोड करताना अडचण: "+err.message);
 });
+
 }
 let adminPendingSeen={
 shops:null,
