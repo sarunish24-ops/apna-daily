@@ -530,6 +530,56 @@ createdAt:serverTimestamp()
 console.log("Analytics Error:",error);
 }
 };
+// APNA DAILY RATINGS AND REVIEWS
+
+window.submitListingReview = async (type, listingId, rating, comment) => {
+
+  const user = auth.currentUser;
+
+  if (!user || !user.isAnonymous) {
+    alert("Review देण्यासाठी आधी Logout करा.");
+    return;
+  }
+
+  if (!TYPES.includes(type)) {
+    alert("चुकीचा विभाग.");
+    return;
+  }
+
+  if (!listingId || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+    alert("कृपया 1 ते 5 स्टार निवडा.");
+    return;
+  }
+
+  comment = (comment || "").trim();
+
+  if (comment.length > 500) {
+    alert("Review जास्तीत जास्त 500 अक्षरांचा असावा.");
+    return;
+  }
+
+  const reviewId = type + "__" + listingId + "__" + user.uid;
+
+  try {
+    await setDoc(doc(db, "reviews", reviewId), {
+      listingType: type,
+      listingId: listingId,
+      rating: rating,
+      comment: comment,
+      createdAt: serverTimestamp()
+    });
+
+    alert("धन्यवाद! तुमचा Review नोंदवला गेला.");
+
+  } catch (error) {
+    if (error.code === "permission-denied" || error.code === "already-exists") {
+      alert("तुम्ही या जाहिरातीवर आधीच Review दिला आहे.");
+    } else {
+      console.error("Review Error:", error);
+      alert("Review सेव्ह झाला नाही. पुन्हा प्रयत्न करा.");
+    }
+  }
+};
 window.showFavoriteShops=false;
 
 window.getFavoriteShops=()=>{
@@ -691,6 +741,9 @@ ${emoji}
 <b style="font-size:15px;color:#102a43;overflow-wrap:anywhere;">${escapeHTML(s.name)}</b>
 ${featured?'<span style="background:#fef3c7;color:#92400e;padding:3px 7px;border-radius:10px;font-size:10px;font-weight:bold;">⭐ FEATURED</span>':""}
 ${favoriteButton}
+<div id="shop-review-${s.id}" style="margin-top:8px;font-size:12px;color:#475569;">
+⭐ Rating आणि Reviews लोड होत आहेत...
+</div>
 </div>
 
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
