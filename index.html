@@ -1151,8 +1151,8 @@ renderShops();
 renderAllPublic();
 
 },err=>{
-console.error(type,err);
-setStatus("माहिती लोड करताना अडचण: "+err.message);
+console.error("PUBLIC LISTENER ERROR:",type,err);
+setStatus(type+" विभागात अडचण: "+err.message);
 });
 
 }
