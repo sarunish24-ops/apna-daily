@@ -795,6 +795,8 @@ ${emoji}
 <b style="font-size:15px;color:#102a43;overflow-wrap:anywhere;">${escapeHTML(s.name)}</b>
 ${featured?'<span style="background:#fef3c7;color:#92400e;padding:3px 7px;border-radius:10px;font-size:10px;font-weight:bold;">⭐ FEATURED</span>':""}
 ${favoriteButton}
+</div>
+
 <div id="shop-review-${s.id}" style="margin-top:8px;font-size:12px;color:#475569;">
 ⭐ Rating आणि Reviews लोड होत आहेत...
 </div>
@@ -803,18 +805,12 @@ ${favoriteButton}
 style="background:#fef3c7;color:#92400e;border:0;padding:6px 10px;border-radius:8px;font-size:12px;margin-top:6px;">
 ⭐ Review द्या
 </button>
-</div>
 
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
 <span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:8px;">${escapeHTML(s.cat)}</span>
 <span style="font-size:12px;color:#64748b;">📍 ${escapeHTML(s.addr)}</span>
 </div>
-</div>
 
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
-<span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:8px;">${escapeHTML(s.cat)}</span>
-<span style="font-size:12px;color:#64748b;">📍 ${escapeHTML(s.addr)}</span>
-</div>
 ${(s.openTime||s.closeTime)?`
 <div style="font-size:12px;color:#475569;margin-top:7px;">
 🕒 दुकानाची वेळ: ${s.openTime||"—"} ते ${s.closeTime||"—"}
@@ -833,6 +829,7 @@ ${s.offer?`<div style="font-size:12px;color:#166534;background:#f0fdf4;padding:6
 <a class="call-btn" href="tel:${p}" onclick="event.preventDefault();window.trackShopEvent('${s.id}','${s.ownerUid||''}','call').finally(()=>window.location.href='tel:${p}');return false;" style="padding:7px 12px;border-radius:8px;font-size:12px;">📞 कॉल करा</a>
 
 <a class="wa-btn" href="https://wa.me/91${p}?text=${encodeURIComponent("नमस्कार! मला तुमच्या दुकानाबद्दल माहिती हवी आहे. मी तुमचे दुकान Apna Daily – हिंगणघाटची स्मार्ट डायरेक्टरी येथे पाहिले. धन्यवाद!")}" onclick="window.trackShopEvent('${s.id}','${s.ownerUid||''}','whatsapp')" target="_blank" rel="noopener" style="padding:7px 12px;border-radius:8px;font-size:12px;">💬 WhatsApp</a>
+
 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.name||'')+' '+(s.addr||'')+' Hinganghat Maharashtra')}"
 target="_blank"
 rel="noopener"
