@@ -1132,7 +1132,7 @@ function listenPublic(type,callback){
 const q=query(
 collection(db,type),
 where("status","==","approved"),
-where("activeUntil",">",Timestamp.now())
+where("activeUntil",">",Timestamp.fromMillis(Date.now()+60000))
 );
 
 return onSnapshot(q,snap=>{
