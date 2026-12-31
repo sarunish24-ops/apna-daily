@@ -1323,31 +1323,53 @@ openModal("editModal");
 
 window.saveOwnerEdit=async e=>{
 e.preventDefault();
-if(!isOwner||!currentEdit)return alert("Owner Login आवश्यक आहे.");
-const {type,id,data}=currentEdit;
+
+if(!isOwner||!currentEdit)
+return alert("Owner Login आवश्यक आहे.");
+
+const {type,id}=currentEdit;
+
 const values={
 name:document.getElementById("eName").value.trim(),
 phone:document.getElementById("ePhone").value.trim(),
 status:"pending"
 };
+
 if(type==="shops"){
+
 values.cat=document.getElementById("eCat").value.trim();
 values.addr=document.getElementById("eAddress").value.trim();
 values.offer=document.getElementById("eDescription").value.trim();
+
+values.openTime=document.getElementById("eOpenTime").value;
+values.closeTime=document.getElementById("eCloseTime").value;
+values.homeDelivery=document.getElementById("eHomeDelivery").checked;
+values.onlinePayment=document.getElementById("eOnlinePayment").checked;
+values.homeService=document.getElementById("eHomeService").checked;
+
 }else{
+
 values.title=document.getElementById("eTitle").value.trim();
 values.address=document.getElementById("eAddress").value.trim();
 values.description=document.getElementById("eDescription").value.trim();
-if(type==="marketplace")values.type=document.getElementById("eType").value;
+
+if(type==="marketplace")
+values.type=document.getElementById("eType").value;
+
 }
+
 try{
 await updateDoc(doc(db,type,id),values);
+
 closeModal("editModal");
 alert("बदल Admin कडे मंजुरीसाठी पाठवले. मंजुरीनंतर जाहिरात पुन्हा दिसेल.");
+
 currentEdit=null;
+
 }catch(err){
 alert("Edit सेव्ह झाली नाही: "+err.message);
 }
+
 };
 
 window.ownerLogin=async()=>{
