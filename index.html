@@ -294,13 +294,42 @@ Pending तपासत आहे...
 <h2>तुमचे दुकान नोंदवा</h2>
 <form id="shopForm" onsubmit="saveShop(event)">
 <label>दुकानाचे नाव<input id="sName" required></label>
+
 <label>कॅटेगरी
 <select id="sCat" required>
-<option value="">निवडा</option><option>किराणा</option><option>फॅशन</option><option>खाणे</option><option>सेवा</option><option>इतर</option>
-</select></label>
+<option value="">निवडा</option>
+<option>किराणा</option>
+<option>फॅशन</option>
+<option>खाणे</option>
+<option>सेवा</option>
+<option>इतर</option>
+</select>
+</label>
+
 <label>पत्ता<input id="sAddr" required></label>
-<label>मोबाईल नंबर<input id="sPhone" type="tel" maxlength="10" pattern="[0-9]{10}" required></label>
+
+<label>मोबाईल नंबर
+<input id="sPhone" type="tel" maxlength="10" pattern="[0-9]{10}" required>
+</label>
+
 <label>ऑफर / माहिती<input id="sOffer"></label>
+
+<label>दुकान उघडण्याची वेळ
+<input id="sOpenTime" type="time">
+</label>
+
+<label>दुकान बंद होण्याची वेळ
+<input id="sCloseTime" type="time">
+</label>
+
+<p style="font-weight:bold;margin:10px 0;">दुकानातील सुविधा</p>
+
+<label><input type="checkbox" id="sHomeDelivery"> 🏠 Home Delivery</label>
+
+<label><input type="checkbox" id="sOnlinePayment"> 💳 Online Payment</label>
+
+<label><input type="checkbox" id="sHomeService"> 🛠️ Home Service</label>
+
 <button class="primary-btn full" id="saveButton">नोंद सेव्ह करा</button>
 </form>
 </div>
@@ -696,8 +725,10 @@ observer.observe(card);
 
 window.saveShop=async e=>{
 e.preventDefault();
+
 const btn=document.getElementById("saveButton");
 btn.disabled=true;
+
 try{
 await addDoc(collection(db,"shops"),{
 name:document.getElementById("sName").value.trim(),
@@ -705,12 +736,21 @@ cat:document.getElementById("sCat").value,
 addr:document.getElementById("sAddr").value.trim(),
 phone:document.getElementById("sPhone").value.trim(),
 offer:document.getElementById("sOffer").value.trim(),
+
+openTime:document.getElementById("sOpenTime").value,
+closeTime:document.getElementById("sCloseTime").value,
+homeDelivery:document.getElementById("sHomeDelivery").checked,
+onlinePayment:document.getElementById("sOnlinePayment").checked,
+homeService:document.getElementById("sHomeService").checked,
+
 status:"pending",
 createdAt:serverTimestamp()
 });
+
 document.getElementById("shopForm").reset();
 closeModal("listingModal");
 alert("दुकानाची नोंद मिळाली. Admin मंजुरीनंतर दिसेल.");
+
 }catch(err){
 alert("नोंद सेव्ह झाली नाही: "+err.message);
 }finally{
