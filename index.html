@@ -797,10 +797,17 @@ ${featured?'<span style="background:#fef3c7;color:#92400e;padding:3px 7px;border
 ${favoriteButton}
 <div id="shop-review-${s.id}" style="margin-top:8px;font-size:12px;color:#475569;">
 ⭐ Rating आणि Reviews लोड होत आहेत...
+</div>
+
 <button onclick="openReviewForm('shops','${s.id}')"
 style="background:#fef3c7;color:#92400e;border:0;padding:6px 10px;border-radius:8px;font-size:12px;margin-top:6px;">
 ⭐ Review द्या
 </button>
+</div>
+
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+<span style="font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:8px;">${escapeHTML(s.cat)}</span>
+<span style="font-size:12px;color:#64748b;">📍 ${escapeHTML(s.addr)}</span>
 </div>
 </div>
 
