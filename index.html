@@ -2899,6 +2899,23 @@ document.getElementById("installAppBtn").onclick = async () => {
   font-weight:900!important;
   margin-top:8px!important;
 }
+/* SHOP CARD PREMIUM SIDE BORDER */
+
+#listingGrid .card{
+  position:relative!important;
+  overflow:hidden!important;
+}
+
+#listingGrid .card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:100%;
+  background:linear-gradient(#5541a5,#f2bd4b);
+  border-radius:10px;
+}
 </style>
 
 <nav class="bottom-nav">
