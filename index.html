@@ -5,74 +5,451 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apna Daily | हिंगणघाट</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#f8fafc;color:#1e293b;line-height:1.5}
-.topbar{background:#102a43;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.brand{color:white;text-decoration:none;font-size:18px;font-weight:bold}
-.brand small{display:block;font-size:11px;color:#cbd5e1}
-.brand-mark{background:#f97316;padding:6px 10px;border-radius:8px;margin-right:7px}
-.contact-top{background:#25D366;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px}
-.hero{background:#102a43;color:white;text-align:center;padding:30px 16px}
-.hero h1{font-size:24px;margin:8px}
-.hero em{color:#fdba74;font-style:normal}
-.search-wrap{display:flex;max-width:480px;margin:16px auto;background:white;border-radius:9px;padding:4px}
-.search-wrap input{flex:1;min-width:0;border:0;padding:10px;font-size:15px;outline:none}
-.search-wrap button{background:#f97316;color:white;border:0;padding:10px 16px;border-radius:7px}
-.section{max-width:800px;margin:auto;padding:20px}
-.section-heading{display:flex;justify-content:space-between;margin-bottom:14px}
-.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
-.category{white-space:nowrap;background:white;border:1px solid #cbd5e1;padding:8px 13px;border-radius:20px}
-.category.active{background:#102a43;color:white}
-.listing-grid{display:grid;gap:12px;margin-top:15px}
-.card{background:white;padding:16px;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 2px 5px #00000008}
-.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.badge{background:#ffedd5;color:#c2410c;padding:3px 10px;border-radius:15px;font-size:12px}
-.offer-box{background:#f0fdf4;color:#166534;padding:7px;margin:8px 0;border-radius:6px;font-size:13px}
-.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.call-btn,.wa-btn{color:white;text-decoration:none;padding:8px 13px;border-radius:8px;font-size:13px;font-weight:bold}
-.call-btn{background:#16a34a}
-.wa-btn{background:#25D366}
-.join-banner{background:#fff7ed;border:1px solid #fed7aa;margin:10px 20px;padding:20px;border-radius:14px;text-align:center}
-.primary-btn{background:#f97316;color:white;border:0;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:10px}
-.primary-btn:disabled{opacity:.6}
-.full{width:100%}
-.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:15px;z-index:50}
-.modal.open{display:grid}
-.modal-panel{background:white;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative}
-.close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:25px}
-form label{display:block;font-size:13px;font-weight:bold;margin-top:10px}
-form input,form select,form textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
-footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:20px}
-#statusMessage{text-align:center;font-size:13px;color:#64748b;padding:8px}
-.admin-area{max-width:800px;margin:20px auto;padding:20px;display:none}
-.admin-card{background:white;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:12px 0}
-.admin-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.admin-actions button{border:0;padding:9px 14px;color:white;border-radius:7px;cursor:pointer}
-.approve-btn{background:#16a34a}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:sans-serif;
+}
+
+:root{
+--navy:#101b35;
+--purple:#5541a5;
+--gold:#f2bd4b;
+--text:#202942;
+--muted:#64748b;
+--border:#e4e7ef;
+--surface:#ffffff;
+--bg:#f5f6fb;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.5;
+}
+
+.topbar{
+background:linear-gradient(110deg,#101b35,#29205a);
+color:white;
+padding:13px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:0 3px 14px #101b3530;
+}
+
+.brand{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:900;
+letter-spacing:.4px;
+}
+
+.brand small{
+display:block;
+font-size:11px;
+color:#d5d3e8;
+}
+
+.brand-mark{
+background:var(--gold);
+color:#17213b;
+padding:6px 10px;
+border-radius:9px;
+margin-right:7px;
+font-weight:900;
+}
+
+.contact-top{
+background:#20b967;
+color:white;
+padding:8px 12px;
+border-radius:9px;
+text-decoration:none;
+font-size:12px;
+font-weight:bold;
+}
+
+.hero{
+background:linear-gradient(135deg,#101b35,#302365);
+color:white;
+text-align:center;
+padding:30px 16px;
+}
+
+.hero h1{
+font-size:25px;
+margin:8px;
+font-weight:900;
+}
+
+.hero em{
+color:var(--gold);
+font-style:normal;
+}
+
+.search-wrap{
+display:flex;
+max-width:480px;
+margin:16px auto;
+background:white;
+border-radius:12px;
+padding:5px;
+box-shadow:0 5px 18px #0002;
+}
+
+.search-wrap input{
+flex:1;
+min-width:0;
+border:0;
+padding:11px;
+font-size:15px;
+outline:none;
+background:transparent;
+}
+
+.search-wrap button{
+background:var(--purple);
+color:white;
+border:0;
+padding:10px 17px;
+border-radius:9px;
+font-weight:bold;
+}
+
+.section{
+max-width:800px;
+margin:auto;
+padding:20px;
+}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
+}
+
+.section-heading h2{
+font-weight:900;
+color:var(--navy);
+}
+
+.categories{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding-bottom:8px;
+scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{
+display:none;
+}
+
+.category{
+white-space:nowrap;
+background:white;
+border:1px solid var(--border);
+padding:8px 14px;
+border-radius:22px;
+font-weight:bold;
+color:#39445d;
+}
+
+.category.active{
+background:var(--navy);
+color:white;
+border-color:var(--navy);
+}
+
+.listing-grid{
+display:grid;
+gap:12px;
+margin-top:15px;
+}
+
+.card{
+background:var(--surface);
+padding:16px;
+border-radius:15px;
+border:1px solid var(--border);
+box-shadow:0 3px 12px #17213b0b;
+transition:box-shadow .2s,border-color .2s;
+}
+
+.card:hover{
+border-color:#c9c0ed;
+box-shadow:0 5px 17px #17213b16;
+}
+
+.card h3{
+color:var(--navy);
+font-weight:900;
+}
+
+.card-top{
+display:flex;
+justify-content:space-between;
+gap:8px;
+align-items:center;
+}
+
+.badge{
+background:#f5edff;
+color:#6744a5;
+padding:4px 10px;
+border-radius:15px;
+font-size:12px;
+font-weight:bold;
+}
+
+.offer-box{
+background:#fff8e8;
+color:#805a13;
+border:1px solid #f5dfaa;
+padding:8px;
+margin:8px 0;
+border-radius:8px;
+font-size:13px;
+}
+
+.btn-row{
+display:flex;
+gap:8px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+.call-btn,.wa-btn{
+color:white;
+text-decoration:none;
+padding:9px 14px;
+border-radius:9px;
+font-size:13px;
+font-weight:bold;
+text-align:center;
+}
+
+.call-btn{
+background:#16864b;
+}
+
+.wa-btn{
+background:#20b967;
+}
+
+.join-banner{
+background:linear-gradient(135deg,#fff9e9,#f4efff);
+border:1px solid #ead9a8;
+margin:10px 20px;
+padding:20px;
+border-radius:16px;
+text-align:center;
+box-shadow:0 4px 15px #17213b0b;
+}
+
+.join-banner h2{
+color:var(--navy);
+}
+
+.primary-btn{
+background:linear-gradient(110deg,#5541a5,#34266f);
+color:white;
+border:0;
+padding:11px 18px;
+border-radius:9px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+box-shadow:0 3px 9px #5541a530;
+}
+
+.primary-btn:disabled{
+opacity:.6;
+}
+
+.full{
+width:100%;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:#101b35bb;
+display:none;
+place-items:center;
+padding:15px;
+z-index:50;
+}
+
+.modal.open{
+display:grid;
+}
+
+.modal-panel{
+background:white;
+padding:22px;
+border-radius:17px;
+width:100%;
+max-width:420px;
+max-height:90vh;
+overflow:auto;
+position:relative;
+box-shadow:0 15px 50px #0004;
+}
+
+.close{
+position:absolute;
+right:12px;
+top:8px;
+border:0;
+background:none;
+font-size:25px;
+color:var(--navy);
+}
+
+form label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-top:10px;
+color:var(--navy);
+}
+
+form input,
+form select,
+form textarea{
+width:100%;
+padding:11px;
+border:1px solid #d9dce7;
+border-radius:9px;
+margin-top:4px;
+font-size:14px;
+background:#fff;
+color:var(--text);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus{
+outline:none;
+border-color:var(--purple);
+box-shadow:0 0 0 3px #5541a51a;
+}
+
+footer{
+text-align:center;
+padding:24px;
+color:var(--muted);
+border-top:1px solid var(--border);
+margin-top:20px;
+background:white;
+}
+
+#statusMessage{
+text-align:center;
+font-size:13px;
+color:var(--muted);
+padding:8px;
+}
+
+.admin-area{
+max-width:800px;
+margin:20px auto;
+padding:20px;
+display:none;
+}
+
+.admin-card{
+background:white;
+border:1px solid var(--border);
+padding:15px;
+border-radius:13px;
+margin:12px 0;
+box-shadow:0 3px 10px #00000009;
+}
+
+.admin-actions{
+display:flex;
+gap:8px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+.admin-actions button{
+border:0;
+padding:9px 14px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.approve-btn{background:#16864b}
 .reject-btn{background:#dc2626}
-.renew-btn{background:#2563eb}
+.renew-btn{background:#5541a5}
 .suspend-btn{background:#64748b}
 .delete-btn{background:#991b1b}
-.admin-login{background:none;border:0;color:#64748b;text-decoration:underline;margin-top:8px}
-.new-heading{margin-top:22px;margin-bottom:8px}
-.owner-area{max-width:800px;margin:20px auto;padding:20px;display:none}
-.owner-card{background:white;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:12px 0}
-.small-note{font-size:12px;color:#64748b;margin-top:8px}
+
+.admin-login{
+background:none;
+border:0;
+color:var(--muted);
+text-decoration:underline;
+margin-top:8px;
+}
+
+.new-heading{
+margin-top:22px;
+margin-bottom:8px;
+color:var(--navy);
+font-weight:900;
+}
+
+.owner-area{
+max-width:800px;
+margin:20px auto;
+padding:20px;
+display:none;
+}
+
+.owner-card{
+background:white;
+border:1px solid var(--border);
+padding:15px;
+border-radius:13px;
+margin:12px 0;
+box-shadow:0 3px 10px #00000009;
+}
+
+.small-note{
+font-size:12px;
+color:var(--muted);
+margin-top:8px;
+}
+
 /* MODERN LISTING CARDS */
 
 #jobsGrid .card,
 #marketGrid .card,
 #servicesGrid .card{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:14px;
-  margin:10px 0;
-  background:#fff;
-  border:1px solid #e2e8f0;
-  border-left:4px solid #f59e0b;
-  border-radius:13px;
-  box-shadow:0 2px 7px #0000000d;
+display:flex;
+flex-direction:column;
+gap:10px;
+padding:15px;
+margin:10px 0;
+background:#fff;
+border:1px solid var(--border);
+border-left:4px solid var(--purple);
+border-radius:14px;
+box-shadow:0 3px 12px #17213b0d;
 }
 
 #jobsGrid .card button,
@@ -81,79 +458,192 @@ footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #e2e8f0
 #jobsGrid .card a,
 #marketGrid .card a,
 #servicesGrid .card a{
-  border-radius:8px;
+border-radius:9px;
 }
 
 #jobsGrid,
 #marketGrid,
 #servicesGrid{
-  margin-top:12px;
-}
-/* APNA DAILY MOBILE APP DESIGN */
-
-@media(max-width:600px){
-
-body{font-size:14px;background:#f1f5f9}
-.topbar{padding:8px 10px;gap:5px}
-.brand{font-size:16px}
-.brand small{font-size:9px}
-.brand-mark{padding:4px 7px;margin-right:4px}
-.topbar button,.contact-top{padding:7px 8px!important;font-size:10px!important;border-radius:7px}
-.hero{padding:15px 12px}
-.hero span{font-size:10px}
-.hero h1{font-size:19px;margin:5px}
-.search-wrap{margin:10px auto 2px;padding:3px;border-radius:10px}
-.search-wrap input{padding:9px;font-size:13px}
-.search-wrap button{padding:8px 12px;font-size:12px}
-.section{padding:12px}
-.section-heading{margin-bottom:9px;align-items:center}
-.section-heading h2{font-size:17px}
-#resultCount{font-size:11px}
-.categories{gap:6px;padding-bottom:5px}
-.category{padding:7px 11px;font-size:12px}
-.listing-grid{gap:8px;margin-top:10px}
-.join-banner{margin:10px 12px;padding:14px}
-.join-banner h2{font-size:17px}
-.join-banner p{font-size:12px}
-.primary-btn{padding:9px 13px;font-size:12px}
-.new-heading{margin-top:16px}
-footer{padding:16px;margin-top:12px}
-
+margin-top:12px;
 }
 
 /* APNA DAILY HIGHLIGHTS */
+
 .highlight-card{
-background:linear-gradient(135deg,#102a43,#1e40af);
+background:linear-gradient(135deg,#101b35,#5541a5);
 color:white;
-padding:16px;
-border-radius:14px;
-border:1px solid #facc15;
-box-shadow:0 4px 12px #0002;
+padding:17px;
+border-radius:15px;
+border:1px solid var(--gold);
+box-shadow:0 5px 16px #101b3530;
 }
+
 .highlight-label{
 font-size:10px;
-color:#facc15;
+color:var(--gold);
 font-weight:bold;
 letter-spacing:1px;
 }
+
 .highlight-shop{
-font-size:16px;
+font-size:17px;
 font-weight:900;
 margin-top:5px;
 }
+
 .highlight-offer{
-font-size:17px;
+font-size:18px;
 font-weight:bold;
 margin-top:7px;
 overflow-wrap:anywhere;
 }
+
 .highlight-dots{
 font-size:12px;
-color:#facc15;
+color:var(--gold);
 text-align:center;
 margin-top:8px;
 }
-</style>
+
+/* MOBILE APP DESIGN */
+
+@media(max-width:600px){
+
+body{
+font-size:14px;
+background:var(--bg);
+}
+
+.topbar{
+padding:9px 10px;
+gap:5px;
+}
+
+.brand{
+font-size:16px;
+}
+
+.brand small{
+font-size:9px;
+}
+
+.brand-mark{
+padding:4px 7px;
+margin-right:4px;
+}
+
+.topbar button,
+.contact-top{
+padding:7px 8px!important;
+font-size:10px!important;
+border-radius:7px;
+}
+
+.hero{
+padding:17px 12px;
+}
+
+.hero span{
+font-size:10px;
+}
+
+.hero h1{
+font-size:20px;
+margin:5px;
+}
+
+.search-wrap{
+margin:11px auto 2px;
+padding:3px;
+border-radius:10px;
+}
+
+.search-wrap input{
+padding:9px;
+font-size:13px;
+}
+
+.search-wrap button{
+padding:8px 12px;
+font-size:12px;
+}
+
+.section{
+padding:12px;
+}
+
+.section-heading{
+margin-bottom:9px;
+align-items:center;
+}
+
+.section-heading h2{
+font-size:17px;
+}
+
+#resultCount{
+font-size:11px;
+}
+
+.categories{
+gap:6px;
+padding-bottom:5px;
+}
+
+.category{
+padding:7px 11px;
+font-size:12px;
+}
+
+.listing-grid{
+gap:8px;
+margin-top:10px;
+}
+
+.card{
+padding:13px;
+border-radius:13px;
+}
+
+.join-banner{
+margin:10px 12px;
+padding:15px;
+}
+
+.join-banner h2{
+font-size:17px;
+}
+
+.join-banner p{
+font-size:12px;
+}
+
+.primary-btn{
+padding:9px 13px;
+font-size:12px;
+}
+
+.new-heading{
+margin-top:16px;
+}
+
+footer{
+padding:16px;
+margin-top:12px;
+}
+
+.admin-area,
+.owner-area{
+padding:12px;
+}
+
+.modal-panel{
+padding:19px;
+}
+
+}
+  </style>
+  
 <link rel="manifest" href="/apna-daily/manifest.json">
 <meta name="theme-color" content="#102a43">
 </head>
