@@ -2581,6 +2581,11 @@ document.getElementById("installAppBtn").onclick = async () => {
 .bottom-nav button span{
   font-size:21px!important;
 }
+.bottom-nav button.active{
+  color:#5541a5!important;
+  background:#f1edff!important;
+  border-radius:12px!important;
+}
 </style>
 
 <nav class="bottom-nav">
@@ -2605,11 +2610,6 @@ document.getElementById("installAppBtn").onclick = async () => {
   </button>
 </nav>
 
-.bottom-nav button.active{
-  color:#5541a5!important;
-  background:#f1edff!important;
-  border-radius:12px!important;
-}
 <script>
 function setBottomActive(btn){
   document.querySelectorAll('.bottom-nav button').forEach(b=>{
