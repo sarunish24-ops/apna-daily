@@ -703,7 +703,253 @@ font-size:17px;
 gap:6px;
 }
 }
-  </style>
+/* HEADER + HERO PREMIUM UPDATE */
+
+.topbar{
+  min-height:68px!important;
+  padding:12px 14px!important;
+  background:linear-gradient(120deg,#101b35,#273c70)!important;
+  box-shadow:0 4px 16px #101b3530!important;
+  border-bottom:1px solid #ffffff20!important;
+}
+
+.topbar .brand{
+  color:#fff!important;
+}
+
+.hero{
+  position:relative!important;
+  overflow:hidden!important;
+  padding:32px 16px 28px!important;
+  background:linear-gradient(135deg,#101b35 0%,#30275f 55%,#5541a5 100%)!important;
+  color:#fff!important;
+  border-radius:0 0 26px 26px!important;
+  box-shadow:0 8px 22px #101b3525!important;
+}
+
+.hero > span{
+  display:inline-block!important;
+  color:#f2bd4b!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:2px!important;
+  margin-bottom:12px!important;
+}
+
+.hero h1{
+  color:#fff!important;
+  font-size:27px!important;
+  font-weight:900!important;
+  line-height:1.35!important;
+}
+
+.hero h1 em{
+  color:#f2bd4b!important;
+  font-style:normal!important;
+}
+
+.search-wrap{
+  margin-top:20px!important;
+  background:#fff!important;
+  border-radius:15px!important;
+  padding:5px!important;
+  box-shadow:0 6px 20px #0003!important;
+}
+
+.search-wrap input{
+  border:0!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+.search-wrap button{
+  background:#f2bd4b!important;
+  color:#101b35!important;
+  font-weight:900!important;
+  border-radius:11px!important;
+}
+
+@media(max-width:600px){
+  .topbar{gap:8px!important}
+  .hero{padding:27px 14px 24px!important}
+  .hero h1{font-size:24px!important}
+}
+/* PREMIUM CATEGORY DESIGN */
+
+.categories{
+  display:flex!important;
+  gap:10px!important;
+  overflow-x:auto!important;
+  padding:14px 2px!important;
+  scrollbar-width:none!important;
+}
+
+.categories::-webkit-scrollbar{
+  display:none!important;
+}
+
+.category{
+  flex:0 0 auto!important;
+  min-height:43px!important;
+  padding:10px 17px!important;
+  border:1px solid #e4e7ef!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  color:#263653!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  box-shadow:0 3px 10px #101b3510!important;
+}
+
+.category.active{
+  background:linear-gradient(120deg,#5541a5,#382b78)!important;
+  color:#fff!important;
+  border-color:#5541a5!important;
+}
+/* SHOP SECTION HEADING DESIGN */
+
+.section{
+  padding:20px 14px!important;
+}
+
+.section-heading{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  margin-bottom:13px!important;
+}
+
+.section-heading h2{
+  color:#101b35!important;
+  font-size:19px!important;
+  font-weight:900!important;
+}
+
+#resultCount{
+  background:#eeeafd!important;
+  color:#5541a5!important;
+  padding:5px 10px!important;
+  border-radius:20px!important;
+  font-size:11px!important;
+  font-weight:800!important;
+}
+
+#statusMessage{
+  color:#64748b!important;
+  font-size:13px!important;
+  margin:10px 0!important;
+}
+/* PREMIUM SHOP CARDS */
+
+.listing-grid{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:12px!important;
+}
+
+.listing-grid .card{
+  background:#fff!important;
+  border:1px solid #e5e8f0!important;
+  border-radius:18px!important;
+  padding:15px!important;
+  margin:0 0 12px!important;
+  box-shadow:0 5px 18px #101b3512!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+
+.listing-grid .card h3{
+  color:#101b35!important;
+  font-weight:900!important;
+}
+
+.listing-grid .card button,
+.listing-grid .card a{
+  border-radius:11px!important;
+  font-weight:800!important;
+}
+
+@media(min-width:650px){
+  .listing-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+/* PREMIUM JOBS / MARKET / SERVICES */
+
+.new-heading{
+  margin-top:28px!important;
+  padding-top:20px!important;
+  border-top:1px solid #e5e8f0!important;
+}
+
+#jobsGrid .card{
+  border-left:4px solid #2563eb!important;
+}
+
+#marketGrid .card{
+  border-left:4px solid #059669!important;
+}
+
+#servicesGrid .card{
+  border-left:4px solid #7c3aed!important;
+}
+
+#jobsGrid .card,
+#marketGrid .card,
+#servicesGrid .card{
+  border-radius:16px!important;
+  box-shadow:0 5px 16px #101b3512!important;
+}
+/* PREMIUM REGISTRATION BUTTONS */
+
+#jobsGrid,
+#marketGrid,
+#servicesGrid{
+  margin-top:12px!important;
+}
+
+.section > .primary-btn{
+  min-height:48px!important;
+  padding:12px 18px!important;
+  border:0!important;
+  border-radius:13px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 4px 12px #101b3520!important;
+}
+
+.section > .primary-btn:active{
+  transform:scale(.98)!important;
+}
+/* PREMIUM SHOP JOIN BANNER */
+
+.join-banner{
+  background:linear-gradient(135deg,#101b35,#5541a5)!important;
+  color:#fff!important;
+  border-radius:22px!important;
+  margin:20px 14px!important;
+  padding:25px 18px!important;
+  box-shadow:0 8px 22px #101b3525!important;
+  text-align:center!important;
+}
+
+.join-banner h2{
+  color:#fff!important;
+  font-size:21px!important;
+  font-weight:900!important;
+}
+
+.join-banner p{
+  color:#e7e7f5!important;
+}
+
+.join-banner .primary-btn{
+  background:#f2bd4b!important;
+  color:#101b35!important;
+  border-radius:13px!important;
+  font-weight:900!important;
+}
+</style>
   
 <link rel="manifest" href="/apna-daily/manifest.json">
 <meta name="theme-color" content="#102a43">
