@@ -2663,6 +2663,45 @@ document.getElementById("installAppBtn").onclick = async () => {
   border-radius:12px!important;
   font-weight:900!important;
 }
+/* MOBILE SHOP CARD SPACING */
+
+@media(max-width:600px){
+  #listingGrid .card{
+    padding:14px!important;
+    margin-bottom:13px!important;
+    border-radius:18px!important;
+  }
+
+  #listingGrid .card .btn-row{
+    display:flex!important;
+    gap:8px!important;
+    flex-wrap:wrap!important;
+  }
+
+  #listingGrid .card .call-btn,
+  #listingGrid .card .wa-btn{
+    flex:1!important;
+    text-align:center!important;
+    justify-content:center!important;
+    min-width:110px!important;
+  }
+}
+/* SHOP MAP BUTTON DESIGN */
+
+#listingGrid .card a[href*="google.com/maps"],
+#listingGrid .card a[href*="maps.app.goo.gl"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#f1edff!important;
+  color:#5541a5!important;
+  border:1px solid #ddd5fa!important;
+  border-radius:12px!important;
+  padding:10px 14px!important;
+  font-weight:900!important;
+  text-decoration:none!important;
+  margin-top:8px!important;
+}
 </style>
 
 <nav class="bottom-nav">
