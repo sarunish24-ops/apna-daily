@@ -2765,6 +2765,43 @@ document.getElementById("installAppBtn").onclick = async () => {
     padding:14px!important;
   }
 }
+/* JOBS MARKET SERVICES BUTTON ROW */
+
+#jobsGrid .card .btn-row,
+#marketGrid .card .btn-row,
+#servicesGrid .card .btn-row{
+  display:flex!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+  margin-top:12px!important;
+}
+
+#jobsGrid .card .btn-row a,
+#marketGrid .card .btn-row a,
+#servicesGrid .card .btn-row a{
+  flex:1!important;
+  min-width:110px!important;
+  text-align:center!important;
+}
+#jobsGrid .card,
+#marketGrid .card,
+#servicesGrid .card{
+  position:relative!important;
+  overflow:hidden!important;
+}
+
+#jobsGrid .card:before,
+#marketGrid .card:before,
+#servicesGrid .card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:100%;
+  background:linear-gradient(#5541a5,#f2bd4b);
+  border-radius:10px;
+}
 </style>
 
 <nav class="bottom-nav">
