@@ -1498,6 +1498,7 @@ isActive(s) &&
 s.offerHighlightUntil &&
 s.offerHighlightUntil.toMillis()>now
 );
+document.getElementById("loadMoreShopsBtn")?.remove();
 
 if(!list.length){
 box.style.display="none";
@@ -1528,9 +1529,17 @@ renderHighlights();
 },4000);
 }
 }
+window.shopDisplayLimit = 12;
+window.shopFilterKey = "";
 window.renderShops=()=>{
 renderHighlights();
 const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+const newFilterKey = q + "|" + activeCat + "|" + showFavoriteShops;
+
+if(window.shopFilterKey !== newFilterKey){
+  window.shopFilterKey = newFilterKey;
+  window.shopDisplayLimit = 12;
+}
 
 const favorites=getFavoriteShops();
 
@@ -1549,6 +1558,8 @@ return;
 }
 
 grid.innerHTML=list.map(s=>{
+const visibleList=list.slice(0,window.shopDisplayLimit);
+grid.innerHTML=visibleList.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
 const featured=true;
 const c=((s.cat||"")+" "+(s.name||"")).toLowerCase();
@@ -1641,6 +1652,18 @@ style="background:#2563eb;color:white;text-decoration:none;padding:7px 12px;bord
 document.querySelectorAll("[data-shop-id]").forEach(card=>{
   window.loadShopReviews(card.dataset.shopId);
 });
+document.getElementById("loadMoreShopsBtn")?.remove();
+
+if(list.length > window.shopDisplayLimit){
+  grid.insertAdjacentHTML("afterend",`
+    <div id="loadMoreShopsBtn" style="text-align:center;margin:20px 0;">
+      <button onclick="window.loadMoreShops()"
+      style="background:#5541a5;color:white;border:0;padding:13px 28px;border-radius:13px;font-size:14px;font-weight:900;box-shadow:0 4px 12px #5541a530;">
+        आणखी दुकाने पहा ⬇️
+      </button>
+    </div>
+  `);
+}
 
 if ("IntersectionObserver" in window) {
 const observer = new IntersectionObserver((entries, obs) => {
@@ -1675,6 +1698,10 @@ grid.querySelectorAll(".card[data-shop-id]").forEach(card=>{
 observer.observe(card);
 });
 }
+};
+window.loadMoreShops=()=>{
+  window.shopDisplayLimit += 12;
+  window.renderShops();
 };
 
 window.saveShop=async e=>{
