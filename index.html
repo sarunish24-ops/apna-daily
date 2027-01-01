@@ -2584,25 +2584,39 @@ document.getElementById("installAppBtn").onclick = async () => {
 </style>
 
 <nav class="bottom-nav">
-  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <button class="active" onclick="setBottomActive(this);window.scrollTo({top:0,behavior:'smooth'})">
     <span>🏠</span>Home
   </button>
 
-  <button onclick="document.getElementById('listingGrid').scrollIntoView({behavior:'smooth'})">
+  <button onclick="setBottomActive(this);document.getElementById('listingGrid').scrollIntoView({behavior:'smooth'})">
     <span>🏪</span>दुकाने
   </button>
 
-  <button onclick="document.getElementById('jobsGrid').scrollIntoView({behavior:'smooth'})">
+  <button onclick="setBottomActive(this);document.getElementById('jobsGrid').scrollIntoView({behavior:'smooth'})">
     <span>💼</span>Jobs
   </button>
 
-  <button onclick="document.getElementById('marketGrid').scrollIntoView({behavior:'smooth'})">
+  <button onclick="setBottomActive(this);document.getElementById('marketGrid').scrollIntoView({behavior:'smooth'})">
     <span>🛍️</span>Buy/Sell
   </button>
 
-  <button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">
+  <button onclick="setBottomActive(this);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">
     <span>👤</span>Profile
   </button>
 </nav>
+
+.bottom-nav button.active{
+  color:#5541a5!important;
+  background:#f1edff!important;
+  border-radius:12px!important;
+}
+<script>
+function setBottomActive(btn){
+  document.querySelectorAll('.bottom-nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+}
+</script>
 </body>
 </html>
