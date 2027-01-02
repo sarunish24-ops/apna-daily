@@ -1557,7 +1557,6 @@ grid.innerHTML="<p style='padding:20px;text-align:center'>सध्या को
 return;
 }
 
-grid.innerHTML=list.map(s=>{
 const visibleList=list.slice(0,window.shopDisplayLimit);
 grid.innerHTML=visibleList.map(s=>{
 const p=(s.phone||"").replace(/\D/g,"").slice(-10);
@@ -1664,7 +1663,7 @@ if(list.length > window.shopDisplayLimit){
     </div>
   `);
 }
-
+};
 if ("IntersectionObserver" in window) {
 const observer = new IntersectionObserver((entries, obs) => {
 entries.forEach(entry => {
