@@ -1143,6 +1143,9 @@ Pending तपासत आहे...
 <label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
 <label>पत्ता<input name="address" required></label>
 <label>नोकरीची माहिती<textarea name="description" rows="3"></textarea></label>
+<label>📷 वस्तूचा फोटो निवडा
+<input type="file" name="photo" accept="image/*">
+</label>
 <button class="primary-btn full">जाहिरात पाठवा</button>
 </form>
 </div>
@@ -1739,10 +1742,13 @@ btn.disabled=false;
 
 window.saveNewPost=async(e,type)=>{
 e.preventDefault();
+
 const form=e.currentTarget;
 const btn=form.querySelector("button:not(.close)");
 btn.disabled=true;
+
 const data=new FormData(form);
+
 const post={
 name:String(data.get("name")||"").trim(),
 title:String(data.get("title")||"").trim(),
@@ -1752,16 +1758,87 @@ description:String(data.get("description")||"").trim(),
 status:"pending",
 createdAt:serverTimestamp()
 };
-if(type==="marketplace")post.type=String(data.get("type")||"");
+
+if(type==="marketplace"){
+post.type=String(data.get("type")||"");
+}
+
 try{
+
+const photoFile=data.get("photo");
+
+if(photoFile && photoFile.size>0){
+
+if(!photoFile.type.startsWith("image/")){
+throw new Error("कृपया योग्य फोटो निवडा.");
+}
+
+const photoData=await new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+const img=new Image();
+
+img.onload=()=>{
+
+const canvas=document.createElement("canvas");
+const scale=Math.min(1,800/Math.max(img.width,img.height));
+
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+let quality=0.7;
+let result=canvas.toDataURL("image/jpeg",quality);
+
+while(result.length>650000 && quality>0.4){
+quality-=0.1;
+result=canvas.toDataURL("image/jpeg",quality);
+}
+
+if(result.length>650000){
+reject(new Error("फोटो खूप मोठा आहे. कृपया दुसरा फोटो निवडा."));
+return;
+}
+
+resolve(result);
+};
+
+img.onerror=()=>reject(new Error("फोटो वाचता आला नाही."));
+img.src=reader.result;
+};
+
+reader.onerror=()=>reject(new Error("फोटो लोड झाला नाही."));
+reader.readAsDataURL(photoFile);
+
+});
+
+post.photo=photoData;
+}
+
 await addDoc(collection(db,type),post);
+
 form.reset();
-closeModal(type==="jobs"?"jobModal":type==="marketplace"?"marketModal":"serviceModal");
+
+closeModal(
+type==="jobs"?"jobModal":
+type==="marketplace"?"marketModal":
+"serviceModal"
+);
+
 alert("तुमची जाहिरात Admin कडे मंजुरीसाठी पाठवली आहे.");
+
 }catch(err){
+
 alert("पोस्ट सेव्ह झाली नाही: "+err.message);
+
 }finally{
+
 btn.disabled=false;
+
 }
 };
 
