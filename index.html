@@ -1110,6 +1110,9 @@ Pending तपासत आहे...
 </label>
 
 <label>ऑफर / माहिती<input id="sOffer"></label>
+<label>📷 दुकानाचा फोटो निवडा
+<input type="file" id="sPhoto" accept="image/*">
+</label>
 
 <label>दुकान उघडण्याची वेळ
 <input id="sOpenTime" type="time">
@@ -1143,9 +1146,6 @@ Pending तपासत आहे...
 <label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
 <label>पत्ता<input name="address" required></label>
 <label>नोकरीची माहिती<textarea name="description" rows="3"></textarea></label>
-<label>📷 वस्तूचा फोटो निवडा
-<input type="file" name="photo" accept="image/*">
-</label>
 <button class="primary-btn full">जाहिरात पाठवा</button>
 </form>
 </div>
@@ -1166,6 +1166,9 @@ Pending तपासत आहे...
 <label>मोबाईल नंबर<input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
 <label>पत्ता<input name="address" required></label>
 <label>वस्तूची माहिती<textarea name="description" rows="3"></textarea></label>
+<label>📷 वस्तूचा फोटो निवडा
+<input type="file" name="photo" accept="image/*">
+</label>
 <button class="primary-btn full">जाहिरात पाठवा</button>
 </form>
 </div>
@@ -1712,7 +1715,8 @@ const btn=document.getElementById("saveButton");
 btn.disabled=true;
 
 try{
-await addDoc(collection(db,"shops"),{
+
+const post={
 name:document.getElementById("sName").value.trim(),
 cat:document.getElementById("sCat").value,
 addr:document.getElementById("sAddr").value.trim(),
@@ -1727,7 +1731,62 @@ homeService:document.getElementById("sHomeService").checked,
 
 status:"pending",
 createdAt:serverTimestamp()
+};
+
+const photoFile=document.getElementById("sPhoto").files[0];
+
+if(photoFile){
+
+if(!photoFile.type.startsWith("image/")){
+throw new Error("कृपया योग्य फोटो निवडा.");
+}
+
+const photoData=await new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+const img=new Image();
+
+img.onload=()=>{
+const canvas=document.createElement("canvas");
+const scale=Math.min(1,800/Math.max(img.width,img.height));
+
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+let quality=0.7;
+let result=canvas.toDataURL("image/jpeg",quality);
+
+while(result.length>650000 && quality>0.4){
+quality-=0.1;
+result=canvas.toDataURL("image/jpeg",quality);
+}
+
+if(result.length>650000){
+reject(new Error("फोटो खूप मोठा आहे. दुसरा फोटो निवडा."));
+return;
+}
+
+resolve(result);
+};
+
+img.onerror=()=>reject(new Error("फोटो वाचता आला नाही."));
+img.src=reader.result;
+};
+
+reader.onerror=()=>reject(new Error("फोटो लोड झाला नाही."));
+reader.readAsDataURL(photoFile);
+
 });
+
+post.photo=photoData;
+}
+
+await addDoc(collection(db,"shops"),post);
 
 document.getElementById("shopForm").reset();
 closeModal("listingModal");
