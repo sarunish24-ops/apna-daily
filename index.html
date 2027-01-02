@@ -3150,6 +3150,48 @@ document.getElementById("installAppBtn").onclick = async () => {
   background:linear-gradient(#5541a5,#f2bd4b);
   border-radius:10px;
 }
+/* PREMIUM CATEGORY DESIGN */
+
+.categories{
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  gap:10px!important;
+  margin:16px 0!important;
+}
+
+.category{
+  min-height:48px!important;
+  padding:11px 8px!important;
+  border:1px solid #e2d8ff!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  color:#321078!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  box-shadow:0 3px 10px #32107812!important;
+  transition:all .2s ease!important;
+}
+
+.category.active{
+  background:linear-gradient(135deg,#321078,#5a1baf)!important;
+  color:#fff!important;
+  border-color:#facc15!important;
+  box-shadow:0 4px 12px #32107835!important;
+}
+
+.category:active{
+  transform:scale(.96)!important;
+}
+
+@media(max-width:380px){
+  .categories{
+    gap:7px!important;
+  }
+  .category{
+    font-size:12px!important;
+    padding:10px 5px!important;
+  }
+}
 </style>
 
 <nav class="bottom-nav">
