@@ -1043,35 +1043,53 @@ gap:6px;
 
 <section class="section">
 
-<div class="feature-card jobs-feature">
-  <div class="feature-icon">💼</div>
-  <h2>नोकरीच्या संधी (Jobs)</h2>
-  <p>हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
-  <button class="feature-btn" onclick="openModal('jobModal')">
-    + नोकरीची जाहिरात टाका
-  </button>
-  <div id="jobsGrid" class="listing-grid"></div>
+<div class="quick-feature-grid">
+
+<div class="quick-feature jobs-quick">
+  <div>💼</div>
+  <h2>Jobs</h2>
+  <p>नोकऱ्यांच्या संधी</p>
+  <button onclick="document.getElementById('jobsSection').scrollIntoView({behavior:'smooth'})">पहा →</button>
 </div>
 
-<div class="feature-card market-feature">
-  <div class="feature-icon">🛍️</div>
-  <h2>Buy / Sell / Rent</h2>
-  <p>वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
-  <button class="feature-btn" onclick="openModal('marketModal')">
-    + नवीन जाहिरात टाका
-  </button>
-  <div id="marketGrid" class="listing-grid"></div>
+<div class="quick-feature market-quick">
+  <div>🔄</div>
+  <h2>Buy/Sell/Rent</h2>
+  <p>खरेदी-विक्री-भाडे</p>
+  <button onclick="document.getElementById('marketSection').scrollIntoView({behavior:'smooth'})">पहा →</button>
 </div>
 
-<div class="feature-card service-feature">
-  <div class="feature-icon">🛠️</div>
-  <h2>Local Services</h2>
-  <p>इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
-  <button class="feature-btn" onclick="openModal('serviceModal')">
-    + सेवा नोंदवा
-  </button>
-  <div id="servicesGrid" class="listing-grid"></div>
+<div class="quick-feature services-quick">
+  <div>🎧</div>
+  <h2>Services</h2>
+  <p>सेवा व कामे</p>
+  <button onclick="document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'})">पहा →</button>
 </div>
+
+</div>
+
+<div id="jobsSection" class="feature-listing-section">
+<h2>💼 नोकरीच्या संधी (Jobs)</h2>
+<p>हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
+<button class="primary-btn" onclick="openModal('jobModal')">+ नोकरीची जाहिरात टाका</button>
+<div id="jobsGrid" class="listing-grid"></div>
+</div>
+
+<div id="marketSection" class="feature-listing-section">
+<h2>🛍️ Buy / Sell / Rent</h2>
+<p>वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
+<button class="primary-btn" onclick="openModal('marketModal')">+ नवीन जाहिरात टाका</button>
+<div id="marketGrid" class="listing-grid"></div>
+</div>
+
+<div id="servicesSection" class="feature-listing-section">
+<h2>🛠️ Local Services</h2>
+<p>इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
+<button class="primary-btn" onclick="openModal('serviceModal')">+ सेवा नोंदवा</button>
+<div id="servicesGrid" class="listing-grid"></div>
+</div>
+
+</section>
 
 </section>
 </main>
@@ -3451,6 +3469,102 @@ a[href*="service"]{
   .feature-card p{
     font-size:12px!important;
   }
+}
+/* QUICK FEATURE CARDS - DEMO DESIGN */
+
+.quick-feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0 24px;
+}
+
+.quick-feature{
+  min-width:0;
+  min-height:190px;
+  padding:14px 5px;
+  border-radius:19px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  box-shadow:0 4px 12px #0002;
+}
+
+.quick-feature>div{
+  font-size:38px;
+  margin-bottom:6px;
+}
+
+.quick-feature h2{
+  font-size:16px;
+  font-weight:900;
+  margin:5px 0;
+}
+
+.quick-feature p{
+  font-size:11px;
+  font-weight:800;
+  margin:4px 0 12px;
+}
+
+.quick-feature button{
+  margin-top:auto;
+  border:0;
+  border-radius:25px;
+  padding:9px 13px;
+  color:white;
+  font-size:13px;
+  font-weight:900;
+}
+
+.jobs-quick{
+  background:linear-gradient(135deg,#dbeafe,#bfdbfe);
+  color:#172554;
+  border:2px solid #93c5fd;
+}
+.jobs-quick button{background:#172da8;}
+
+.market-quick{
+  background:linear-gradient(135deg,#dcfce7,#bbf7d0);
+  color:#064e3b;
+  border:2px solid #86efac;
+}
+.market-quick button{background:#07834b;}
+
+.services-quick{
+  background:linear-gradient(135deg,#ffedd5,#fed7aa);
+  color:#7c2d12;
+  border:2px solid #fdba74;
+}
+.services-quick button{background:#e44816;}
+
+.feature-listing-section{
+  margin:20px 0;
+  padding:15px 12px;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 3px 12px #00000010;
+}
+
+.feature-listing-section h2{
+  font-size:19px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.feature-listing-section p{
+  font-size:13px;
+  color:#64748b;
+  margin-bottom:10px;
+}
+
+@media(max-width:380px){
+  .quick-feature-grid{gap:6px;}
+  .quick-feature{padding:12px 3px;min-height:180px;}
+  .quick-feature h2{font-size:14px;}
+  .quick-feature p{font-size:10px;}
+  .quick-feature button{font-size:11px;padding:8px 9px;}
 }
 </style>
 
