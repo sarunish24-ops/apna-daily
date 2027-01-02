@@ -705,50 +705,52 @@ font-size:17px;
 gap:6px;
 }
 }
-/* HEADER + HERO PREMIUM UPDATE */
+/* APNA DAILY PURPLE HERO DESIGN */
 
 .topbar{
   min-height:68px!important;
   padding:12px 14px!important;
   background:linear-gradient(110deg,#190047,#321078,#4b16a5)!important;
   color:#fff!important;
-  box-shadow:0 4px 18px #21004d40!important;
   border-bottom:2px solid #facc15!important;
-  gap:10px!important;
+  box-shadow:0 4px 16px #21004d40!important;
+  gap:8px!important;
 }
 
-.topbar .brand{
-  color:#fff!important;
-}
-
-.topbar .brand small{
-  color:#facc15!important;
-}
+.topbar .brand{color:#fff!important;}
 
 .hero{
   position:relative!important;
   overflow:hidden!important;
-  padding:32px 16px 28px!important;
-  background:linear-gradient(135deg,#190047 0%,#321078 55%,#5a1baf 100%)!important;
-  color:#fff!important;
-  border-radius:0 0 26px 26px!important;
-  box-shadow:0 8px 22px #21004d35!important;
+  padding:28px 16px 22px!important;
+  min-height:340px!important;
+  background:
+    linear-gradient(90deg,rgba(35,0,85,.96) 0%,rgba(35,0,85,.78) 45%,rgba(35,0,85,.05) 100%),
+    url('clock-tower.jpg') center center/cover no-repeat!important;
+  color:white!important;
+  border-radius:0 0 25px 25px!important;
+  box-shadow:0 8px 22px #101b3530!important;
 }
 
 .hero > span{
   display:inline-block!important;
-  color:#facc15!important;
+  color:#172554!important;
+  background:#facc15!important;
+  padding:7px 13px!important;
+  border-radius:25px!important;
   font-size:11px!important;
   font-weight:900!important;
-  letter-spacing:2px!important;
-  margin-bottom:12px!important;
+  letter-spacing:1px!important;
+  margin-bottom:14px!important;
 }
 
 .hero h1{
   color:#fff!important;
   font-size:27px!important;
   font-weight:900!important;
-  line-height:1.35!important;
+  line-height:1.4!important;
+  max-width:75%!important;
+  text-shadow:0 2px 5px #0005!important;
 }
 
 .hero h1 em{
@@ -756,28 +758,58 @@ gap:6px;
   font-style:normal!important;
 }
 
+#highlightsBanner{
+  position:relative!important;
+  z-index:2!important;
+  margin:18px 0 12px!important;
+  max-width:100%!important;
+}
+
 .search-wrap{
-  margin-top:20px!important;
+  position:relative!important;
+  z-index:2!important;
+  margin-top:16px!important;
   background:#fff!important;
-  border-radius:15px!important;
+  border-radius:40px!important;
   padding:5px!important;
-  box-shadow:0 6px 20px #0003!important;
+  display:flex!important;
+  align-items:center!important;
+  box-shadow:0 5px 18px #0003!important;
 }
 
 .search-wrap input{
+  min-width:0!important;
+  flex:1!important;
   border:0!important;
   box-shadow:none!important;
   outline:none!important;
+  background:transparent!important;
+  padding:12px!important;
 }
 
 .search-wrap button{
   background:#facc15!important;
   color:#190047!important;
   font-weight:900!important;
-  border-radius:11px!important;
+  border:0!important;
+  border-radius:30px!important;
+  padding:12px 20px!important;
 }
 
 @media(max-width:600px){
+  .hero{
+    min-height:330px!important;
+    padding:22px 14px 18px!important;
+    background-position:center!important;
+  }
+
+  .hero h1{
+    font-size:24px!important;
+    max-width:85%!important;
+  }
+
+  .topbar{gap:6px!important;}
+}{
   .topbar{
     gap:8px!important;
   }
