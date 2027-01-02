@@ -1042,20 +1042,37 @@ gap:6px;
 </section>
 
 <section class="section">
-<h2>💼 नोकरीच्या संधी (Jobs)</h2>
-<p style="font-size:13px;color:#64748b">हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
-<button class="primary-btn" onclick="openModal('jobModal')">+ नोकरीची जाहिरात टाका</button>
-<div id="jobsGrid" class="listing-grid"></div>
 
-<h2 class="new-heading">🛍️ Buy / Sell / Rent</h2>
-<p style="font-size:13px;color:#64748b">वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
-<button class="primary-btn" onclick="openModal('marketModal')">+ नवीन जाहिरात टाका</button>
-<div id="marketGrid" class="listing-grid"></div>
+<div class="feature-card jobs-feature">
+  <div class="feature-icon">💼</div>
+  <h2>नोकरीच्या संधी (Jobs)</h2>
+  <p>हिंगणघाटमधील उपलब्ध नोकऱ्या शोधा.</p>
+  <button class="feature-btn" onclick="openModal('jobModal')">
+    + नोकरीची जाहिरात टाका
+  </button>
+  <div id="jobsGrid" class="listing-grid"></div>
+</div>
 
-<h2 class="new-heading">🛠️ Local Services</h2>
-<p style="font-size:13px;color:#64748b">इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
-<button class="primary-btn" onclick="openModal('serviceModal')">+ सेवा नोंदवा</button>
-<div id="servicesGrid" class="listing-grid"></div>
+<div class="feature-card market-feature">
+  <div class="feature-icon">🛍️</div>
+  <h2>Buy / Sell / Rent</h2>
+  <p>वस्तू विक्रीसाठी किंवा भाड्याने देण्यासाठी पोस्ट करा.</p>
+  <button class="feature-btn" onclick="openModal('marketModal')">
+    + नवीन जाहिरात टाका
+  </button>
+  <div id="marketGrid" class="listing-grid"></div>
+</div>
+
+<div class="feature-card service-feature">
+  <div class="feature-icon">🛠️</div>
+  <h2>Local Services</h2>
+  <p>इलेक्ट्रिशियन, प्लंबर, मेकॅनिक आणि इतर सेवा.</p>
+  <button class="feature-btn" onclick="openModal('serviceModal')">
+    + सेवा नोंदवा
+  </button>
+  <div id="servicesGrid" class="listing-grid"></div>
+</div>
+
 </section>
 </main>
 
@@ -3305,6 +3322,77 @@ a[href*="service"]{
   color:white!important;
   border-radius:25px!important;
   font-weight:900!important;
+}
+/* APNA DAILY FEATURE CARDS */
+
+.feature-card{
+  padding:20px 16px!important;
+  margin:18px 0!important;
+  border-radius:22px!important;
+  text-align:center!important;
+  box-shadow:0 7px 20px #0002!important;
+  border:1px solid #ffffff80!important;
+  overflow:hidden!important;
+}
+
+.feature-card .feature-icon{
+  font-size:42px!important;
+  margin-bottom:8px!important;
+}
+
+.feature-card h2{
+  font-size:21px!important;
+  font-weight:900!important;
+  margin:8px 0!important;
+}
+
+.feature-card p{
+  font-size:13px!important;
+  margin:6px 0 15px!important;
+  font-weight:600!important;
+}
+
+.feature-card .feature-btn{
+  border:0!important;
+  border-radius:30px!important;
+  padding:12px 22px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 4px 10px #0002!important;
+}
+
+.jobs-feature{
+  background:linear-gradient(135deg,#dbeafe,#93c5fd)!important;
+  color:#172554!important;
+}
+
+.jobs-feature .feature-btn{
+  background:#1d4ed8!important;
+  color:white!important;
+}
+
+.market-feature{
+  background:linear-gradient(135deg,#dcfce7,#86efac)!important;
+  color:#064e3b!important;
+}
+
+.market-feature .feature-btn{
+  background:#07834b!important;
+  color:white!important;
+}
+
+.service-feature{
+  background:linear-gradient(135deg,#ffedd5,#fdba74)!important;
+  color:#7c2d12!important;
+}
+
+.service-feature .feature-btn{
+  background:#e44816!important;
+  color:white!important;
+}
+
+.feature-card .listing-grid{
+  margin-top:15px!important;
 }
 </style>
 
